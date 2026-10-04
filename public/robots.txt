@@ -1,2 +1,10 @@
+# Este archivo NO es lo que mantiene privada la app: eso lo hace la sesión
+# (src/proxy.ts), y lo que evita que aparezca en buscadores es el
+# <meta name="robots" content="noindex, nofollow"> de layout.tsx.
+#
+# No volver a poner "Disallow: /": los crawlers de vista previa (LinkedInBot,
+# Slackbot, Twitterbot) obedecen robots.txt y, bloqueados, no pueden leer los
+# Open Graph de /login — la tarjeta del link sale vacía. Además un buscador
+# bloqueado nunca llega a ver el noindex.
 User-agent: *
-Disallow: /
+Disallow: /api/

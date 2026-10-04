@@ -129,7 +129,7 @@ Todo vive en `src/components/Brand.tsx` (inline SVG, cero requests, funciona off
 
 Los assets rasterizados (favicon, iconos PWA, `og-image`) **se generan**, no se editan: master en `brand/logo-master.svg` → `npm run brand:build` (`scripts/build-brand.ts`, usa `ImageResponse` de `next/og`, sin deps nuevas) → `public/brand/*`, `public/icon-*`, `src/app/favicon.ico`. Los PNG se commitean. Detalle completo en `BRAND.md`.
 
-Copy de marca (título, tagline, `SITE_URL`, path del og-image) en `src/lib/brand.ts` — no duplicar strings. La tarjeta de link (Word/WhatsApp/Slack) depende de tres cosas frágiles: `metadataBase` en `layout.tsx` (si no, `og:image` sale relativo y los crawlers lo tiran), la metadata repetida en `login/page.tsx` (`/` redirige ahí sin sesión, así que **esa** es la página que ve el crawler) y `"/brand/"` en `PUBLIC_PATHS` de `src/proxy.ts` (si no, la imagen contesta 307 a `/login`).
+Copy de marca (título, tagline, `SITE_URL`, path del og-image) en `src/lib/brand.ts` — no duplicar strings. La tarjeta de link (Word/WhatsApp/Slack) depende de tres cosas frágiles: `metadataBase` en `layout.tsx` (si no, `og:image` sale relativo y los crawlers lo tiran), la metadata repetida en `login/page.tsx` (`/` redirige ahí sin sesión, así que **esa** es la página que ve el crawler) y `"/brand/"` en `PUBLIC_PATHS` de `src/proxy.ts` (si no, la imagen contesta 307 a `/login`). Y una cuarta: `public/robots.txt` **no puede** llevar `Disallow: /` — LinkedInBot (y Slackbot, Twitterbot) obedecen robots.txt y, bloqueados, no leen los Open Graph de `/login`, así que la tarjeta sale vacía (pasó en 2026-10). Solo bloquea `/api/`; la privacidad la da la sesión y el no-indexado el `robots: { index: false }` de `layout.tsx`.
 
 ### Style conventions
 
