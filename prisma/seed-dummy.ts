@@ -1,7 +1,7 @@
 import "dotenv/config";
 import { PrismaClient, DocumentKind } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
-import { STOPS } from "./seed";
+import { STOPS } from "./stops-data";
 import { STOP_DUMMY } from "./seed-dev-content";
 import { todayStr, addDaysStr, daysBetween } from "../src/lib/trip";
 

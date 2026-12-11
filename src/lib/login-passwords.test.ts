@@ -36,25 +36,25 @@ describe("getLoginPasswords", () => {
 
 describe("isValidLoginPassword", () => {
   it("accepts every configured password", () => {
-    setPasswords("bruny1003,sandia12#");
-    expect(isValidLoginPassword("bruny1003")).toBe(true);
-    expect(isValidLoginPassword("sandia12#")).toBe(true);
+    setPasswords("alfa1234,beta56#");
+    expect(isValidLoginPassword("alfa1234")).toBe(true);
+    expect(isValidLoginPassword("beta56#")).toBe(true);
   });
 
   it("rejects a wrong password", () => {
-    setPasswords("bruny1003,sandia12#");
-    expect(isValidLoginPassword("bruny1004")).toBe(false);
-    expect(isValidLoginPassword("sandia12")).toBe(false);
+    setPasswords("alfa1234,beta56#");
+    expect(isValidLoginPassword("alfa1235")).toBe(false);
+    expect(isValidLoginPassword("beta56")).toBe(false);
   });
 
   it("rejects the empty string", () => {
-    setPasswords("bruny1003");
+    setPasswords("alfa1234");
     expect(isValidLoginPassword("")).toBe(false);
   });
 
   it("fails closed when the env var is unset or blank", () => {
     setPasswords(undefined);
-    expect(isValidLoginPassword("bruny1003")).toBe(false);
+    expect(isValidLoginPassword("alfa1234")).toBe(false);
     setPasswords("  ,  ");
     expect(isValidLoginPassword("")).toBe(false);
     expect(isValidLoginPassword("anything")).toBe(false);
