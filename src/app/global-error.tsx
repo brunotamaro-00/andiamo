@@ -49,20 +49,20 @@ export default function GlobalError({
           Andiamo
         </p>
         <h1 style={{ fontSize: "1.125rem", fontWeight: 700, margin: 0 }}>Algo salió mal</h1>
-        <p style={{ fontSize: "0.875rem", color: "#6B6452", maxWidth: "20rem", lineHeight: 1.6 }}>
+        <p style={{ fontSize: "0.875rem", color: "#5A5242", maxWidth: "20rem", lineHeight: 1.6 }}>
           La app no pudo arrancar. Probá de nuevo; si sigue fallando, abrí el itinerario guardado.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginTop: "1.25rem" }}>
           <button
             onClick={reset}
             style={{
-              minHeight: 44,
+              minHeight: 50,
               padding: "0.625rem 1.5rem",
               background: "#C44428",
               color: "#FFFFFF",
               border: "none",
-              borderRadius: 2,
-              boxShadow: "3px 3px 0 #1B1A17",
+              borderRadius: 999,
+              boxShadow: "1.5px 1.5px 0 #1B1A17",
               fontSize: "0.875rem",
               fontWeight: 700,
               textTransform: "uppercase",
@@ -81,19 +81,17 @@ export default function GlobalError({
           <a
             href="/stops"
             style={{
-              minHeight: 44,
+              minHeight: 50,
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
               padding: "0.625rem 1.5rem",
-              border: "2px solid #1B1A17",
-              borderRadius: 2,
+              background: "#EAE2CB",
+              borderRadius: 999,
               color: "#1B1A17",
               textDecoration: "none",
-              fontSize: "0.875rem",
-              fontWeight: 700,
-              textTransform: "uppercase",
-              letterSpacing: "0.08em",
+              fontSize: "1rem",
+              fontWeight: 600,
             }}
           >
             Ver itinerario

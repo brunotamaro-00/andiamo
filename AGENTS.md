@@ -56,7 +56,7 @@ DB runs in Docker: `open -a Docker && docker start trip-postgres` (postgres:17, 
 
 ## Design system
 
-**Andiamo** uses a warm cream light theme inspired by the **Panini editorial aesthetic** (7a0.com.br) — hex palette, hard sticker shadows, Anton display type, uppercase labels, stagger animations. Tokens live in `src/app/globals.css` under `@theme {}`. Do NOT use arbitrary Tailwind values for colors.
+**Andiamo** uses a warm cream light theme inspired by the **Panini editorial aesthetic** (7a0.com.br) — hex palette, light sticker cards, Anton display type, stagger animations. Since 2026-12 ("rediseño sutil", sibling of the one in Spitwise) it is a quieter version of the same look: one hairline border, short hard shadow, pill buttons, small text in normal case. Don't turn it into Botardo: solid brick blocks and a font change were tried and rejected. Tokens live in `src/app/globals.css` under `@theme {}`. Do NOT use arbitrary Tailwind values for colors.
 
 ### Color tokens (Panini warm paper)
 
@@ -69,7 +69,7 @@ DB runs in Docker: `open -a Docker && docker start trip-postgres` (postgres:17, 
 | `border-strong` | Hover/active border `#C2B08A` |
 | `ink` | Primary text — warm near-black `#1B1A17` |
 | `ink-2` | Secondary text `#5A5242` |
-| `ink-3` | Muted / labels `#6E6455` |
+| `ink-3` | Muted `#6B6152` (AA also on `surface-2`; don't lighten) |
 | `ink-faint` | Placeholder / disabled `#ABA090` |
 | `brick` | `#C44428` — ladrillo CTA / accent (was `coral`) |
 | `brick-hover` / `brick-press` | Hover / press states |
@@ -82,19 +82,19 @@ DB runs in Docker: `open -a Docker && docker start trip-postgres` (postgres:17, 
 | `danger` / `danger-bg` | Error / destructive |
 | `special` / `special-bg` | Candidate / special states `#7C3AED` |
 
-### Elevation (sobered sticker style: small hard offset + warm diffuse)
+### Elevation (light sticker: hairline border + short hard offset)
 
-- `card-shadow` — `2px 2px 0 border + 0 4px 14px ink/5%` — use on all cards
-- `card-shadow-lg` — `4px 4px 0 ink + 0 10px 28px ink/10%` — modals/overlays
-- `hard-shadow-ink` — `2px 2px 0 ink` — CTA buttons
-- `hover-shadow-brick` / `hover-shadow-ink` — hover lifts; NEVER inline hex shadows
-- `card-hover` — transition for hover states
-- CTA active state: `active:translate-x-[2px] active:translate-y-[2px] active:shadow-none` — sticker press effect
+- `card-shadow` — `1.5px 1.5px 0 border` — every card, always with `border border-border`
+- `hard-shadow-ink` — `1.5px 1.5px 0 ink` — primary buttons only
+- `card-shadow-lg` — `2px 2px 0 ink` + diffuse — toasts
+- `float-shadow` — soft diffuse, only for what floats (tab bar, pull-to-refresh)
+- `hover-shadow-ink` — hover lift; NEVER inline hex shadows
+- Primary active state: `active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none` — sticker press effect
 
 ### Animations
 
 - **`motion` (motion/react)** for interactive animation — springs by default, only in `"use client"` components. `MotionConfig reducedMotion="user"` lives in `Providers.tsx` (mounted in `layout.tsx`); pages stay RSC.
-- Canonical springs: sheet/Modal `{stiffness:420, damping:38}` · nav/segmented pill `{stiffness:480, damping:36}` · toast `{stiffness:500, damping:32}`
+- Canonical springs (`src/lib/motion.ts`), without bounce: sheet/Modal `{bounce:0, visualDuration:0.32}` · nav/segmented pill `{bounce:0, visualDuration:0.25}` · toast `{stiffness:500, damping:32}`
 - Page transition = `src/app/template.tsx` (fade + rise 8px/0.25s — `--distance-base`/`--duration-fast` — ease `[0.22,1,0.36,1]`) — do NOT add `animate-fade-in` at page-container level (double animation); per-card `animate-fade-in` + `stagger-*` is fine
 - Open/close asymmetry: sheets/modals/toasts open with their spring but **exit in 150ms** (`--duration-quick` + `easeSmooth`) — closes must never feel springy
 - `animate-fade-in` — `fadeIn var(--duration-slow) var(--ease-smooth-out) both` (Y 8px → 0, opacity 0→1); `animate-slide-up` — same tokens (Y 16px → 0). Defined once as `@utility` in `globals.css` (no `--animate-*` mirrors in `@theme`)
@@ -115,17 +115,17 @@ DB runs in Docker: `open -a Docker && docker start trip-postgres` (postgres:17, 
 - `font-numeral` → **Archivo** (900) — large editorial numerals (stats, counts)
 - `font-tabular` — tabular nums for inline data values
 
-### Label convention (critical)
+### Text case (critical)
 
-All section labels, headers, and metadata use the `label-caps` utility (globals.css: 11px · 800 · uppercase · 0.08em — color NOT included, pair explicitly):
-```
-label-caps text-ink-3        ← default; text-brick / text-ink for active states
-```
-Form labels: `<Label>` / `labelClass` from `ui/Label.tsx` (adds `block mb-1.5 leading-none`; `ui/Field.tsx` re-exports it). Never re-type the raw string. Sole exception: the `PageHeader` subtitle uses `font-display tracking-[0.14em]` — brand voice under the wordmark, not a label.
+Uppercase belongs to **Anton** (`font-display`): titles, city names, sheet titles, primary buttons. Small Hanken text is never uppercase.
+
+- Section and card titles: `SectionHeader` / `text-title-lg font-bold text-ink`, normal case, no rule beside them.
+- Small labels and metadata: `label-text` utility (13px · 600 · normal case — color NOT included, pair explicitly). Form labels: `<Label>` / `labelClass` from `ui/Label.tsx`. Never re-type the raw string.
+- Don't chain facts with " · ": use a right-hand column, separate lines or a sentence (`Quedan 3 días` / `hasta el 28 sept`). Browser tab titles and user content are the exception.
 
 ### Marca
 
-Todo vive en `src/components/Brand.tsx` (inline SVG, cero requests, funciona offline sin el SW): `<Wordmark size="sm" | "lg" | "xl" tone>` — mano en brick + "Andiamo" en Anton, uppercase, `tracking-tight`; **obligatorio en el header de cada pantalla**. Además `<Mark>` (la mano sola, pintada con `currentColor`), `<Lockup>` (login/404) y `<BrandDots>` (acento decorativo, tres puntos decrecientes). `tone="dark"` = mano y texto en crema.
+Todo vive en `src/components/Brand.tsx` (inline SVG, cero requests, funciona offline sin el SW): `<Wordmark size="sm" | "lg" | "xl" tone>` — mano en brick + "Andiamo" en Anton, uppercase, `tracking-tight`; **obligatorio en el header de cada pantalla**, en una sola línea con el nombre de la sección y las acciones (`PageHeader`). Además `<Mark>` (la mano sola, pintada con `currentColor`; aparece en vacíos —`EmptyState`—, en errores y al final de las listas largas —`ListEnd`—, nunca al lado de un dato), `<Lockup>` (login/404) y `<BrandDots>` (acento decorativo, tres puntos decrecientes). `tone="dark"` = mano y texto en crema.
 
 Los assets rasterizados (favicon, iconos PWA, `og-image`) **se generan**, no se editan: master en `brand/logo-master.svg` → `npm run brand:build` (`scripts/build-brand.ts`, usa `ImageResponse` de `next/og`, sin deps nuevas) → `public/brand/*`, `public/icon-*`, `src/app/favicon.ico`. Los PNG se commitean. Detalle completo en `BRAND.md`.
 
@@ -133,19 +133,20 @@ Copy de marca (título, tagline, `SITE_URL`, path del og-image) en `src/lib/bran
 
 ### Style conventions
 
-- Cards: `rounded-xl` + `border border-border` + `card-shadow`. `border-2` is reserved as signature for: city header card (stop detail), gold TodayCards, selection chips (login/PersonSwitcher) and secondary buttons.
-- Modals/sheets: `rounded-t-2xl sm:rounded-2xl` + `border border-border` (Modal component handles it)
-- Inner rows / nested boxes: `rounded-lg`
-- Buttons primary: `rounded-[6px]` + `hard-shadow-ink` + `font-display uppercase` — sticker CTA style
-- Buttons secondary/ghost: `rounded-full` + `border-2 border-ink`
-- Inputs: `rounded-xl` — use `Field`/`inputClass`/`Label` from `ui/`, never reimplement inline
-- Type scale: named tokens in `@theme` — `text-caption` (11) · `text-meta` (12) · `text-title-sm` (13) · `text-title` (15) · `text-title-lg` (17) · `text-title-xl` (22) · `text-numeral` (26) · `text-reading` (15/1.65, long-form guide prose); standard Tailwind steps (`text-xs`…`text-7xl`) for everything else. **No arbitrary `text-[..px]`.**
-- Type floor: **11px** (`text-caption`) — never `text-[9px]`/`text-[10px]`
+- Cards: `rounded-xl` + `border border-border` + `card-shadow` (`cardClass`). **`border-2` is reserved for one thing: the gold "estás acá" card** (`/stops` and city header).
+- No cards inside cards: rows inside a card are full-bleed and separated with `divide-y divide-border` (notes, documents, guides, search results). `/stops` keeps one card per city, flat, with its flag (product decision).
+- Visited stops recede with a paler surface and `ink-2`, never with `opacity` — they must stay readable.
+- Modals/sheets: `rounded-t-3xl sm:rounded-3xl`, full width on mobile (Modal handles it). The main action goes in `SaveBar` (`ui/Modal.tsx`), last child of the form: always in view, also with the keyboard open (`--kb`, set by `lib/keyboard.ts`).
+- Long forms: what almost never changes goes in `ui/Fold`, closed, with its summary in the row (see "Posición y estado").
+- Buttons: `rounded-full`. Primary = brick + Anton uppercase + `hard-shadow-ink`, 50px. Secondary = `bg-surface-2`, no border. One primary per view.
+- Inputs: `rounded-xl`, `bg-surface-2`, no border, 50px — use `Field`/`inputClass`/`Label` from `ui/`, never reimplement inline
+- Type scale: named tokens in `@theme` — `text-caption` (12) · `text-meta` (13) · `text-title-sm` (14) · `text-title` (16) · `text-title-lg` (18) · `text-title-xl` (22) · `text-numeral` (26) · `text-reading` (15/1.65, long-form guide prose); standard Tailwind steps (`text-xs`…`text-7xl`) for everything else. **No arbitrary `text-[..px]`.**
+- Type floor: **12px** (`text-caption`)
 - Touch targets: **44px minimum everywhere** (`min-h-[44px]`, `rowActionBtn`, `h-11 w-11`; use negative margins to keep visual density)
 - Transitions: `duration-150`
 - Focus rings: `ring-brick/40`
-- TabBar: `border-t-2 border-ink` top rule; active label uppercase extrabold brick (`text-brick`); active pill = `motion.span layoutId="tab-pill"`
-- Fixed bottom overlays: offset with `env(safe-area-inset-bottom)` so they don't cover the TabBar
+- TabBar: floating rounded bar, fixed over the content; active item `text-brick-ink` on a `bg-brick-bg` pill (`motion.span layoutId="tab-pill"`). Every page's `<main>` ends with `pb-tabbar` so its last item clears the bar.
+- Fixed bottom overlays: offset with `max(0.875rem, env(safe-area-inset-bottom))` plus the bar's height (see Toast)
 - `Modal` focuses `[autofocus]` first, then the body's first focusable — put `autoFocus` on the primary input. On mobile it's a bottom sheet with drag-to-dismiss (handle + header zone); `locked` blocks all close paths during mutations.
 - `loading.tsx` skeletons must mirror the real layout (use `HeaderSkeleton` + `rounded-xl` cards) — no shape jumps on hydrate
 - Segmented choices (2–4 options): `SegmentedControl` from `ui/` instead of adjacent buttons or a select

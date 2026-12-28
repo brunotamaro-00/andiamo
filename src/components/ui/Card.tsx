@@ -30,20 +30,21 @@ interface SectionHeaderProps {
   title: string;
   count?: number | string;
   action?: React.ReactNode;
+  className?: string;
 }
 
-export function SectionHeader({ title, count, action }: SectionHeaderProps) {
+/** Title of a card or page section: bold, normal case. `count` sits quietly
+ *  beside it; `action` (or any trailing node) goes to the right. */
+export function SectionHeader({ title, count, action, className = "mb-2" }: SectionHeaderProps) {
   return (
-    <div className="flex items-center justify-between mb-3">
-      <h2 className="label-caps text-ink-3 leading-none">
+    <div className={`flex min-h-[44px] items-center justify-between gap-3 -mt-1.5 ${className}`}>
+      <h2 className="min-w-0 truncate text-title-lg font-bold text-ink">
         {title}
         {count !== undefined && (
-          <span className="ml-2 text-caption text-ink-2 normal-case tracking-normal font-sans font-normal">
-            ({count})
-          </span>
+          <span className="ml-2 text-meta font-medium text-ink-3 font-tabular">{count}</span>
         )}
       </h2>
-      {action && <div className="flex items-center gap-2">{action}</div>}
+      {action && <div className="-mr-2 flex shrink-0 items-center gap-2">{action}</div>}
     </div>
   );
 }

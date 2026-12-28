@@ -25,21 +25,26 @@ Fuente de verdad de la *dirección* visual. Los tokens viven en `src/app/globals
 
 ## Firma (los movimientos que solo Andiamo hace)
 
-1. **Sticker shadow**: offset duro 2px (`card-shadow`) + difuso cálido. Toda
-   elevación es "figurita pegada al papel". Prohibido mezclar con sombras suaves
-   genéricas. Press de CTA = la figurita se aplasta (`translate 2px + shadow-none`).
+1. **Figurita liviana**: un borde fino y un offset duro de 1,5px (`card-shadow`). Toda
+   tarjeta es "figurita pegada al papel". Press de CTA = la figurita se aplasta
+   (`translate 1.5px + shadow-none`). Solo lo que flota (barra, toast) lleva difuso.
 2. **La figurita dorada**: la parada ACTUAL es la figurita especial del álbum —
-   tratamiento gold (borde/fondo gold, `border-t-[3px]` brick como marcador de
-   "activo" en todo el sistema). El momento "estás acá" es el más celebrado de la app.
-3. **Numerales editoriales**: Archivo 900 (`font-numeral`) para todo dato héroe
-   (día del viaje, noches, totales) — numeral grande + `label-caps` debajo, como
-   el número de figurita. Nunca tres cajitas iguales.
-4. **La mano (`Mark`)**: acento en empty states y momentos de marca, pintada con
-   `currentColor`.
+   fondo y borde doble gold, el único `border-2` de la app. El momento "estás acá" es
+   el más celebrado.
+3. **Numerales editoriales**: Archivo 900 (`font-numeral`) para los números
+   (orden de la parada, noches, totales). Los totales de `/stops` son una línea
+   discreta, sin tarjeta: el foco es la parada actual. Nunca tres cajitas iguales.
+4. **La mano (`Mark`)**: en vacíos, errores y al final de las listas largas, como la
+   llama en Spitwise. Nunca al lado de un dato.
 
 ## Rechazos explícitos (defaults que NO usamos)
 
-- Tres columnas de stats idénticas → franja editorial con un numeral dominante.
+- Tres columnas de stats idénticas → una línea con número + palabra.
+- Bloques ladrillo a pantalla y otra tipografía (rediseño total 2026-12, revertido a
+  pedido de Bruno: "perdió su identidad"). Cambios de estética, de a poco y desde acá.
+- Mayúsculas en texto chico y datos encadenados con "·": van en columnas, renglones o
+  frases. La mayúscula es de Anton.
+- Tarjetas dentro de tarjetas: adentro van filas con línea fina.
 - **El timeline de /stops es una lista plana a pedido de Bruno** (2026-08-01):
   bandera en cada card + país en la meta, sin headers por país — se probó la
   agrupación estilo álbum y no gustó; no reintroducirla.
@@ -59,41 +64,45 @@ Fuente de verdad de la *dirección* visual. Los tokens viven en `src/app/globals
     dice qué es y manda a la demo; sumar una cifra que nadie pidió le roba
     atención al único focal.
 - Escala tipográfica: tokens `text-caption/meta/title-sm/title/title-lg/title-xl/numeral`
-  (11/12/13/15/17/22/26) + escala Tailwind estándar. Anton siempre uppercase.
+  (12/13/14/16/18/22/26) + escala Tailwind estándar. Anton siempre uppercase.
   Jerarquía por peso y color antes que por tamaño (Hanken 400–800).
 - Densidad: mobile cómodo — cards `p-4`, listas `gap-3`, grupos separados por
   `space-y-5`+; dentro de un grupo `space-y-2/3`. Base 4px.
 - Texto: 4 niveles — `ink` / `ink-2` / `ink-3` / `ink-faint`. Los tres primeros
-  pasan WCAG AA sobre canvas/surface (ink-3 = 4.9:1 en canvas — no aclarar);
+  pasan WCAG AA sobre canvas/surface (ink-3 también da ≥4.5:1 sobre surface-2 — no aclarar);
   `ink-faint` es solo placeholder/disabled, nunca texto informativo.
 - Acentos como texto: `gold` y `brick` NO alcanzan AA en tamaños chicos — para
   labels usar `gold-ink` / `brick-ink` (los tonos "tinta" existen para eso).
 
 ## Profundidad y superficie (elegida, no mezclar)
 
-- Estrategia única: **borde + sticker shadow**. `border-border` default,
-  `border-strong` hover, `border-2` reservado (city header, TodayCard gold,
-  chips de selección, botones secondary).
-- Inputs más oscuros que la superficie (`surface-2`) — se "hunden" para recibir.
-- Radios: `xs 2 / sm 4 / md 6 (solo CTA sticker) / lg 8 (filas internas) /
-  xl 12 (cards) / 2xl 16 (modales) / full (pills)`. Concéntrico: exterior =
-  interior + padding.
+- Estrategia única: **borde fino + offset duro corto**. `border-border` default,
+  `border-strong` hover, `border-2` solo en la parada actual.
+- Inputs más oscuros que la superficie (`surface-2`), sin borde — se "hunden" para recibir.
+- Radios: `xl 12` (cards, campos) / `3xl 24` (hojas) / `full` (botones, chips, barra).
+  Concéntrico: exterior = interior + padding.
 
 ## Motion
 
 - Tokens en `:root` (transitions.dev): stagger 40 / micro 80 / quick 150 /
   fast 250 / medium 350 / slow 400 / very-slow 500 ms; `--ease-smooth-out`.
-- Springs canónicos en `src/lib/motion.ts` (sheet 420/38, nav 480/36, toast 500/32).
+- Springs canónicos en `src/lib/motion.ts` (hoja y pill de nav sin rebote, toast 500/32).
 - Entradas con `animate-fade-in` + `stagger-*`; cierres más rápidos que aperturas.
 - Reduced motion: media query global + `MotionConfig reducedMotion="user"`.
 
 ## Componentes con medidas
 
-- `Button` primary — sticker CTA: min-h 44px · `rounded-md` · Anton uppercase ·
-  `hard-shadow-ink` · press 2px. Como link: prop `href`.
-- `Card` — `cardClass` (chrome) + `p-4`; hover lift `-translate-y-[2px]` +
-  `hover-shadow-ink`.
-- Label — `label-caps` + color explícito (`text-ink-3` default). Form label:
-  `<Label>`/`labelClass` (mb-1.5).
+- `Button` primary — píldora, min-h 50px · Anton uppercase · `hard-shadow-ink` · press
+  1,5px. Como link: prop `href`. `sm` — 44px.
+- `Card` — `cardClass` (chrome) + `p-4`; hover lift 1px + `hover-shadow-ink`.
+- `SectionHeader` — 18px/700 en minúscula normal, contador al lado, acción a la derecha.
+- Label — `label-text` (13px/600) + color explícito. Form label: `<Label>`/`labelClass`.
+- `SaveBar` — pie de hoja siempre visible; `Fold` — parte del formulario plegada con resumen.
 - Touch: 44px mínimo en todo (`rowActionBtn`, `h-11 w-11`, `min-h-[44px]`).
-- TabBar — píldora `layoutId="tab-pill"`, activo brick, `border-t-2 border-ink`.
+- TabBar — barra flotante: ítems de 48px, píldora `layoutId="tab-pill"`, activo
+  `brick-ink` sobre `brick-bg`. Las páginas dejan lugar con `pb-tabbar`.
+
+## Registro
+
+- **2026-12**: rediseño sutil, el mismo tipo de trabajo que en Spitwise. Mismos datos,
+  pantallas y secciones; cambian superficies, botones, textos, barra, encabezado y hojas.

@@ -152,7 +152,7 @@ export function PullToRefresh() {
       }}
     >
       <span
-        className="mt-[calc(env(safe-area-inset-top)+8px)] grid h-9 w-9 place-items-center rounded-full border-2 border-ink bg-surface text-brick card-shadow"
+        className="mt-[calc(env(safe-area-inset-top)+8px)] grid h-9 w-9 place-items-center rounded-full bg-surface text-brick float-shadow"
         role="status"
         aria-label={refreshing ? "Actualizando" : undefined}
       >

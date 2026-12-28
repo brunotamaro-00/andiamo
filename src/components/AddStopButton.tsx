@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useTransition, useRef, useEffect } from "react";
-import { Plus, AlertCircle, RotateCcw, MapPin, SearchX } from "lucide-react";
+import { Plus, AlertCircle, RotateCcw } from "lucide-react";
 import { createStop } from "@/app/actions/stops";
 import { Button } from "@/components/ui/Button";
-import { Modal } from "@/components/ui/Modal";
+import { Modal, SaveBar } from "@/components/ui/Modal";
+import { Fold } from "@/components/ui/Fold";
 import { inputClass } from "@/components/ui/Field";
 import { Label } from "@/components/ui/Label";
 import { EmptyState } from "@/components/ui/EmptyState";
@@ -15,6 +16,7 @@ import { flagFromCountryCode } from "@/lib/country-currency";
 import { fetchWithTimeout, TIMEOUT_INTERACTIVE_MS } from "@/lib/fetch-timeout";
 import {
   ItineraryPositionPicker,
+  PlacementSummary,
   PositionField,
   PositionPickerFooter,
 } from "@/components/ItineraryPositionPicker";
@@ -44,16 +46,16 @@ export function AddStopButton(props: Props) {
       <button
         onClick={() => setOpen(true)}
         className={[
-          "mt-4 w-full flex items-center justify-center gap-2 py-3 rounded-xl",
-          "border border-dashed border-border-strong bg-surface/50 text-sm text-ink-3",
-          "hover:border-brick-border/50 hover:bg-surface hover:text-ink transition-colors",
+          "mt-4 w-full flex min-h-[50px] items-center justify-center gap-2 rounded-full",
+          "border border-dashed border-border-strong bg-surface/50 text-title font-semibold text-ink-2",
+          "hover:bg-surface hover:text-ink transition-colors",
           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick",
           "focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
         ]
           .filter(Boolean)
           .join(" ")}
       >
-        <Plus size={14} strokeWidth={1.5} aria-hidden="true" />
+        <Plus size={16} strokeWidth={2} aria-hidden="true" />
         Agregar ciudad
       </button>
       {open && <AddStopModal {...props} onClose={() => setOpen(false)} />}
@@ -78,6 +80,7 @@ function AddStopModal({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [nights, setNights] = useState(3);
   const [isCandidate, setIsCandidate] = useState(false);
+  const [placeOpen, setPlaceOpen] = useState(false);
   // Default: at the end of the trip — the overwhelmingly common case.
   const [slot, setSlot] = useState(stops.length);
   const [isPending, startTransition] = useTransition();
@@ -187,13 +190,13 @@ function AddStopModal({
       <Modal title="Agregar ciudad" onClose={onClose} locked={isPending}>
         {/* The chosen city as the header of its own form — it used to sit in a
             chip *below* the search box that still held the same name. */}
-        <div className="flex items-center gap-3 rounded-xl border-2 border-ink bg-surface px-3 py-3 card-shadow">
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-surface py-2 pl-4 pr-2 card-shadow">
           <span className="min-w-0 flex-1">
-            <span className="block truncate font-display text-base uppercase tracking-tight text-ink">
+            <span className="block truncate font-display text-title-xl uppercase text-ink">
               {selected.name}
             </span>
-            <span className="mt-0.5 block truncate text-caption text-ink-3">
-              {selected.admin1 ? `${selected.admin1} · ` : ""}
+            <span className="block truncate text-meta text-ink-2">
+              {selected.admin1 ? `${selected.admin1}, ` : ""}
               {selected.country}
             </span>
           </span>
@@ -203,9 +206,7 @@ function AddStopModal({
               setStep("search");
               setResults([]);
             }}
-            // Quiet on purpose: inside a border-2 card, a second heavy frame
-            // would compete with the city name for the focal point.
-            className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-3 label-caps text-ink-3 transition-colors duration-150 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+            className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-3 label-text text-ink-3 transition-colors duration-150 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
           >
             <RotateCcw size={12} strokeWidth={2} aria-hidden="true" />
             Cambiar
@@ -214,7 +215,7 @@ function AddStopModal({
 
         <form action={handleSubmit} className="space-y-3">
           {submitError && (
-            <p className="text-xs text-danger flex items-center gap-1.5" role="alert">
+            <p className="text-sm text-danger flex items-center gap-1.5" role="alert">
               <AlertCircle size={12} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
               {submitError}
             </p>
@@ -222,29 +223,43 @@ function AddStopModal({
 
           <NightsStepper value={nights} onChange={setNights} />
 
-          <PositionField
-            spine={stops}
-            moving={moving}
-            slot={slot}
-            tripStartStr={tripStartStr}
-            onOpen={() => setStep("position")}
-          />
+          <Fold
+            label="Posición y estado"
+            summary={
+              <PlacementSummary
+                spine={stops}
+                moving={moving}
+                slot={slot}
+                tripStartStr={tripStartStr}
+              />
+            }
+            open={placeOpen}
+            onToggle={() => setPlaceOpen((v) => !v)}
+          >
+            <PositionField
+              spine={stops}
+              moving={moving}
+              slot={slot}
+              tripStartStr={tripStartStr}
+              onOpen={() => setStep("position")}
+            />
 
-          <ToggleRow
-            label="Tentativa (sin decidir)"
-            hint="Recibe fechas pero no corre al resto del viaje."
-            checked={isCandidate}
-            onChange={setIsCandidate}
-          />
+            <ToggleRow
+              label="Tentativa (sin decidir)"
+              hint="Recibe fechas pero no corre al resto del viaje."
+              checked={isCandidate}
+              onChange={setIsCandidate}
+            />
+          </Fold>
 
-          <div className="flex gap-2">
+          <SaveBar>
             <Button type="button" variant="secondary" className="flex-1" onClick={onClose}>
               Cancelar
             </Button>
             <Button type="submit" variant="primary" className="flex-1" loading={isPending}>
               {isPending ? "Agregando..." : "Agregar"}
             </Button>
-          </div>
+          </SaveBar>
         </form>
       </Modal>
     );
@@ -265,7 +280,7 @@ function AddStopModal({
           className={inputClass}
         />
         {geoError && (
-          <p className="text-xs text-danger flex items-center gap-1.5 mt-1" role="alert">
+          <p className="text-sm text-danger flex items-center gap-1.5 mt-1" role="alert">
             <AlertCircle size={12} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
             {geoError}
           </p>
@@ -295,7 +310,6 @@ function AddStopModal({
 
         {!searching && results.length === 0 && (
           <EmptyState
-            icon={query.length >= 2 ? SearchX : MapPin}
             title={
               query.length >= 2
                 ? `Sin resultados para "${query}"`
@@ -310,7 +324,7 @@ function AddStopModal({
         )}
 
         {results.length > 0 && (
-        <div className="space-y-1">
+        <div className="-mx-5 divide-y divide-border">
           {results.map((r, i) => (
             <button
               key={i}
@@ -320,13 +334,17 @@ function AddStopModal({
                 setResults([]);
                 setStep("detail");
               }}
-              className="w-full text-left px-3 py-2.5 rounded-lg bg-surface-2 hover:bg-border transition-colors border border-border hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
+              className="block w-full min-h-[60px] text-left px-5 py-2.5 hover:bg-surface-2/60 active:bg-surface-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick/40"
             >
-              <p className="text-sm font-medium text-ink">
+              <p className="text-title font-semibold text-ink">
                 {r.name}{r.admin1 ? `, ${r.admin1}` : ""}
               </p>
-              <p className="text-xs text-ink-3">
-                {r.country} · {r.latitude.toFixed(2)}, {r.longitude.toFixed(2)}
+              <p className="flex justify-between gap-3 text-meta text-ink-3">
+                <span className="truncate">{r.country}</span>
+                {/* Tells same-named towns apart */}
+                <span className="shrink-0 font-tabular">
+                  {r.latitude.toFixed(2)}, {r.longitude.toFixed(2)}
+                </span>
               </p>
             </button>
           ))}

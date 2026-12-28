@@ -5,7 +5,6 @@ import { login } from "@/app/actions/auth";
 import { Lockup } from "@/components/Brand";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
-import { Label } from "@/components/ui/Label";
 import { cardClass } from "@/components/ui/Card";
 import { isAuthenticated } from "@/lib/auth";
 import { BRAND_NAME, BRAND_OG_IMAGE, BRAND_TAGLINE, BRAND_TITLE } from "@/lib/brand";
@@ -61,14 +60,14 @@ export default async function LoginPage({ searchParams }: Props) {
         <Lockup size="xl" tagline={BRAND_TAGLINE} />
       </div>
 
-      <div className="w-full max-w-xs flex flex-col gap-4">
+      <div className="w-full max-w-sm flex flex-col gap-4">
         {IS_DEMO ? (
           /* En el propio deploy de demo no hay nada que explicar ni que elegir:
              una pantalla, un botón, adentro. Quién sos lo resuelve el server
              (siempre Bruno) — ver actions/auth.ts. */
           <form action={login} className={`${CARD} animate-slide-up stagger-2`}>
             <input type="hidden" name="from" value={from} />
-            <p className="text-sm text-ink-2 leading-relaxed">
+            <p className="text-title leading-relaxed text-ink-2">
               Estás entrando a la demo pública de Andiamo: la misma app que usamos en el viaje,
               con datos de ejemplo que se regeneran cada noche.
             </p>
@@ -82,8 +81,8 @@ export default async function LoginPage({ searchParams }: Props) {
                 el CV, así que la demo es el único focal de la pantalla y la
                 contraseña se pliega abajo. */}
             <section className={`${CARD} animate-slide-up stagger-2`}>
-              <Label as="p">¿Venís desde mi CV o LinkedIn?</Label>
-              <p className="text-sm text-ink-2 leading-relaxed">
+              <h1 className="mb-1.5 text-title-lg font-bold text-ink">¿Venís desde mi CV o LinkedIn?</h1>
+              <p className="text-title leading-relaxed text-ink-2">
                 Andiamo es la app que usamos todos los días en el viaje: itinerario, guías,
                 documentos y los gastos en vivo. La demo pública es exactamente la misma app,
                 con datos de ejemplo.
@@ -99,7 +98,7 @@ export default async function LoginPage({ searchParams }: Props) {
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </Button>
               <p className="mt-2.5 text-caption text-ink-3 text-center text-balance">
-                Next.js 16 · React 19 · Prisma · PWA offline
+                Next.js 16, React 19, Prisma y PWA sin conexión
               </p>
             </section>
 
@@ -107,7 +106,7 @@ export default async function LoginPage({ searchParams }: Props) {
                 hay un error que mostrar. `<details>` nativo — la pantalla sigue
                 funcionando sin JS, igual que el resto del login. */}
             <details open={error !== null} className="group animate-slide-up stagger-3">
-              <summary className="flex items-center justify-center gap-1 min-h-[44px] cursor-pointer list-none label-caps text-ink-3 hover:text-ink-2 transition-colors duration-150 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 [&::-webkit-details-marker]:hidden">
+              <summary className="flex items-center justify-center gap-1 min-h-[44px] cursor-pointer list-none text-sm font-semibold text-ink-2 hover:text-ink transition-colors duration-150 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 [&::-webkit-details-marker]:hidden">
                 <ChevronRight
                   className="w-3.5 h-3.5 transition-transform duration-150 group-open:rotate-90 motion-reduce:transition-none"
                   aria-hidden="true"
@@ -139,7 +138,7 @@ export default async function LoginPage({ searchParams }: Props) {
                   id="login-error"
                   role="alert"
                   aria-live="polite"
-                  className="text-danger text-xs font-semibold uppercase tracking-wide empty:hidden"
+                  className="text-danger text-sm font-semibold empty:hidden"
                 >
                   {error}
                 </p>

@@ -5,7 +5,7 @@ export default function Loading() {
   return (
     <div className="min-h-full bg-canvas">
       <HeaderSkeleton />
-      <main className="px-4 py-5 max-w-lg mx-auto pb-24 space-y-3">
+      <main className="px-4 py-5 max-w-lg mx-auto pb-tabbar space-y-3">
         {/* Doc title */}
         <Skeleton className="h-10 w-2/3" />
         {/* Markdown article */}

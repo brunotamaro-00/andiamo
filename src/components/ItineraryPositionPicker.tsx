@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { ChevronRight, Plus } from "lucide-react";
 import { Flag } from "@/components/Flag";
 import { Button } from "@/components/ui/Button";
+import { SaveBar } from "@/components/ui/Modal";
 import { labelClass } from "@/components/ui/Field";
 import { springSheet } from "@/lib/motion";
 import {
@@ -97,22 +98,22 @@ export function ItineraryPositionPicker({
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={springSheet}
-                className="mx-5 my-2 block w-[calc(100%-2.5rem)] rounded-lg border-2 border-brick bg-brick-bg px-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+                className="mx-5 my-2 block w-[calc(100%-2.5rem)] rounded-xl border border-brick bg-brick-bg px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
               >
                 <span className="flex items-baseline gap-2">
                   <Flag flag={moving.countryFlag} className="text-sm" />
-                  <span className="font-display text-title-sm uppercase tracking-wide text-brick-ink">
+                  <span className="font-display text-title uppercase text-brick-ink">
                     {moving.name || "Nueva ciudad"}
                   </span>
-                  <span className="ml-auto text-caption font-semibold text-brick-ink">
+                  <span className="ml-auto text-meta font-semibold text-brick-ink">
                     {nightsLabel(moving.nights)}
                   </span>
                 </span>
-                <span className="mt-0.5 block text-caption text-ink-2">
+                <span className="mt-0.5 block text-meta text-ink-2">
                   {movingRow.arrival
                     ? `Llega el ${formatDay(movingRow.arrival)}`
-                    : "Sin fecha — falta el inicio del viaje"}
-                  {moving.isCandidate && " · tentativa"}
+                    : "Sin fecha: falta el inicio del viaje"}
+                  {moving.isCandidate && ", tentativa"}
                 </span>
               </motion.button>
             ) : (
@@ -129,7 +130,7 @@ export function ItineraryPositionPicker({
                 >
                   {stop.name}
                 </span>
-                <span className="ml-auto shrink-0 text-caption tabular-nums text-ink-3">
+                <span className="ml-auto shrink-0 text-meta tabular-nums text-ink-3">
                   {row?.arrival ? formatDay(row.arrival) : nightsLabel(stop.nights)}
                 </span>
               </div>
@@ -148,13 +149,11 @@ export function ItineraryPositionPicker({
  */
 export function PositionPickerFooter({ onDone }: { onDone: () => void }) {
   return (
-    // `bottom-0` sticks to the scroll container's padding edge, so the sheet's
-    // own safe-area padding stays below the bar — don't add it again here.
-    <div className="sticky bottom-0 -mx-5 border-t border-border bg-surface px-5 pb-3 pt-3">
+    <SaveBar>
       <Button type="button" variant="primary" className="w-full" onClick={onDone}>
         Listo
       </Button>
-    </div>
+    </SaveBar>
   );
 }
 
@@ -185,14 +184,14 @@ export function PositionField({
       <button
         type="button"
         onClick={onOpen}
-        className="flex min-h-[44px] w-full items-center gap-3 rounded-xl border border-border bg-surface-2 px-3 py-2.5 text-left transition-colors duration-150 hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+        className="flex min-h-[56px] w-full items-center gap-3 rounded-xl bg-surface-2 px-4 py-2.5 text-left transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
       >
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-sm text-ink">
+          <span className="block truncate text-title font-medium text-ink">
             {slotLabel(spine, slot)}
           </span>
           {arrival && (
-            <span className="mt-0.5 block text-caption text-ink-3">
+            <span className="block text-meta text-ink-2">
               Llega el {formatDay(arrival)}
             </span>
           )}
@@ -205,6 +204,32 @@ export function PositionField({
         />
       </button>
     </div>
+  );
+}
+
+/** What the closed "Posición y estado" fold says: where the city goes, when it
+ *  arrives and whether it is confirmed. */
+export function PlacementSummary({
+  spine,
+  moving,
+  slot,
+  tripStartStr,
+}: {
+  spine: SpineStop[];
+  moving: MovingStop;
+  slot: number;
+  tripStartStr: string | null;
+}) {
+  const arrival =
+    previewItinerary(spine, moving, slot, tripStartStr).find((r) => r.isMoving)?.arrival ?? null;
+  return (
+    <>
+      <span className="block truncate">{slotLabel(spine, slot)}</span>
+      <span className="block">
+        {arrival ? `Llega el ${formatDay(arrival)}, ` : ""}
+        {moving.isCandidate ? "tentativa" : arrival ? "confirmada" : "Confirmada"}
+      </span>
+    </>
   );
 }
 

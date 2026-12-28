@@ -36,6 +36,7 @@ function subscribeSheet(cb: () => void) {
  * to the page behind a sheet that was still covering it. */
 let scrollLockDepth = 0;
 let restoreScrollY = 0;
+let restorePath = "";
 
 /** Open modals, innermost last — so only the top one answers Escape. */
 const modalStack: string[] = [];
@@ -46,6 +47,7 @@ function acquireScrollLock(): () => void {
 
   if (scrollLockDepth === 0) {
     restoreScrollY = scrollRoot.scrollTop;
+    restorePath = window.location.pathname;
     scrollRoot.style.overflow = "hidden";
     scrollRoot.setAttribute("inert", "");
   }
@@ -58,7 +60,9 @@ function acquireScrollLock(): () => void {
     scrollLockDepth -= 1;
     if (scrollLockDepth > 0) return;
     scrollRoot.style.overflow = "";
-    scrollRoot.scrollTop = restoreScrollY;
+    // A sheet that ends in a redirect (creating a city) unmounts on the new
+    // page: that one opens at the top, not where the list was.
+    scrollRoot.scrollTop = window.location.pathname === restorePath ? restoreScrollY : 0;
     scrollRoot.removeAttribute("inert");
   };
 }
@@ -101,15 +105,12 @@ export function Modal({ title, onClose, children, locked = false, onBack }: Moda
     setOpen(false);
   }
 
-  /* Restore focus to the element that opened the modal */
+  /* Focus first focusable element + iOS-safe scroll-lock + inert background.
+     Safe to inert #scroll-root because the modal is rendered outside it via portal.
+     On close, focus goes back to the opener — after the release, because an
+     element inside an inert tree can't take focus. */
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
-    return () => { opener?.focus(); };
-  }, []);
-
-  /* Focus first focusable element + iOS-safe scroll-lock + inert background.
-     Safe to inert #scroll-root because the modal is rendered outside it via portal. */
-  useEffect(() => {
     const panel = panelRef.current;
     if (panel) {
       // Honor autoFocus first; otherwise focus the body's first focusable —
@@ -124,6 +125,7 @@ export function Modal({ title, onClose, children, locked = false, onBack }: Moda
     modalStack.push(titleId);
     return () => {
       releaseLock();
+      opener?.focus({ preventScroll: true });
       const at = modalStack.lastIndexOf(titleId);
       if (at !== -1) modalStack.splice(at, 1);
     };
@@ -164,7 +166,7 @@ export function Modal({ title, onClose, children, locked = false, onBack }: Moda
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: reduced ? { duration: 0 } : { duration: 0.15 } }}
           transition={reduced ? { duration: 0 } : { duration: 0.18 }}
-          className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center bg-black/30 backdrop-blur-sm px-4 pt-4 pb-0 sm:p-4"
+          className="fixed inset-0 z-[9999] flex items-end sm:items-center justify-center bg-ink/45 pb-(--kb) sm:px-4"
           onMouseDown={(e) => { if (e.target === e.currentTarget) requestClose(); }}
         >
           <motion.div
@@ -192,7 +194,7 @@ export function Modal({ title, onClose, children, locked = false, onBack }: Moda
             onDragEnd={(_, info) => {
               if (info.offset.y > 110 || info.velocity.y > 700) requestClose();
             }}
-            className="w-full max-w-sm bg-surface rounded-t-2xl sm:rounded-2xl border border-b-0 sm:border-b border-border max-h-[92dvh] flex flex-col"
+            className="w-full max-w-lg sm:max-w-md overflow-hidden bg-surface rounded-t-3xl sm:rounded-3xl max-h-[calc(92dvh-var(--kb))] flex flex-col"
             onMouseDown={(e) => e.stopPropagation()}
           >
             {/* Drag zone: handle + header (mobile) */}
@@ -203,9 +205,9 @@ export function Modal({ title, onClose, children, locked = false, onBack }: Moda
               }}
             >
               <div className="flex justify-center pt-2.5 sm:hidden" aria-hidden="true">
-                <div className="h-1 w-10 rounded-full bg-border-strong" />
+                <div className="h-1.5 w-10 rounded-full bg-border" />
               </div>
-              <div className="flex items-center justify-between px-5 pt-3 sm:pt-5 pb-4 border-b border-border">
+              <div className="flex items-center justify-between px-5 pt-2 sm:pt-4 pb-2">
                 <div className="flex items-center gap-1 min-w-0">
                   {onBack && (
                     <IconButton
@@ -216,15 +218,15 @@ export function Modal({ title, onClose, children, locked = false, onBack }: Moda
                       className="-ml-3 shrink-0"
                     />
                   )}
-                  <h3 id={titleId} className="font-display text-title uppercase tracking-wide text-ink leading-none truncate">
+                  <h3 id={titleId} className="font-display text-title-xl uppercase text-ink truncate">
                     {title}
                   </h3>
                 </div>
-                <IconButton label="Cerrar" icon={X} onClick={requestClose} />
+                <IconButton label="Cerrar" icon={X} iconSize={18} onClick={requestClose} className="-mr-3" />
               </div>
             </div>
             {/* Scrollable body */}
-            <div ref={bodyRef} className="px-5 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:pb-4 overflow-y-auto overscroll-contain space-y-4 flex-1">
+            <div ref={bodyRef} className="px-5 pt-1 pb-(--sheet-pb) [--sheet-pb:max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain scroll-pb-24 space-y-4 flex-1">
               {children}
             </div>
           </motion.div>
@@ -238,4 +240,16 @@ export function Modal({ title, onClose, children, locked = false, onBack }: Moda
   if (!mounted) return null;
   const portalTarget = document.getElementById("modal-root") ?? document.body;
   return createPortal(content, portalTarget);
+}
+
+/** Footer of a sheet with its main action. It sticks to the bottom edge, so
+ *  Guardar stays in view however long the form is, also with the phone keyboard
+ *  open (`--kb`). Must be the last child of the form, and the form the last
+ *  child of the sheet: it paints over the body's bottom padding. */
+export function SaveBar({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="sticky bottom-[calc(-1*var(--sheet-pb))] z-10 -mx-5 -mb-(--sheet-pb) flex gap-2 bg-surface px-5 pb-(--sheet-pb) pt-3">
+      {children}
+    </div>
+  );
 }

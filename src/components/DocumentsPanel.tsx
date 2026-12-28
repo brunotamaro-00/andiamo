@@ -15,8 +15,8 @@ import { isTempId, tempId } from "@/lib/temp-id";
 import { useOptimisticList } from "@/lib/use-optimistic-list";
 import { Card, SectionHeader } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { Modal } from "@/components/ui/Modal";
-import { Field, SelectField, TextareaField, inputClass } from "@/components/ui/Field";
+import { Modal, SaveBar } from "@/components/ui/Modal";
+import { Field, SelectField, TextareaField, inputClass, labelClass } from "@/components/ui/Field";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { InlineDeleteConfirm } from "@/components/ui/InlineDeleteConfirm";
 import { MutationErrorBanner } from "@/components/ui/MutationErrorBanner";
@@ -101,7 +101,7 @@ type DocAction =
   | { type: "update"; doc: Document };
 
 const docActionBtnClass =
-  "flex-1 inline-flex items-center justify-center gap-1.5 rounded-full border-2 border-ink px-3 py-2 label-caps text-ink min-h-[44px] transition-colors duration-150 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 disabled:opacity-40";
+  "flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-surface-2 px-4 py-2 text-title font-semibold text-ink min-h-[50px] transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 disabled:opacity-40";
 
 /** Downloads an uploaded file to the device. On mobile, prefers the native
  *  share sheet (Save to Files / Photos). Offline cache is automatic via the
@@ -294,7 +294,6 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
 
       {optimisticDocs.length === 0 ? (
         <EmptyState
-          icon={FileText}
           title="Sin documentos"
           description={
             IS_DEMO
@@ -310,7 +309,7 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
         />
       ) : (
         <div
-          className={`space-y-2 transition-opacity ${isPending ? "opacity-70" : ""}`}
+          className={`-mx-4 -mb-4 divide-y divide-border border-t border-border transition-opacity ${isPending ? "opacity-70" : ""}`}
         >
           {sortedDocs.map((doc) => {
             const Icon = KIND_ICON[doc.kind] ?? FileText;
@@ -318,26 +317,24 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
             return (
               <div
                 key={doc.id}
-                className="flex items-center gap-1 p-2.5 rounded-lg bg-surface-2/40 border border-border transition-colors hover:border-border-strong"
+                className="flex items-center gap-1 pr-2"
               >
-                {/* Tapping the card opens the detail sheet (edit/delete). */}
+                {/* Tapping the row opens the detail sheet (edit/delete). */}
                 <button
                   onClick={() => setOpenId(doc.id)}
                   disabled={isTempId(doc.id)}
-                  className="flex-1 min-w-0 flex items-center gap-2.5 text-left rounded-lg px-1 py-1 -my-1 transition-colors hover:bg-surface-2/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick disabled:cursor-default"
+                  className="flex min-h-[64px] min-w-0 flex-1 items-center gap-3 py-3 pl-4 text-left transition-colors hover:bg-surface-2/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick/40 disabled:cursor-default"
                   aria-label={`Ver detalle de "${doc.label}"`}
                 >
-                  <Icon size={18} strokeWidth={1.5} aria-hidden="true" className="text-ink-3 shrink-0" />
+                  <KindIcon icon={Icon} />
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-ink truncate">
-                      {doc.label}
-                    </p>
-                    <p className="text-xs text-ink-2">
-                      {KIND_LABEL[doc.kind] ?? doc.kind}
-                      {date ? ` · ${date}` : ""}
+                    <p className="truncate text-title font-semibold text-ink">{doc.label}</p>
+                    <p className="flex flex-wrap gap-x-3 text-meta text-ink-2">
+                      <span>{KIND_LABEL[doc.kind] ?? doc.kind}</span>
+                      {date && <span>{date}</span>}
                     </p>
                     {doc.note && (
-                      <p className="text-xs text-ink-3 truncate mt-0.5">
+                      <p className="truncate text-meta text-ink-3">
                         {doc.note}
                       </p>
                     )}
@@ -349,7 +346,7 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Abrir ${doc.label}`}
-                  className={`${actionBtn} text-brick hover:text-brick-hover hover:bg-surface-2 shrink-0`}
+                  className={`${actionBtn} text-brick hover:text-brick-hover hover:bg-surface-2`}
                 >
                   <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />
                 </a>
@@ -381,6 +378,19 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
         />
       )}
     </Card>
+  );
+}
+
+/** Kind of document on its gold tint. The colour never travels alone: the name
+ *  of the kind is always written beside it. */
+function KindIcon({ icon: Icon }: { icon: LucideIcon }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold-bg text-gold-ink"
+    >
+      <Icon size={19} strokeWidth={1.75} />
+    </span>
   );
 }
 
@@ -451,7 +461,7 @@ function DocEditForm({
         type="date"
         value={docDate}
         onChange={(e) => setDocDate(e.target.value)}
-        hint="Opcional — ordena los documentos por esta fecha"
+        hint="Opcional. Ordena los documentos."
       />
       {doc.source === "link" && (
         <Field
@@ -465,14 +475,14 @@ function DocEditForm({
         />
       )}
       <MutationErrorBanner message={error} />
-      <div className="flex gap-2 pt-1">
+      <SaveBar>
         <Button type="button" variant="secondary" className="flex-1" onClick={onCancel} disabled={busy}>
           Cancelar
         </Button>
         <Button type="submit" variant="primary" className="flex-1" loading={busy}>
           Guardar
         </Button>
-      </div>
+      </SaveBar>
     </form>
   );
 }
@@ -516,20 +526,18 @@ function DocDetailModal({
     <Modal title="Documento" onClose={onClose}>
       <div className="space-y-4">
         <div className="flex items-center gap-3">
-          <span className="grid place-items-center h-11 w-11 rounded-lg bg-surface-2 text-ink-3 shrink-0">
-            <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
-          </span>
+          <KindIcon icon={Icon} />
           <div className="min-w-0">
-            <p className="text-base font-semibold text-ink truncate">{doc.label}</p>
-            <p className="text-xs text-ink-2">
-              {KIND_LABEL[doc.kind] ?? doc.kind}
-              {date ? ` · ${date}` : ""}
+            <p className="text-title-lg font-bold leading-snug text-ink">{doc.label}</p>
+            <p className="flex flex-wrap gap-x-3 text-meta text-ink-2">
+              <span>{KIND_LABEL[doc.kind] ?? doc.kind}</span>
+              {date && <span>{date}</span>}
             </p>
           </div>
         </div>
 
         {doc.note && (
-          <p className="text-sm text-ink-2 whitespace-pre-wrap rounded-lg bg-surface-2/40 border border-border p-3">
+          <p className="text-title leading-relaxed text-ink-2 whitespace-pre-wrap">
             {doc.note}
           </p>
         )}
@@ -552,7 +560,7 @@ function DocDetailModal({
         {confirming ? (
           <InlineDeleteConfirm label={doc.label} onConfirm={onDelete} onCancel={() => setConfirming(false)} />
         ) : (
-          <div className="flex gap-2 border-t border-border pt-3">
+          <div className="flex gap-2">
             <Button type="button" variant="secondary" className="flex-1" onClick={() => setEditing(true)}>
               <Pencil size={14} strokeWidth={1.5} aria-hidden="true" />
               Editar
@@ -658,7 +666,7 @@ function LinkForm({
           name="note"
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Opcional — descripción o detalle del documento"
+          placeholder="Opcional: descripción o detalle"
         />
         <SelectField
           label="Tipo"
@@ -678,7 +686,7 @@ function LinkForm({
           type="date"
           value={docDate}
           onChange={(e) => setDocDate(e.target.value)}
-          hint="Opcional — ordena los documentos por esta fecha"
+          hint="Opcional. Ordena los documentos."
         />
         <Field
           label="URL"
@@ -691,14 +699,14 @@ function LinkForm({
           hint="Link a la reserva, entrada o check-in online"
         />
         <MutationErrorBanner message={error} />
-        <div className="flex gap-2 pt-1">
+        <SaveBar>
           <Button type="button" variant="secondary" className="flex-1" onClick={onClose} disabled={busy}>
             Cancelar
           </Button>
           <Button type="submit" variant="primary" className="flex-1" loading={busy}>
             Guardar
           </Button>
-        </div>
+        </SaveBar>
     </form>
   );
 }
@@ -880,7 +888,7 @@ function UploadForm({
           name="note"
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Opcional — descripción o detalle del documento"
+          placeholder="Opcional: descripción o detalle"
         />
         <SelectField
           label="Tipo"
@@ -900,10 +908,10 @@ function UploadForm({
           type="date"
           value={docDate}
           onChange={(e) => setDocDate(e.target.value)}
-          hint="Opcional — ordena los documentos por esta fecha"
+          hint="Opcional. Ordena los documentos."
         />
         <div>
-          <label htmlFor={fileInputId} className="block text-left label-caps text-ink-3 mb-1.5 leading-none">Archivo</label>
+          <label htmlFor={fileInputId} className={labelClass}>Archivo</label>
           <input
             id={fileInputId}
             ref={fileRef}
@@ -911,15 +919,15 @@ function UploadForm({
             accept={ACCEPT}
             onChange={handleFileChange}
             disabled={uploading}
-            className={`${inputClass} h-[42px] py-0 flex items-center cursor-pointer file:mr-3 file:my-0 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-border file:text-ink hover:file:bg-border-strong`}
+            className={`${inputClass} cursor-pointer file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-border file:text-ink hover:file:bg-border-strong`}
           />
           <p className="text-caption text-ink-3 mt-1">
-            PDF, JPG, PNG o WebP · máximo 20 MB
+            PDF, JPG, PNG o WebP de hasta 20 MB
           </p>
         </div>
 
         {error && (
-          <p className="text-danger text-xs flex items-center gap-1.5" role="alert">
+          <p className="text-danger text-sm flex items-center gap-1.5" role="alert">
             <AlertCircle size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
             {error}
           </p>
@@ -935,7 +943,7 @@ function UploadForm({
           </div>
         )}
 
-        <div className="flex gap-2 pt-1">
+        <SaveBar>
           <Button
             type="button"
             variant="secondary"
@@ -959,7 +967,7 @@ function UploadForm({
               "Subir"
             )}
           </Button>
-        </div>
+        </SaveBar>
       </div>
   );
 }

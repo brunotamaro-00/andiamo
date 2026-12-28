@@ -45,7 +45,7 @@ depender del service worker.
 | Componente | Cuándo |
 |---|---|
 | `<Wordmark size="sm" \| "lg" \| "xl" tone />` | Firma obligatoria del header de cada pantalla (`PageHeader`). `sm` header · `lg` 404 · `xl` login. |
-| `<Mark className tone />` | La mano sola. Se pinta con `currentColor`, así que cualquier `text-*` la tiñe. |
+| `<Mark className tone />` | La mano sola. Se pinta con `currentColor`, así que cualquier `text-*` la tiñe. Va en vacíos (`EmptyState`), errores y al final de las listas largas (`ListEnd`), nunca al lado de un dato. |
 | `<Lockup orientation tagline size tone />` | Pantallas donde la marca *es* el contenido: login, 404. |
 | `<BrandDots />` | Acento decorativo (tres puntos decrecientes en ladrillo) para cerrar un título sin meter otra regla. |
 

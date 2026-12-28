@@ -12,18 +12,19 @@
  */
 import type { Transition } from "motion/react";
 
-/** Nav / segmented pill — snappy, low travel (TabBar, SegmentedControl). */
+/** Nav / segmented pill (TabBar, SegmentedControl). No bounce: interrupted
+ *  mid-way it simply continues from where it is. */
 export const springNav: Transition = {
   type: "spring",
-  stiffness: 480,
-  damping: 36,
+  bounce: 0,
+  visualDuration: 0.25,
 };
 
-/** Sheet / modal panel — a touch softer for a larger surface (Modal). */
+/** Sheet / modal panel (Modal). Closing is not a spring: 150ms + easeSmooth. */
 export const springSheet: Transition = {
   type: "spring",
-  stiffness: 420,
-  damping: 38,
+  bounce: 0,
+  visualDuration: 0.32,
 };
 
 /** Toast — quick, tight settle (Toast). */

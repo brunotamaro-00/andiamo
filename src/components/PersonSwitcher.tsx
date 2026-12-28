@@ -83,7 +83,7 @@ export function PersonSwitcher({ person, promptWhenUnset = false }: Props) {
     ...PEOPLE.map((p) => ({
       value: p as string,
       label: personLabel(p),
-      hint: "Su mitad de los gastos compartidos + sus gastos propios",
+      hint: "Su mitad de los gastos compartidos y sus gastos propios",
     })),
     { value: "ambos", label: "Ambos", hint: "Todos los gastos del viaje, sin dividir" },
   ];
@@ -94,9 +94,11 @@ export function PersonSwitcher({ person, promptWhenUnset = false }: Props) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Ver gastos de: ${personLabel(person)}. Cambiar`}
-        className="min-h-[44px] label-caps text-ink-3 hover:text-ink-2 transition-colors duration-150 px-3 rounded-full hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+        className="group flex min-h-[44px] items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
       >
-        {personLabel(person)}
+        <span className="rounded-full bg-surface-2 px-3 py-1.5 text-meta font-semibold text-ink transition-colors duration-150 group-hover:bg-border">
+          {personLabel(person)}
+        </span>
       </button>
 
       {(open || prompting) && (
@@ -115,14 +117,14 @@ export function PersonSwitcher({ person, promptWhenUnset = false }: Props) {
                   autoFocus={i === 0}
                   disabled={isPending}
                   onClick={() => choose(opt.value)}
-                  className={`w-full text-left min-h-[44px] px-3 py-2.5 rounded-lg border-2 transition-colors duration-150 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 ${
+                  className={`w-full text-left min-h-[56px] px-4 py-3 rounded-2xl transition-colors duration-150 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 ${
                     active
-                      ? "bg-brick-bg border-brick"
-                      : "bg-surface-2 border-border hover:border-border-strong"
+                      ? "bg-brick-bg"
+                      : "bg-surface-2 hover:bg-border"
                   }`}
                 >
                   <span
-                    className={`block label-caps ${
+                    className={`block text-base font-bold ${
                       active ? "text-brick-ink" : "text-ink"
                     }`}
                   >

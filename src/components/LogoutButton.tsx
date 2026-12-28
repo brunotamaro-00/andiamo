@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
+import { LogOut } from "lucide-react";
 import { logout } from "@/app/actions/auth";
 
 /** Total budget for the cache wipe. Logging out must never be blocked by the
@@ -52,9 +53,11 @@ export function LogoutButton() {
           await logout();
         })
       }
-      className="min-h-[44px] label-caps text-ink-3 hover:text-ink-2 transition-colors duration-150 px-3 rounded-full hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 disabled:opacity-50"
+      aria-label="Salir"
+      title="Salir"
+      className="-mr-2 flex h-11 w-11 items-center justify-center text-ink-2 hover:text-ink transition-colors duration-150 rounded-full hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 disabled:opacity-50"
     >
-      Salir
+      <LogOut size={18} strokeWidth={1.75} aria-hidden="true" />
     </button>
   );
 }

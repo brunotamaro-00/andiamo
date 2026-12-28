@@ -56,7 +56,7 @@ function TaskCheck({ state }: { state: "done" | "todo" | "maybe" }) {
   }
   return (
     <span
-      className="inline-block w-4 h-4 mr-1.5 -mt-0.5 rounded-xs border-2 border-border-strong align-middle shrink-0"
+      className="inline-block w-4 h-4 mr-1.5 -mt-0.5 rounded-xs border border-border-strong align-middle shrink-0"
       aria-hidden="true"
     />
   );
@@ -80,12 +80,12 @@ const components: Components = {
     <h2 className="font-display uppercase text-2xl text-ink !mt-0">{children}</h2>
   ),
   h2: ({ children }) => (
-    <h2 className="font-display uppercase text-xl text-ink pt-4 border-t-2 border-border first:pt-0 first:border-t-0">
+    <h2 className="font-display uppercase text-xl text-ink pt-5 border-t border-border first:pt-0 first:border-t-0">
       {children}
     </h2>
   ),
   h3: ({ children }) => (
-    <h3 className="label-caps text-ink-3 pt-2">
+    <h3 className="text-title font-bold text-ink pt-2">
       {children}
     </h3>
   ),
@@ -94,7 +94,7 @@ const components: Components = {
   a: ({ href, children }) => <ExternalLink href={href ?? "#"}>{children}</ExternalLink>,
   strong: ({ children }) => <strong className="font-extrabold text-ink">{children}</strong>,
   em: ({ children }) => <em>{children}</em>,
-  hr: () => <hr className="border-t-2 border-border my-4" />,
+  hr: () => <hr className="border-t border-border my-4" />,
   code: ({ children }) => {
     const text = typeof children === "string" ? children : "";
     if (/^https?:\/\/\S+$/.test(text.trim())) {
@@ -102,15 +102,15 @@ const components: Components = {
       return <ExternalLink href={url}>{prettyUrl(url)}</ExternalLink>;
     }
     return (
-      // Relative to the surrounding prose, but never below the 11px floor:
-      // inside the guide tables (text-xs) a bare 0.85em lands at 10.2px, and
+      // Relative to the surrounding prose, but never below the 12px floor:
+      // inside the guide tables a bare 0.85em would land under it, and
       // those cells are exactly where the prices, platform numbers and station
       // codes live.
-      <code className="bg-surface-2 rounded px-1 py-0.5 text-[max(11px,0.85em)] break-all">{children}</code>
+      <code className="bg-surface-2 rounded px-1 py-0.5 text-[max(12px,0.85em)] break-all">{children}</code>
     );
   },
   pre: ({ children }) => (
-    <pre className="bg-surface-2 border border-border rounded-lg p-3 overflow-x-auto text-xs">
+    <pre className="bg-surface-2 rounded-xl p-3 overflow-x-auto text-xs">
       {children}
     </pre>
   ),
@@ -141,13 +141,13 @@ const components: Components = {
     </blockquote>
   ),
   table: ({ children }) => (
-    <div className="overflow-x-auto border border-border rounded-lg">
-      <table className="w-full text-xs border-collapse">{children}</table>
+    <div className="overflow-x-auto border border-border rounded-xl">
+      <table className="w-full text-meta border-collapse">{children}</table>
     </div>
   ),
   thead: ({ children }) => <thead className="bg-surface-2">{children}</thead>,
   th: ({ children }) => (
-    <th className="text-left px-2.5 py-2 label-caps text-ink-3 border-b-2 border-border whitespace-nowrap">
+    <th className="text-left px-2.5 py-2 label-text text-ink-2 border-b border-border whitespace-nowrap">
       {children}
     </th>
   ),

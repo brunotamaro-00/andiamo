@@ -69,40 +69,41 @@ export function TabBar() {
   if (pathname === "/login") return null;
 
   return (
-    <nav
-      aria-label="Navegación principal"
-      className="shrink-0 bg-surface backdrop-blur-md border-t border-border-strong pb-[env(safe-area-inset-bottom)]"
-    >
-      <ul className="flex items-center justify-around px-1 h-16">
-        {TABS.map(({ href, label, icon: Icon, match }) => {
-          const active =
-            href === "/hoy"
-              ? pathname === "/hoy" || onCurrentStop
-              : href === "/stops"
-                ? match(pathname) && !onCurrentStop
-                : match(pathname);
-          // Itinerario reopens the last stop unless we're already on a detail
-          // (then it goes up to the list).
-          const targetHref =
-            href === "/stops" && !onStopDetail
-              ? (lastStopPath ?? "/stops")
-              : href;
-          return (
-            <li key={href} className="flex-1">
-              <Link
-                href={targetHref}
-                aria-current={active ? "page" : undefined}
-                onClick={() => { if (!active) haptics.tap(); }}
-                className={[
-                  "flex flex-col items-center justify-center gap-1 h-full min-h-[44px] rounded-lg transition-colors duration-150",
-                  "active:scale-[0.96] motion-reduce:active:scale-100",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-              >
-                {/* Icon with active pill bg — the pill slides between tabs */}
-                <span className="relative flex items-center justify-center w-10 h-6">
+    // Floats over the content; pages leave room with `pb-tabbar`. The canvas
+    // fade keeps rows from showing through between the bar and the edge.
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center bg-linear-to-t from-canvas from-35% to-transparent px-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-8">
+      <nav
+        aria-label="Navegación principal"
+        className="pointer-events-auto w-full max-w-md rounded-full border border-border bg-surface p-1.5 float-shadow"
+      >
+        <ul className="flex">
+          {TABS.map(({ href, label, icon: Icon, match }) => {
+            const active =
+              href === "/hoy"
+                ? pathname === "/hoy" || onCurrentStop
+                : href === "/stops"
+                  ? match(pathname) && !onCurrentStop
+                  : match(pathname);
+            // Itinerario reopens the last stop unless we're already on a detail
+            // (then it goes up to the list).
+            const targetHref =
+              href === "/stops" && !onStopDetail
+                ? (lastStopPath ?? "/stops")
+                : href;
+            return (
+              <li key={href} className="min-w-11 flex-auto">
+                <Link
+                  href={targetHref}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => { if (!active) haptics.tap(); }}
+                  className={[
+                    "relative flex h-12 flex-col items-center justify-center gap-1 rounded-full px-1.5",
+                    "text-caption font-semibold leading-none tracking-[-0.01em] transition-colors duration-150",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick/40",
+                    active ? "text-brick-ink" : "text-ink-2 hover:text-ink",
+                  ].join(" ")}
+                >
+                  {/* The pill slides from one section to the other */}
                   {active && (
                     <motion.span
                       layoutId="tab-pill"
@@ -112,24 +113,18 @@ export function TabBar() {
                     />
                   )}
                   <Icon
-                    size={18}
-                    strokeWidth={active ? 2 : 1.5}
+                    size={20}
+                    strokeWidth={active ? 2.25 : 1.75}
                     aria-hidden="true"
-                    className={`relative ${active ? "text-brick" : "text-ink-2"}`}
+                    className="relative"
                   />
-                </span>
-                <span
-                  className={`label-caps transition-colors duration-150 ${
-                    active ? "text-brick" : "text-ink-3"
-                  }`}
-                >
-                  {label}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </nav>
+                  <span className="relative">{label}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </div>
   );
 }

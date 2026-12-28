@@ -13,7 +13,7 @@ export function InlineDeleteConfirm({ label, onConfirm, onCancel }: InlineDelete
     <div className="flex items-center gap-1 shrink-0">
       {/* Hidden on ultra-narrow screens to avoid horizontal overflow — the
           buttons keep their aria-labels */}
-      <span className="hidden min-[360px]:inline text-xs text-danger mr-1 whitespace-nowrap">¿Borrar?</span>
+      <span className="hidden min-[360px]:inline text-sm font-medium text-danger mr-1 whitespace-nowrap">¿Borrar?</span>
       <button
         onClick={onConfirm}
         aria-label={`Confirmar borrado de "${label}"`}

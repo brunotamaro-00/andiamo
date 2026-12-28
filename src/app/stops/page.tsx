@@ -14,8 +14,8 @@ import { PersonSwitcher } from "@/components/PersonSwitcher";
 import { IS_DEMO } from "@/lib/demo";
 import { TripStartEditor } from "@/components/TripStartEditor";
 import { Badge } from "@/components/ui/Badge";
-import { Check, ChevronRight, MapPin, Search } from "lucide-react";
-import { EmptyState } from "@/components/ui/EmptyState";
+import { Check, Search } from "lucide-react";
+import { EmptyState, ListEnd } from "@/components/ui/EmptyState";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import { Flag } from "@/components/Flag";
 
@@ -59,7 +59,7 @@ export default async function StopsPage() {
     <div className="min-h-full bg-canvas">
       {/* Header */}
       <PageHeader
-        subtitle="Europa 2026"
+        subtitle="Itinerario"
         actions={
           <>
             {/* El login ya no pregunta quién sos, así que la pregunta cae acá:
@@ -80,31 +80,23 @@ export default async function StopsPage() {
           /stops#current), so the itinerary opens on "today" instead of the top. */}
       <HashScroller block="center" fallbackId="current" />
 
-      <main className="px-4 py-5 max-w-lg mx-auto pb-24">
-        {/* Quick stats — one editorial strip, not three competing boxes. The
-            focal point of this screen is the current stop, so the numbers
-            share a single quiet card. */}
-        <div className="flex items-stretch bg-surface rounded-xl border border-border card-shadow px-4 py-3 mb-5 animate-fade-in">
-          <Stat label="Paradas" value={confirmedWithDates.length.toString()} />
-          <span className="w-px bg-border mx-4" aria-hidden="true" />
+      <main className="px-4 py-5 max-w-lg mx-auto pb-tabbar">
+        {/* Quick stats — one quiet line. The focal point of this screen is the
+            current stop, so the numbers don't get a card of their own. */}
+        <dl className="mb-4 flex flex-wrap items-baseline gap-x-5 gap-y-1 animate-fade-in">
+          <Stat label="paradas" value={confirmedWithDates.length.toString()} />
+          <Stat label="noches" value={tripNights > 0 ? tripNights.toString() : "—"} />
           <Stat
-            label="Noches"
-            value={tripNights > 0 ? tripNights.toString() : "—"}
-            highlight
-          />
-          <span className="w-px bg-border mx-4" aria-hidden="true" />
-          <Stat
-            label="Países"
+            label="países"
             value={[...new Set(realStops.map((s) => s.country).filter(Boolean))].length.toString()}
           />
-        </div>
+        </dl>
 
         {/* Timeline — flat list, flag on every card; the current stop is the
             gold sticker of the album. */}
         <div className="space-y-3">
           {visibleStops.length === 0 && (
             <EmptyState
-              icon={MapPin}
               title="Sin paradas todavía"
               description="Agregá tu primera ciudad y empezá a armar el itinerario."
             />
@@ -145,45 +137,45 @@ export default async function StopsPage() {
                   className={[
                     "block px-4 py-4 rounded-xl border-2 border-gold bg-gold-bg card-shadow",
                     "transition-all duration-150 animate-fade-in",
-                    "hover:-translate-y-[2px] motion-reduce:hover:translate-y-0 hover:hover-shadow-ink",
+                    "hover:-translate-y-[1px] motion-reduce:hover:translate-y-0 hover:hover-shadow-ink",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40",
                     "focus-visible:ring-offset-1 focus-visible:ring-offset-canvas",
                   ].join(" ")}
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="label-caps text-gold-ink">
-                      {isHere
-                        ? tripDay !== null
-                          ? `Estás acá · Día ${tripDay}`
-                          : "Estás acá"
-                        : "Próxima parada"}
-                    </span>
-                    <MapPin size={14} strokeWidth={2.5} className="text-gold shrink-0" aria-hidden="true" />
-                  </div>
-                  <div className="flex items-center gap-2.5 mt-1.5 min-w-0">
-                    <Flag flag={stop.countryFlag} className="text-3xl leading-none shrink-0" />
-                    <span className="font-display uppercase text-2xl leading-none text-ink truncate">
-                      {stop.name}
-                    </span>
-                  </div>
-                  <p className="text-caption text-ink-2 font-medium mt-2">
-                    {[
-                      stop.country,
-                      stop.nights > 0 && `${stop.nights} ${stop.nights === 1 ? "noche" : "noches"}`,
-                      isHere && daysLeft !== null
-                        ? daysLeft === 1
-                          ? "última noche"
-                          : `quedan ${daysLeft} días`
-                        : daysUntil !== null
-                        ? daysUntil === 1
-                          ? "llegás mañana"
-                          : `llegás en ${daysUntil} días`
-                        : stop.arrivalDate && formatShortDate(new Date(stop.arrivalDate)),
-                      stop.departureDate && `hasta el ${formatShortDate(new Date(stop.departureDate))}`,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")}
+                  <p className="label-text text-gold-ink">
+                    {isHere
+                      ? tripDay !== null
+                        ? `Estás acá, día ${tripDay} del viaje`
+                        : "Estás acá"
+                      : "Próxima parada"}
                   </p>
+                  <div className="mt-2 flex items-center gap-3">
+                    <Flag flag={stop.countryFlag} className="text-3xl leading-none shrink-0" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-display uppercase text-2xl leading-tight text-ink">
+                        {stop.name}
+                      </span>
+                      <span className="block truncate text-meta text-ink-2">{stop.country}</span>
+                    </span>
+                    <span className="shrink-0 text-right text-meta text-ink-2">
+                      <span className="block font-bold text-ink">
+                        {isHere && daysLeft !== null
+                          ? daysLeft === 1
+                            ? "Última noche"
+                            : `Quedan ${daysLeft} días`
+                          : daysUntil !== null
+                          ? daysUntil === 1
+                            ? "Llegás mañana"
+                            : `Llegás en ${daysUntil} días`
+                          : stop.arrivalDate && formatShortDate(new Date(stop.arrivalDate))}
+                      </span>
+                      {isHere && stop.departureDate ? (
+                        <span className="block">hasta el {formatShortDate(new Date(stop.departureDate))}</span>
+                      ) : (
+                        stop.nights > 0 && <span className="block">{nightsLabel(stop.nights)}</span>
+                      )}
+                    </span>
+                  </div>
                 </Link>
               );
             }
@@ -198,10 +190,10 @@ export default async function StopsPage() {
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40",
                   "focus-visible:ring-offset-1 focus-visible:ring-offset-canvas",
                   isCandidate
-                    ? "bg-surface/60 border-dashed border-border/50 opacity-60"
+                    ? "bg-surface/60 border-dashed border-border-strong"
                     : isPast
-                    ? "bg-surface/40 border-border/40 opacity-45"
-                    : "bg-surface border-border hover:border-border-strong card-shadow hover:-translate-y-[2px] motion-reduce:hover:translate-y-0 hover:hover-shadow-ink",
+                    ? "bg-surface/45 border-border"
+                    : "bg-surface border-border hover:border-border-strong card-shadow hover:-translate-y-[1px] motion-reduce:hover:translate-y-0 hover:hover-shadow-ink",
                 ]
                   .filter(Boolean)
                   .join(" ")}
@@ -223,40 +215,36 @@ export default async function StopsPage() {
 
                 {/* Info */}
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <Flag flag={stop.countryFlag} className="text-xl leading-none shrink-0" />
-                    <span className="font-display uppercase text-title-lg leading-tight truncate text-ink">
-                      {stop.name}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                    <span className="text-caption text-ink-3 font-medium">{stop.country}</span>
-                    {stop.nights > 0 && (
-                      <>
-                        <span className="text-border-strong text-caption" aria-hidden="true">·</span>
-                        <span className="text-caption text-ink-3 font-medium">
-                          {stop.nights} {stop.nights === 1 ? "noche" : "noches"}
-                        </span>
-                      </>
-                    )}
-                    {stop.arrivalDate && (
-                      <>
-                        <span className="text-border-strong text-caption" aria-hidden="true">·</span>
-                        <span className="text-caption text-ink-3 font-medium">
-                          {formatShortDate(new Date(stop.arrivalDate))}
-                        </span>
-                      </>
-                    )}
-                    {isCandidate && <Badge variant="special">tentativa</Badge>}
+                  <div className="flex items-center gap-3">
+                    <Flag flag={stop.countryFlag} className="text-2xl leading-none shrink-0" />
+                    <div className="min-w-0">
+                      <p
+                        className={`truncate font-display uppercase text-title-lg leading-tight ${
+                          isPast || isCandidate ? "text-ink-2" : "text-ink"
+                        }`}
+                      >
+                        {stop.name}
+                      </p>
+                      <p className="truncate text-meta text-ink-3">{stop.country}</p>
+                    </div>
                   </div>
                 </div>
 
-                <ChevronRight
-                  size={15}
-                  strokeWidth={2}
-                  className="text-border-strong"
-                  aria-hidden="true"
-                />
+                {/* When and how long, as a right-hand column */}
+                <div className="shrink-0 text-right text-meta text-ink-3">
+                  {isCandidate ? (
+                    <Badge variant="special">Tentativa</Badge>
+                  ) : (
+                    stop.arrivalDate && (
+                      <p className={isPast ? "" : "font-semibold text-ink-2"}>
+                        {formatShortDate(new Date(stop.arrivalDate))}
+                      </p>
+                    )
+                  )}
+                  {stop.nights > 0 && (
+                    <p className={isCandidate ? "mt-0.5" : ""}>{nightsLabel(stop.nights)}</p>
+                  )}
+                </div>
               </Link>
             );
           })}
@@ -275,21 +263,27 @@ export default async function StopsPage() {
           <TripStartEditor value={tripStartValue} fallbackValue={tripStartFallback} />
         </div>
 
+        {visibleStops.length > 0 && <ListEnd />}
+
       </main>
     </div>
   );
 }
 
-function Stat({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
+function Stat({ label, value }: { label: string; value: string }) {
   const numeric = /^\d+$/.test(value) ? Number(value) : null;
   return (
-    <div className="flex-1 min-w-0 text-center">
-      <p className={`text-3xl font-numeral leading-none ${highlight ? "text-gold-ink" : "text-ink"}`}>
+    <div className="flex flex-row-reverse items-baseline gap-1.5">
+      <dt className="text-sm text-ink-2">{label}</dt>
+      <dd className="font-numeral text-title-lg leading-none text-ink">
         {numeric !== null ? <AnimatedNumber value={numeric} /> : value}
-      </p>
-      <p className="label-caps text-ink-3 mt-1.5">{label}</p>
+      </dd>
     </div>
   );
+}
+
+function nightsLabel(nights: number): string {
+  return `${nights} ${nights === 1 ? "noche" : "noches"}`;
 }
 
 function formatShortDate(d: Date): string {

@@ -31,7 +31,7 @@ export function NightsStepper({
       <label htmlFor={id} className={labelClass}>
         Noches
       </label>
-      <div className="flex items-center gap-2 rounded-xl border border-border bg-surface-2 p-1.5">
+      <div className="flex items-center gap-2 rounded-xl bg-surface-2 p-1.5">
         <StepButton
           label="Una noche menos"
           icon={Minus}
@@ -56,9 +56,9 @@ export function NightsStepper({
           />
           <span
             id={`${id}-unit`}
-            className="mt-0.5 label-caps text-ink-3"
+            className="mt-0.5 label-text text-ink-3"
           >
-            {value === 0 ? "tránsito · mismo día" : value === 1 ? "noche" : "noches"}
+            {value === 0 ? "tránsito, mismo día" : value === 1 ? "noche" : "noches"}
           </span>
         </div>
         <StepButton
@@ -89,7 +89,7 @@ function StepButton({
       aria-label={label}
       onClick={onClick}
       disabled={disabled}
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-ink transition-colors duration-150 hover:border-border-strong disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface text-ink transition-colors duration-150 hover:bg-border disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
     >
       <Icon size={16} strokeWidth={2} aria-hidden="true" />
     </button>

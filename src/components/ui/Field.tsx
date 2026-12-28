@@ -8,10 +8,10 @@ import { labelClass } from "./Label";
 export { labelClass };
 
 export const inputClass =
-  "w-full min-h-[44px] bg-surface-2 border border-border rounded-xl px-3 py-2.5 text-base text-ink " +
-  "placeholder:text-ink-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 " +
-  "focus-visible:border-brick focus-visible:bg-surface focus-visible:ring-offset-0 disabled:opacity-50 " +
-  "transition-colors duration-150 hover:border-border-strong";
+  "block w-full min-h-[50px] bg-surface-2 border border-transparent rounded-xl px-4 py-2.5 text-base text-ink " +
+  "placeholder:text-ink-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 " +
+  "focus-visible:border-brick focus-visible:bg-surface focus-visible:ring-offset-0 " +
+  "aria-invalid:border-danger disabled:opacity-50 transition-colors duration-150";
 
 /* ── Text / number / date / url / password / file input ── */
 

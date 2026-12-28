@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { History } from "lucide-react";
 import { getRecentSearches } from "@/lib/recent-searches";
 
 /** Chips with the last searches, shown on /search's empty state. Reads
@@ -21,10 +20,9 @@ export function RecentSearches() {
 
   return (
     <div className="animate-fade-in">
-      <p className="flex items-center gap-1.5 label-caps text-ink-3 mb-2">
-        <History size={13} strokeWidth={1.5} aria-hidden="true" />
+      <h2 className="mb-2 text-title-lg font-bold text-ink">
         Recientes
-      </p>
+      </h2>
       <div className="flex flex-wrap gap-1.5">
         {recents.map((q) => (
           <Link

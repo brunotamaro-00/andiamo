@@ -6,7 +6,8 @@ import { updateStop, deleteStop } from "@/app/actions/stops";
 import { haptics } from "@/lib/haptics";
 import { IconButton } from "@/components/ui/IconButton";
 import { Button } from "@/components/ui/Button";
-import { Modal } from "@/components/ui/Modal";
+import { Modal, SaveBar } from "@/components/ui/Modal";
+import { Fold } from "@/components/ui/Fold";
 import { Field } from "@/components/ui/Field";
 import { NightsStepper } from "@/components/ui/NightsStepper";
 import { ToggleRow } from "@/components/ui/ToggleRow";
@@ -14,6 +15,7 @@ import { useToast } from "@/components/ui/Toast";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import {
   ItineraryPositionPicker,
+  PlacementSummary,
   PositionField,
   PositionPickerFooter,
 } from "@/components/ItineraryPositionPicker";
@@ -64,6 +66,7 @@ function EditModal({
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [mutationError, setMutationError] = useState<string | null>(null);
   const [showPicker, setShowPicker] = useState(false);
+  const [placeOpen, setPlaceOpen] = useState(false);
   const [candidateChecked, setCandidateChecked] = useState(isCandidate);
   const [nights, setNights] = useState(initialNights);
   const [editedName, setEditedName] = useState(name);
@@ -150,24 +153,54 @@ function EditModal({
         <NightsStepper value={nights} onChange={setNights} />
 
         {/* No "Llegada" field: the date is derived from tripStartDate + order +
-            nights and can't be typed. It now shows where it belongs — inside
-            the position picker, as the consequence of the position. */}
-        <PositionField
-          spine={allStops}
-          moving={moving}
-          slot={slot}
-          tripStartStr={tripStartStr}
-          onOpen={() => setShowPicker(true)}
-        />
+            nights and can't be typed. It shows as the consequence of the
+            position, both in the summary and inside the picker. */}
+        <Fold
+          label="Posición y estado"
+          summary={
+            <PlacementSummary
+              spine={allStops}
+              moving={moving}
+              slot={slot}
+              tripStartStr={tripStartStr}
+            />
+          }
+          open={placeOpen}
+          onToggle={() => setPlaceOpen((v) => !v)}
+        >
+          <PositionField
+            spine={allStops}
+            moving={moving}
+            slot={slot}
+            tripStartStr={tripStartStr}
+            onOpen={() => setShowPicker(true)}
+          />
 
-        <ToggleRow
-          label="Tentativa (sin decidir)"
-          hint="Recibe fechas pero no corre al resto del viaje."
-          checked={candidateChecked}
-          onChange={setCandidateChecked}
-        />
+          <ToggleRow
+            label="Tentativa (sin decidir)"
+            hint="Recibe fechas pero no corre al resto del viaje."
+            checked={candidateChecked}
+            onChange={setCandidateChecked}
+          />
+        </Fold>
 
-        <div className="flex gap-2">
+        {/* The confirmation runs in its own dialog: the stop carries notas y
+            documentos, so it follows the ConfirmDialog policy (entity with
+            children) instead of the inline row confirm. */}
+        <Button
+          type="button"
+          variant="ghost"
+          className="w-full text-danger! hover:bg-danger-bg"
+          onClick={() => setConfirmDelete(true)}
+        >
+          Borrar ciudad
+        </Button>
+
+        {mutationError && (
+          <p className="text-sm text-danger font-medium" role="alert">{mutationError}</p>
+        )}
+
+        <SaveBar>
           <Button
             type="button"
             variant="secondary"
@@ -184,25 +217,8 @@ function EditModal({
           >
             {isPending ? "Guardando..." : "Guardar"}
           </Button>
-        </div>
-        {mutationError && (
-          <p className="text-xs text-danger font-medium" role="alert">{mutationError}</p>
-        )}
+        </SaveBar>
       </form>
-
-      {/* Danger zone — the confirmation runs in its own dialog: the stop
-          carries notas y documentos, so it follows the ConfirmDialog
-          policy (entity with children) instead of the inline row confirm. */}
-      <div className="border-t border-border pt-3">
-        <Button
-          type="button"
-          variant="danger"
-          className="w-full"
-          onClick={() => setConfirmDelete(true)}
-        >
-          Borrar ciudad
-        </Button>
-      </div>
 
       {confirmDelete && (
         <ConfirmDialog

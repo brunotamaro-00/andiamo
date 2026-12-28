@@ -27,7 +27,7 @@ export function ConfirmDialog({
     <Modal title={title} onClose={onClose} locked={busy}>
       <p className="text-sm text-ink-2">{message}</p>
       {error && (
-        <p className="text-xs text-danger font-medium" role="alert">
+        <p className="text-sm text-danger font-medium" role="alert">
           {error}
         </p>
       )}

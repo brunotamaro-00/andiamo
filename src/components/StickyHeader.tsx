@@ -21,7 +21,7 @@ export function StickyHeader({ children }: { children: React.ReactNode }) {
   return (
     <header
       className={[
-        "sticky top-0 z-10 bg-surface backdrop-blur-md border-b border-border-strong",
+        "sticky top-0 z-10 bg-surface backdrop-blur-md border-b border-border",
         "px-4 py-2 pt-[calc(0.5rem+env(safe-area-inset-top))]",
         "transition-shadow duration-150",
         scrolled ? "header-shadow" : "",

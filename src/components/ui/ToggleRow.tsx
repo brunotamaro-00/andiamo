@@ -23,10 +23,10 @@ export function ToggleRow({
     <label
       htmlFor={id}
       className={[
-        "flex min-h-[44px] cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 transition-colors duration-150",
+        "flex min-h-[50px] cursor-pointer items-start gap-3 rounded-xl px-4 py-3 transition-colors duration-150",
         checked
-          ? "border-special/40 bg-special-bg"
-          : "border-border bg-surface-2 hover:border-border-strong",
+          ? "bg-special-bg"
+          : "bg-surface-2",
       ].join(" ")}
     >
       <input
@@ -37,7 +37,7 @@ export function ToggleRow({
         className="mt-0.5 h-5 w-5 shrink-0 rounded border-ink-faint accent-special focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
       />
       <span className="min-w-0">
-        <span className={`block text-sm ${checked ? "text-special font-semibold" : "text-ink-2"}`}>
+        <span className={`block text-sm ${checked ? "text-special font-semibold" : "font-medium text-ink"}`}>
           {label}
         </span>
         {hint && <span className="mt-0.5 block text-caption text-ink-3">{hint}</span>}

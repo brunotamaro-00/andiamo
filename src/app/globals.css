@@ -14,7 +14,7 @@
   --color-border-strong: #C2B08A;   /* hover / active border */
   --color-ink:           #1B1A17;   /* warm near-black text */
   --color-ink-2:        #5A5242;   /* secondary text */
-  --color-ink-3:        #6E6455;   /* muted / subtle */
+  --color-ink-3:        #6B6152;   /* muted / subtle */
   --color-ink-faint:     #ABA090;   /* placeholder / disabled */
 
   /* ── Ladrillo accent ───────────────────────────────── */
@@ -42,12 +42,12 @@
 
   /* ── Type scale — named steps, no arbitrary text-[..px] ──
      Two voices share one ladder: Hanken utility text (caption/meta) and the
-     Anton display titles (title-*). Steps ~1.15 apart; whole pixels. */
-  --text-caption: 11px;      --text-caption--line-height: 1.2;   /* labels, hints — the 11px floor */
-  --text-meta: 12px;         --text-meta--line-height: 1.4;      /* metadata rows, banner copy */
-  --text-title-sm: 13px;     --text-title-sm--line-height: 1.25; /* compact titles (picker, doc cards) */
-  --text-title: 15px;        --text-title--line-height: 1.3;     /* row + modal display titles */
-  --text-title-lg: 17px;     --text-title-lg--line-height: 1.3;  /* timeline stop names */
+     Anton display titles (title-*). 12px is the floor of the whole app. */
+  --text-caption: 12px;      --text-caption--line-height: 1.4;   /* hints, counters — the 12px floor */
+  --text-meta: 13px;         --text-meta--line-height: 1.4;      /* metadata rows, banner copy */
+  --text-title-sm: 14px;     --text-title-sm--line-height: 1.25; /* compact titles (picker, doc cards) */
+  --text-title: 16px;        --text-title--line-height: 1.3;     /* row titles, primary buttons */
+  --text-title-lg: 18px;     --text-title-lg--line-height: 1.3;  /* stop names, section titles */
   --text-title-xl: 22px;     --text-title-xl--line-height: 1.2;  /* hero figures (spend total) */
   --text-numeral: 26px;      --text-numeral--line-height: 1;     /* editorial numerals (stepper) */
   --text-reading: 15px;      --text-reading--line-height: 1.65;  /* long-form guide prose */
@@ -115,7 +115,7 @@
   }
 
   ::-webkit-scrollbar { width: 5px; height: 5px; }
-  ::-webkit-scrollbar-track { background: var(--color-surface-2); }
+  ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 3px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--color-ink-3); }
 
@@ -134,6 +134,9 @@ select {
 
 :root {
   color-scheme: light;
+
+  /* How much the phone keyboard covers (lib/keyboard.ts). Sheets sit on it. */
+  --kb: 0px;
 
   /* ── Motion scale — transitions.dev tokens ─────────────
      Plain custom props (not @theme) so they don't clobber Tailwind's
@@ -157,6 +160,7 @@ select {
      so they must be disabled entirely, not just shortened ─────────── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .fold { transition: none; }
   .animate-fade-in,
   .animate-slide-up,
   .animate-pulse-skeleton,
@@ -169,17 +173,29 @@ select {
   }
 }
 
-/* ── Elevation — sobered sticker style: small hard offset + warm diffuse ── */
+/* ── Elevation — light sticker: one hairline border + a short hard offset ──
+   `card-shadow` always pairs with `border border-border`. */
 @utility card-shadow {
-  box-shadow: 2px 2px 0 var(--color-border), 0 4px 14px rgb(27 26 23 / 0.05);
+  box-shadow: 1.5px 1.5px 0 var(--color-border);
 }
 
 @utility card-shadow-lg {
-  box-shadow: 4px 4px 0 var(--color-ink), 0 10px 28px rgb(27 26 23 / 0.10);
+  box-shadow: 2px 2px 0 var(--color-ink), 0 8px 24px rgb(27 26 23 / 0.12);
 }
 
 @utility hard-shadow-ink {
-  box-shadow: 2px 2px 0 var(--color-ink);
+  box-shadow: 1.5px 1.5px 0 var(--color-ink);
+}
+
+/* What floats over the content: the tab bar. */
+@utility float-shadow {
+  box-shadow: 0 6px 28px rgb(27 26 23 / 0.16);
+}
+
+/* Bottom room every page leaves so its last item clears the floating tab bar
+   (bar 60px + its gap to the edge + air). */
+@utility pb-tabbar {
+  padding-bottom: calc(max(0.875rem, env(safe-area-inset-bottom)) + 5.75rem);
 }
 
 /* Soft downward diffuse for the sticky header once the page is scrolled —
@@ -188,12 +204,9 @@ select {
   box-shadow: 0 4px 14px rgb(27 26 23 / 0.06);
 }
 
-/* Hover lifts — tokenized (never inline hex shadows) */
-@utility hover-shadow-brick {
-  box-shadow: 4px 4px 0 var(--color-brick), 0 10px 28px rgb(27 26 23 / 0.08);
-}
+/* Hover lift — tokenized (never inline hex shadows) */
 @utility hover-shadow-ink {
-  box-shadow: 4px 4px 0 var(--color-ink), 0 10px 28px rgb(27 26 23 / 0.08);
+  box-shadow: 2px 2px 0 var(--color-ink);
 }
 
 /* ── Animation utilities ─────────────────────────────── */
@@ -238,14 +251,23 @@ select {
               transform var(--duration-quick) var(--ease-smooth-out);
 }
 
-/* ── Canonical label voice — size/weight/case/tracking only ──
-   Color stays at the call site (text-ink-3 default, text-brick active, …) so
-   utility overrides never fight this rule. Spec lives in AGENTS.md. */
-@utility label-caps {
-  font-size: var(--text-caption);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+/* ── Canonical label voice — size and weight only, in normal case ──
+   Uppercase belongs to Anton (`font-display`), never to small Hanken text.
+   Color stays at the call site (text-ink-3 default, text-brick-ink active, …)
+   so utility overrides never fight this rule. Spec lives in AGENTS.md. */
+@utility label-text {
+  font-size: var(--text-meta);
+  line-height: var(--text-meta--line-height);
+  font-weight: 600;
+}
+
+/* Section of a form that opens in place (ui/Fold): animates to auto height. */
+@utility fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-fast) var(--ease-smooth-out);
+  &[data-open="true"] { grid-template-rows: 1fr; }
+  & > * { min-height: 0; overflow: hidden; }
 }
 
 /* ── Tabular nums for data ───────────────────────────── */

@@ -7,23 +7,19 @@ type Size = "sm" | "md";
 const variantClasses: Record<Variant, string> = {
   primary: [
     "bg-brick text-surface hover:bg-brick-hover active:bg-brick-press",
-    "font-display uppercase tracking-wide border border-transparent",
-    "rounded-md hard-shadow-ink",
-    "active:translate-x-[2px] active:translate-y-[2px] active:shadow-none",
+    "font-display uppercase tracking-wide hard-shadow-ink",
+    "active:translate-x-[1.5px] active:translate-y-[1.5px] active:shadow-none",
     "motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0",
   ].join(" "),
-  secondary:
-    "border-2 border-ink text-ink-2 hover:text-ink bg-surface rounded-full",
-  ghost:
-    "text-ink-2 hover:text-ink hover:bg-surface-2 border-2 border-transparent rounded-full",
-  danger:
-    "border-2 border-danger/40 text-danger hover:bg-danger-bg bg-transparent rounded-full",
+  secondary: "font-semibold bg-surface-2 text-ink hover:bg-border",
+  ghost: "font-semibold text-ink-2 hover:text-ink hover:bg-surface-2",
+  danger: "font-semibold bg-danger-bg text-danger hover:bg-danger/15",
 };
 
-/* Both sizes keep a 44px touch target; `sm` only shrinks type and padding. */
+/* `sm` still keeps the 44px touch target. */
 const sizeClasses: Record<Size, string> = {
-  sm: "min-h-[44px] py-1.5 px-3.5 text-xs",
-  md: "min-h-[44px] py-2 px-5 text-sm",
+  sm: "min-h-[44px] py-1.5 px-4 text-sm",
+  md: "min-h-[50px] py-2 px-5 text-title",
 };
 
 interface CommonProps {
@@ -48,10 +44,10 @@ function composedClassName(
   className: string | undefined,
 ) {
   return [
-    "inline-flex items-center justify-center gap-1.5 font-medium transition-all duration-150",
+    "inline-flex items-center justify-center gap-1.5 rounded-full transition-all duration-150",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/50",
     "focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
-    "disabled:opacity-40 disabled:cursor-not-allowed",
+    "disabled:opacity-50 disabled:cursor-not-allowed",
     variantClasses[variant],
     sizeClasses[size],
     className,

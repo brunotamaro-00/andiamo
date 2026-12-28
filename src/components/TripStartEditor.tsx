@@ -59,16 +59,16 @@ export function TripStartEditor({ value, fallbackValue = "" }: Props) {
     <form ref={formRef} action={handleSubmit}>
       <div
         className={[
-          "relative flex items-center gap-3 rounded-lg border bg-surface px-3 py-2.5 transition-colors duration-150",
+          "relative flex items-center min-h-[50px] gap-3 rounded-xl border bg-surface px-4 py-2.5 transition-colors duration-150",
           "focus-within:border-brick focus-within:ring-2 focus-within:ring-brick/40",
           error ? "border-danger/50" : "border-border hover:border-border-strong",
         ].join(" ")}
       >
-        <span className="label-caps text-ink-3 shrink-0">
+        <span className="label-text text-ink-3 shrink-0">
           Inicio del viaje
         </span>
         <span
-          className={`flex-1 truncate text-sm font-medium ${
+          className={`flex-1 truncate text-right text-sm font-semibold ${
             displayValue ? "text-ink" : "text-ink-faint"
           }`}
           aria-hidden="true"
@@ -77,14 +77,14 @@ export function TripStartEditor({ value, fallbackValue = "" }: Props) {
         </span>
         {isPending ? (
           <Loader2
-            size={14}
+            size={16}
             strokeWidth={2}
             aria-hidden="true"
             className="shrink-0 animate-spin text-brick"
           />
         ) : (
           <CalendarDays
-            size={14}
+            size={16}
             strokeWidth={1.5}
             aria-hidden="true"
             className="shrink-0 text-ink-3"
@@ -99,7 +99,7 @@ export function TripStartEditor({ value, fallbackValue = "" }: Props) {
           disabled={isPending}
           aria-label="Inicio del viaje"
           onChange={() => formRef.current?.requestSubmit()}
-          className="absolute inset-0 h-full w-full cursor-pointer rounded-lg opacity-0 focus:outline-none disabled:cursor-wait"
+          className="absolute inset-0 h-full w-full cursor-pointer rounded-xl opacity-0 focus:outline-none disabled:cursor-wait"
         />
       </div>
       {error && (

@@ -191,45 +191,45 @@ export default async function StopPage({ params }: Props) {
         }
       />
 
-      <main className="px-4 py-5 max-w-lg mx-auto space-y-4 pb-24">
+      <main className="px-4 py-5 max-w-lg mx-auto space-y-4 pb-tabbar">
         <HashScroller />
         {/* Publish the current stop to the TabBar so "Hoy" lights up here */}
         <CurrentStopSync slug={currentSlug} />
 
-        {/* City header — the hero of this screen. border-2 is the signature
-            width for the city card; "estás acá" turns it into the gold sticker
-            (same treatment as the current-stop card in /stops). */}
+        {/* City header — the hero of this screen. "Estás acá" turns it into the
+            gold sticker, the only double border of the app (same treatment as
+            the current-stop card in /stops). */}
         <div
           className={[
-            "rounded-xl p-4 card-shadow border-2",
+            "rounded-xl p-4 card-shadow",
             isHere
-              ? "bg-gold-bg/60 border-gold"
+              ? "bg-gold-bg border-2 border-gold"
               : isActive
-              ? "bg-surface border-border border-t-brick"
-              : "bg-surface border-border",
+              ? "bg-surface border border-brick-border"
+              : "bg-surface border border-border",
           ].join(" ")}
         >
           <div className="flex items-center justify-between gap-3">
             {tripDay !== null ? (
-              <p className={`label-caps ${isHere ? "text-gold-ink" : "text-ink-3"}`}>
-                {isHere ? `Estás acá · Día ${tripDay} del viaje` : `Día ${tripDay} del viaje`}
+              <p className={`label-text ${isHere ? "text-gold-ink" : "text-ink-3"}`}>
+                {isHere ? `Estás acá, día ${tripDay} del viaje` : `Día ${tripDay} del viaje`}
               </p>
             ) : (
               <span />
             )}
             <div className="flex items-center gap-2 shrink-0">
               {daysLeft !== null && (
-                <p className="label-caps text-brick-ink">
+                <p className="label-text text-brick-ink">
                   {/* isActive requires arrival <= today < departure, so daysLeft is
                       never 0 here: on the last night it's exactly 1. Keying "Última
                       noche" off 0 made it unreachable and showed "1 día acá". */}
-                  {daysLeft === 1 ? "Última noche" : `${daysLeft} días acá`}
+                  {daysLeft === 1 ? "Última noche" : `Quedan ${daysLeft} días`}
                 </p>
               )}
               {isActive && !isHere && tripPhase !== "after" && (
                 <Badge variant="special">Próxima parada</Badge>
               )}
-              {stop.isCandidate && <Badge variant="special">tentativa</Badge>}
+              {stop.isCandidate && <Badge variant="special">Tentativa</Badge>}
             </div>
           </div>
 
@@ -260,7 +260,7 @@ export default async function StopPage({ params }: Props) {
           </div>
 
           {(stop.tempRange || sunTimes || stop.departureDate || stayWindow) && (
-            <div className="mt-3 pt-3 border-t border-border/50 flex flex-wrap items-center gap-3 text-xs text-ink-3">
+            <div className="mt-3 pt-3 border-t border-border flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-ink-2">
               {stop.departureDate ? (
                 <span>Hasta el {formatShortDate(stop.departureDate)}</span>
               ) : (
@@ -270,15 +270,15 @@ export default async function StopPage({ params }: Props) {
               )}
               {stop.tempRange && (
                 <span className="flex items-center gap-1">
-                  <Thermometer size={13} strokeWidth={1.5} aria-hidden="true" />
+                  <Thermometer size={15} strokeWidth={1.75} aria-hidden="true" />
                   ≈{stop.tempRange}
                 </span>
               )}
               {sunTimes && (
                 <span className="ml-auto flex items-center gap-1.5 tabular-nums">
-                  <Sunrise size={13} strokeWidth={1.5} aria-hidden="true" className="text-warning" />
+                  <Sunrise size={15} strokeWidth={1.75} aria-hidden="true" className="text-warning" />
                   {sunTimes.sunrise}
-                  <Sunset size={13} strokeWidth={1.5} aria-hidden="true" className="ml-1.5" />
+                  <Sunset size={15} strokeWidth={1.75} aria-hidden="true" className="ml-1.5" />
                   {sunTimes.sunset}
                 </span>
               )}
@@ -292,8 +292,8 @@ export default async function StopPage({ params }: Props) {
             <Link
               href={`/stops/${prevStop.slug}`}
               className={[
-                "group flex-1 flex items-center gap-1.5 bg-surface border border-border card-shadow card-hover",
-                "rounded-lg px-3 min-h-[44px] text-sm text-ink-2 hover:border-border-strong hover:text-ink hover:card-shadow-lg hover:-translate-y-[1px] motion-reduce:hover:translate-y-0",
+                "group flex-1 min-w-0 flex items-center gap-2 bg-surface border border-border card-shadow card-hover",
+                "rounded-full px-4 min-h-[44px] text-sm font-semibold text-ink-2 hover:border-border-strong hover:text-ink hover:-translate-y-[1px] motion-reduce:hover:translate-y-0",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick",
                 "focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
               ]
@@ -304,10 +304,10 @@ export default async function StopPage({ params }: Props) {
                 size={14}
                 strokeWidth={1.5}
                 aria-hidden="true"
-                className="transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:group-hover:translate-x-0"
+                className="shrink-0 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:group-hover:translate-x-0"
               />
-              <Flag flag={prevStop.countryFlag} />{" "}
-              {prevStop.name}
+              <Flag flag={prevStop.countryFlag} className="shrink-0" />
+              <span className="truncate">{prevStop.name}</span>
             </Link>
           ) : (
             <div className="flex-1" />
@@ -316,21 +316,21 @@ export default async function StopPage({ params }: Props) {
             <Link
               href={`/stops/${nextStop.slug}`}
               className={[
-                "group flex-1 flex items-center justify-end gap-1.5 bg-surface border border-border card-shadow card-hover",
-                "rounded-lg px-3 min-h-[44px] text-sm text-ink-2 hover:border-border-strong hover:text-ink hover:card-shadow-lg hover:-translate-y-[1px] motion-reduce:hover:translate-y-0 text-right",
+                "group flex-1 min-w-0 flex items-center justify-end gap-2 bg-surface border border-border card-shadow card-hover",
+                "rounded-full px-4 min-h-[44px] text-sm font-semibold text-ink-2 hover:border-border-strong hover:text-ink hover:-translate-y-[1px] motion-reduce:hover:translate-y-0 text-right",
                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick",
                 "focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
               ]
                 .filter(Boolean)
                 .join(" ")}
             >
-              <Flag flag={nextStop.countryFlag} />{" "}
-              {nextStop.name}
+              <Flag flag={nextStop.countryFlag} className="shrink-0" />
+              <span className="truncate">{nextStop.name}</span>
               <ArrowRight
                 size={14}
                 strokeWidth={1.5}
                 aria-hidden="true"
-                className="transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0"
+                className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0"
               />
             </Link>
           ) : (
@@ -377,7 +377,6 @@ export default async function StopPage({ params }: Props) {
   );
 }
 
-/** Small inline badge for dates/temp ranges */
 /** Card linking a stop to its guide hub, with quick chips per document.
  *  Extra guides (e.g. Costa Amalfitana from Nápoles) render as small links.
  *  When the stop is a city inside a regional guide (Bari inside Puglia), the
@@ -394,17 +393,14 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
   const regionChips = city ? stopGuideChips(primary.docs) : [];
 
   return (
-    <div className={`${cardClass} p-3.5 animate-fade-in`}>
+    <div className={`${cardClass} p-4 animate-fade-in`}>
       <Link
         href={`/guias/${primary.slug}`}
         className="flex items-center gap-2 min-h-[44px] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 rounded-lg"
       >
-        <BookOpen size={16} strokeWidth={1.5} className="text-brick shrink-0" aria-hidden="true" />
-        <span className="label-caps text-ink-3 shrink-0">
-          Guía ·
-        </span>
-        <span className="flex-1 min-w-0 font-display uppercase text-title leading-tight text-ink truncate group-hover:text-brick-ink transition-colors duration-150">
-          {city ? `${primary.title} · ${city.title}` : primary.title}
+        <BookOpen size={18} strokeWidth={1.75} className="text-brick shrink-0" aria-hidden="true" />
+        <span className="flex-1 min-w-0 truncate text-title-lg font-bold text-ink group-hover:text-brick-ink transition-colors duration-150">
+          {city ? `Guía de ${city.title}, ${primary.title}` : `Guía de ${primary.title}`}
         </span>
         <ChevronRight size={14} strokeWidth={2} className="text-border-strong shrink-0" aria-hidden="true" />
       </Link>
@@ -415,13 +411,13 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
       {!city && primary.cities.length > 0 && (
         <Link
           href={`/guias/${primary.slug}`}
-          className="flex items-center gap-2 min-h-[44px] mt-2.5 rounded-lg border border-border bg-surface-2 px-3 py-2 transition-colors duration-150 hover:border-border-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+          className="flex items-center gap-2 min-h-[50px] mt-2.5 rounded-xl bg-surface-2 px-4 py-2 transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
         >
-          <span className="label-caps text-ink-3 shrink-0">
+          <span className="label-text text-ink-3 shrink-0">
             {primary.cities.length} ciudades
           </span>
-          <span className="flex-1 min-w-0 text-xs font-semibold text-ink-2 truncate">
-            {primary.cities.map((c) => c.title).join(" · ")}
+          <span className="flex-1 min-w-0 text-meta text-ink-2 truncate">
+            {primary.cities.map((c) => c.title).join(", ")}
           </span>
           <ChevronRight size={14} strokeWidth={2} className="text-border-strong shrink-0" aria-hidden="true" />
         </Link>
@@ -429,7 +425,7 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
 
       {regionChips.length > 0 && (
         <div className="mt-2.5">
-          <p className="label-caps text-ink-3 mb-1.5">
+          <p className="label-text text-ink-3 mb-1.5">
             Toda {primary.title}
           </p>
           <DocChips guideSlug={primary.slug} docs={regionChips} flush />
@@ -442,7 +438,7 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
             <Link
               key={guide.slug}
               href={`/guias/${guide.slug}`}
-              className="flex items-center gap-1.5 min-h-[44px] text-xs font-semibold text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 rounded"
+              className="flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 rounded"
             >
               <ChevronRight size={12} strokeWidth={2} aria-hidden="true" />
               También cerca: {guide.title}
@@ -454,12 +450,9 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
   );
 }
 
-/** Doc shortcuts for a guide, as a 3-column grid: equal-width cells keep both
- *  edges of the block flush (a wrapping flex row ragged them against the card)
- *  and three per row keeps 6 docs at 2 rows. Every chip is a single truncated
- *  line — a wrapped title would make the row taller than the 44px touch target
- *  for no gain. The trailing chips stretch to fill the last row, so the block
- *  always closes as a rectangle. */
+/** Doc shortcuts for a guide, two per row so every title reads whole and both
+ *  edges of the block stay flush. With an odd count the last one fills its row,
+ *  so the block always closes as a rectangle. */
 function DocChips({
   guideSlug,
   docs,
@@ -469,19 +462,17 @@ function DocChips({
   docs: GuideDoc[];
   flush?: boolean;
 }) {
-  const rest = docs.length % 3;
   return (
-    <div className={`grid grid-cols-3 gap-1.5 ${flush ? "" : "mt-2.5"}`}>
+    <div className={`grid grid-cols-2 gap-2 ${flush ? "" : "mt-2.5"}`}>
       {docs.map((doc, i) => {
         const isLast = i === docs.length - 1;
-        const span =
-          isLast && rest === 1 ? "col-span-3" : isLast && rest === 2 ? "col-span-2" : "";
+        const span = isLast && docs.length % 2 === 1 ? "col-span-2" : "";
         return (
           <Link
             key={doc.slug}
             href={`/guias/${guideSlug}/${doc.slug}`}
             title={doc.title}
-            className={`flex items-center justify-center min-w-0 h-11 rounded-full border border-border px-2 label-caps text-ink-2 transition-colors duration-150 hover:border-border-strong hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 ${span}`}
+            className={`flex items-center justify-center min-w-0 h-11 rounded-full bg-surface-2 px-3 label-text text-ink transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 ${span}`}
           >
             <span className="truncate">{doc.title}</span>
           </Link>

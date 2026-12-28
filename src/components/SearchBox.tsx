@@ -36,14 +36,14 @@ export function SearchBox({ initialQuery }: { initialQuery: string }) {
           size={16}
           strokeWidth={1.5}
           aria-hidden="true"
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-brick animate-spin pointer-events-none"
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-brick animate-spin pointer-events-none"
         />
       ) : (
         <Search
           size={16}
           strokeWidth={1.5}
           aria-hidden="true"
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none"
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none"
         />
       )}
       <input
@@ -54,15 +54,15 @@ export function SearchBox({ initialQuery }: { initialQuery: string }) {
         aria-label="Buscar en el viaje"
         autoFocus
         enterKeyHint="search"
-        className="w-full bg-surface-2 border border-border-strong rounded-xl pl-9 pr-12 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-offset-2 focus-visible:ring-offset-canvas transition-colors"
+        className="w-full min-h-[50px] bg-surface border border-border rounded-full pl-11 pr-12 py-2.5 text-base text-ink placeholder:text-ink-3 focus:outline-none focus-visible:border-brick focus-visible:ring-2 focus-visible:ring-brick/40 transition-colors"
       />
       {value && (
         <button
           onClick={() => update("")}
           aria-label="Limpiar búsqueda"
-          className="absolute right-0 top-1/2 -translate-y-1/2 h-11 w-11 flex items-center justify-center rounded-xl text-ink-3 hover:text-ink hover:bg-border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
+          className="absolute right-1 top-1/2 -translate-y-1/2 h-11 w-11 flex items-center justify-center rounded-full text-ink-3 hover:text-ink hover:bg-surface-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
         >
-          <X size={14} strokeWidth={1.5} aria-hidden="true" />
+          <X size={17} strokeWidth={2} aria-hidden="true" />
         </button>
       )}
     </div>

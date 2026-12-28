@@ -7,8 +7,9 @@ import { RecentSearches } from "@/components/RecentSearches";
 import { PageHeader } from "@/components/PageHeader";
 import { PersonSwitcher } from "@/components/PersonSwitcher";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { cardClass } from "@/components/ui/Card";
 import {
-  Search, MapPin, StickyNote, FileText, ChevronRight, FolderOpen, BookOpen,
+  FileText, ChevronRight, type LucideIcon,
 } from "lucide-react";
 import { guideDocHref, isTripGuide, searchGuides } from "@/lib/guides";
 import { Flag } from "@/components/Flag";
@@ -95,7 +96,6 @@ export default async function SearchPage({ searchParams }: Props) {
           <>
             <RecentSearches />
             <EmptyState
-              icon={Search}
               title="Buscá en todo el viaje"
               description="Encontrá ciudades, notas, documentos y guías. Escribí al menos 2 letras."
             />
@@ -104,7 +104,6 @@ export default async function SearchPage({ searchParams }: Props) {
 
         {hasQuery && total === 0 && (
           <EmptyState
-            icon={Search}
             title="Sin resultados"
             description={`No encontramos nada para “${query}”.`}
           />
@@ -112,8 +111,8 @@ export default async function SearchPage({ searchParams }: Props) {
 
         {hasQuery && stops.length > 0 && (
           <section>
-            <ResultHeading icon={MapPin} label="Ciudades" count={stops.length} />
-            <div className="space-y-1.5">
+            <ResultHeading label="Ciudades" count={stops.length} />
+            <div className={`${cardClass} divide-y divide-border overflow-hidden`}>
               {stops.map((s) => (
                 <ResultRow
                   key={s.slug}
@@ -129,8 +128,8 @@ export default async function SearchPage({ searchParams }: Props) {
 
         {hasQuery && guideHits.length > 0 && (
           <section>
-            <ResultHeading icon={BookOpen} label="Guías" count={guideHits.length} />
-            <div className="space-y-1.5">
+            <ResultHeading label="Guías" count={guideHits.length} />
+            <div className={`${cardClass} divide-y divide-border overflow-hidden`}>
               {guideHits.map(({ guide, doc, city }) => (
                 <ResultRow
                   key={doc ? `${guide.slug}/${doc.slug}` : guide.slug}
@@ -142,7 +141,7 @@ export default async function SearchPage({ searchParams }: Props) {
                       ? isTripGuide(guide.slug)
                         ? guide.title
                         : city
-                          ? `${city.title} · Guía de ${guide.title}`
+                          ? `${city.title}, guía de ${guide.title}`
                           : `Guía de ${guide.title}`
                       : guide.country
                   }
@@ -154,8 +153,8 @@ export default async function SearchPage({ searchParams }: Props) {
 
         {hasQuery && notes.length > 0 && (
           <section>
-            <ResultHeading icon={StickyNote} label="Notas" count={notes.length} />
-            <div className="space-y-1.5">
+            <ResultHeading label="Notas" count={notes.length} />
+            <div className={`${cardClass} divide-y divide-border overflow-hidden`}>
               {notes.map((n) => (
                 <ResultRow
                   key={n.id}
@@ -172,8 +171,8 @@ export default async function SearchPage({ searchParams }: Props) {
 
         {hasQuery && documents.length > 0 && (
           <section>
-            <ResultHeading icon={FolderOpen} label="Documentos" count={documents.length} />
-            <div className="space-y-1.5">
+            <ResultHeading label="Documentos" count={documents.length} />
+            <div className={`${cardClass} divide-y divide-border overflow-hidden`}>
               {documents.map((d) => (
                 <ResultRow
                   key={d.id}
@@ -193,17 +192,11 @@ export default async function SearchPage({ searchParams }: Props) {
   );
 }
 
-function ResultHeading({
-  icon: Icon, label, count,
-}: {
-  icon: typeof MapPin; label: string; count: number;
-}) {
+function ResultHeading({ label, count }: { label: string; count: number }) {
   return (
-    <h2 className="flex items-center gap-2 label-caps text-ink-3 mb-2">
-      <Icon size={13} strokeWidth={2} aria-hidden="true" className="shrink-0" />
-      <span className="truncate">{label}</span>
-      <span className="h-px flex-1 bg-border" aria-hidden="true" />
-      <span className="shrink-0 font-tabular">{count}</span>
+    <h2 className="mb-2 flex items-baseline gap-2 text-title-lg font-bold text-ink">
+      {label}
+      <span className="text-meta font-medium font-tabular text-ink-3">{count}</span>
     </h2>
   );
 }
@@ -213,13 +206,13 @@ function ResultRow({
 }: {
   href: string;
   flag?: string;
-  fallbackIcon?: typeof MapPin;
+  fallbackIcon?: LucideIcon;
   title: string;
   subtitle: string;
   badge?: React.ReactNode;
   external?: boolean;
 }) {
-  const className = "flex items-center gap-3 px-3 py-3 rounded-lg border border-border bg-surface card-shadow hover:border-border-strong active:bg-surface-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-offset-2 focus-visible:ring-offset-canvas";
+  const className = "flex min-h-[60px] items-center gap-3 px-4 py-2.5 hover:bg-surface-2/60 active:bg-surface-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick/40";
 
   const inner = (
     <>
@@ -228,10 +221,10 @@ function ResultRow({
       </span>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-1.5">
-          <span className="text-sm font-medium text-ink truncate">{title}</span>
+          <span className="text-title font-semibold text-ink truncate">{title}</span>
           {badge}
         </div>
-        <p className="text-xs text-ink-3 truncate">{subtitle}</p>
+        <p className="text-meta text-ink-3 truncate">{subtitle}</p>
       </div>
       <ChevronRight size={16} strokeWidth={1.5} aria-hidden="true" className="text-border-strong shrink-0" />
     </>

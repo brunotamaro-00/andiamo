@@ -29,7 +29,7 @@ export function SegmentedControl<V extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className={`flex gap-1 p-1 bg-surface-2 border border-border rounded-full ${className}`}
+      className={`flex gap-1 p-1 bg-surface-2 rounded-full ${className}`}
     >
       {options.map((opt) => {
         const active = opt.value === value;
@@ -41,16 +41,16 @@ export function SegmentedControl<V extends string>({
             aria-checked={active}
             onClick={() => onChange(opt.value)}
             className={[
-              "relative flex-1 min-h-[44px] px-3 rounded-full text-xs font-extrabold uppercase tracking-[0.08em]",
+              "relative flex-1 min-h-[44px] px-3 rounded-full text-sm font-semibold",
               "transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40",
-              active ? "text-surface" : "text-ink-2 hover:text-ink",
+              active ? "text-ink" : "text-ink-2 hover:text-ink",
             ].join(" ")}
           >
             {active && (
               <motion.span
                 layoutId={layoutId}
                 transition={springNav}
-                className="absolute inset-0 rounded-full bg-ink"
+                className="absolute inset-0 rounded-full border border-border bg-surface"
                 aria-hidden="true"
               />
             )}

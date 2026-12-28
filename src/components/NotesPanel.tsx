@@ -1,14 +1,14 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { Pin, Trash2, Plus, Pencil, Check, StickyNote, Loader2, AlertCircle } from "lucide-react";
+import { Pin, Trash2, Plus, Pencil, Check, Loader2, AlertCircle } from "lucide-react";
 import { createNote, toggleNotePin, deleteNote, updateNote } from "@/app/actions/notes";
 import { haptics } from "@/lib/haptics";
 import { isTempId, tempId } from "@/lib/temp-id";
 import { useOptimisticList } from "@/lib/use-optimistic-list";
 import { Card, SectionHeader } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { Modal } from "@/components/ui/Modal";
+import { Modal, SaveBar } from "@/components/ui/Modal";
 import { Field, TextareaField } from "@/components/ui/Field";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { InlineDeleteConfirm } from "@/components/ui/InlineDeleteConfirm";
@@ -154,7 +154,6 @@ export function NotesPanel({ stopId, slug, notes, path }: NotesPanelProps) {
 
       {sorted.length === 0 ? (
         <EmptyState
-          icon={StickyNote}
           title="Sin notas todavía"
           description="Guardá recordatorios: códigos de reserva, horarios, lo que pagás en efectivo."
           action={
@@ -166,7 +165,7 @@ export function NotesPanel({ stopId, slug, notes, path }: NotesPanelProps) {
         />
       ) : (
         <div
-          className={`space-y-2 transition-opacity ${isPending ? "opacity-70" : ""}`}
+          className={`-mx-4 -mb-4 divide-y divide-border border-t border-border transition-opacity ${isPending ? "opacity-70" : ""}`}
         >
           {sorted.map((note) => (
             <NoteRow
@@ -201,8 +200,8 @@ export function NotesPanel({ stopId, slug, notes, path }: NotesPanelProps) {
   );
 }
 
-/** Compact note row: pin indicator + title + body preview all in one tap
- *  target that opens the detail sheet. The pin toggle is the only inline
+/** Note row: title + body preview in one tap target that opens the detail
+ *  sheet; the pin on the right is filled when the note is pinned. The pin toggle is the only inline
  *  action; edit/delete live in the sheet (matches Documentos/Puntos de interés). */
 function NoteRow({
   note, pending, onOpen, onTogglePin,
@@ -216,54 +215,37 @@ function NoteRow({
   const hasBody = Boolean(note.body?.trim());
 
   return (
-    <div
-      className={`rounded-lg border transition-colors ${
-        hasBody ? "p-3" : "px-3 py-1.5"
-      } ${
-        note.pinned
-          ? "border-warning/30 bg-warning-bg/40"
-          : "border-border bg-surface-2/30"
-      }`}
-    >
-      <div className={`flex gap-1 ${hasBody ? "items-start" : "items-center"}`}>
-        <button
-          onClick={onOpen}
-          disabled={pending}
-          aria-label={`Ver nota "${note.title}"`}
-          className="flex-1 min-w-0 text-left rounded-lg -m-1 p-1 transition-colors hover:bg-surface-2/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick disabled:cursor-default"
-        >
-          <div className="flex items-center gap-1.5">
-            {note.pinned && (
-              <Pin
-                size={12}
-                strokeWidth={1.5}
-                aria-hidden="true"
-                className="text-warning shrink-0"
-              />
-            )}
-            <span className="text-sm font-medium text-ink truncate">{note.title}</span>
-          </div>
-          {hasBody && (
-            <p className="text-xs text-ink-2 mt-0.5 whitespace-pre-wrap line-clamp-2">
-              {note.body}
-            </p>
-          )}
-        </button>
+    <div className="flex items-center gap-1 pr-2">
+      <button
+        onClick={onOpen}
+        disabled={pending}
+        aria-label={`Ver nota "${note.title}"`}
+        className="flex min-h-[60px] min-w-0 flex-1 flex-col justify-center py-3 pl-4 text-left transition-colors hover:bg-surface-2/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick/40 disabled:cursor-default"
+      >
+        <span className="block w-full truncate text-title font-semibold text-ink">{note.title}</span>
+        {hasBody && (
+          <span className="mt-0.5 line-clamp-2 whitespace-pre-wrap text-sm text-ink-2">
+            {note.body}
+          </span>
+        )}
+      </button>
 
-        <button
-          onClick={onTogglePin}
-          disabled={pending}
-          aria-label={note.pinned ? "Quitar pin" : "Fijar arriba"}
-          aria-pressed={note.pinned}
-          className={`${actionBtn} shrink-0 disabled:opacity-50 ${hasBody ? "" : "-my-1.5"} ${
-            note.pinned
-              ? "text-warning hover:bg-surface-2"
-              : "text-ink-faint hover:text-ink-2 hover:bg-surface-2"
-          }`}
-        >
-          <Pin size={16} strokeWidth={1.5} aria-hidden="true" />
-        </button>
-      </div>
+      <button
+        onClick={onTogglePin}
+        disabled={pending}
+        aria-label={note.pinned ? "Quitar pin" : "Fijar arriba"}
+        aria-pressed={note.pinned}
+        className={`${actionBtn} disabled:opacity-50 hover:bg-surface-2 ${
+          note.pinned ? "text-warning" : "text-ink-faint hover:text-ink-2"
+        }`}
+      >
+        <Pin
+          size={17}
+          strokeWidth={1.75}
+          fill={note.pinned ? "currentColor" : "none"}
+          aria-hidden="true"
+        />
+      </button>
     </div>
   );
 }
@@ -298,17 +280,17 @@ function NoteDetailModal({
           {note.pinned && (
             <Pin size={14} strokeWidth={1.5} aria-hidden="true" className="text-warning shrink-0" />
           )}
-          <p className="text-base font-semibold text-ink">{note.title}</p>
+          <p className="text-title-lg font-bold text-ink">{note.title}</p>
         </div>
 
         {note.body && (
-          <p className="text-sm text-ink-2 whitespace-pre-wrap">{note.body}</p>
+          <p className="text-title leading-relaxed text-ink-2 whitespace-pre-wrap">{note.body}</p>
         )}
 
         {confirming ? (
           <InlineDeleteConfirm label={note.title} onConfirm={onDelete} onCancel={() => setConfirming(false)} />
         ) : (
-          <div className="flex gap-2 border-t border-border pt-3">
+          <div className="flex gap-2 pt-1">
             <Button type="button" variant="secondary" className="flex-1" onClick={() => setEditing(true)}>
               <Pencil size={14} strokeWidth={1.5} aria-hidden="true" />
               Editar
@@ -436,7 +418,7 @@ function NoteEditor({
           {status === "error" && (
             <span className="text-danger flex items-center gap-1 font-semibold">
               <AlertCircle size={11} strokeWidth={1.5} aria-hidden="true" />
-              No se guardó — no cierres
+              No se guardó. No cierres.
             </span>
           )}
           {status === "idle" && !title.trim() && body.trim() && (
@@ -500,26 +482,26 @@ function AddNoteModal({
           value={body}
           onChange={(e) => setBody(e.target.value)}
         />
-        <label className="flex items-center gap-2 text-sm text-ink-2 cursor-pointer">
+        <label className="flex items-center gap-2 min-h-[44px] text-sm font-medium text-ink cursor-pointer">
           <input
             type="checkbox"
             name="pinned"
             value="true"
             checked={pinned}
             onChange={(e) => setPinned(e.target.checked)}
-            className="rounded border-ink-faint accent-brick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
+            className="h-5 w-5 rounded border-ink-faint accent-brick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
           />
           Fijar arriba
         </label>
         <MutationErrorBanner message={error} />
-        <div className="flex gap-2 pt-1">
+        <SaveBar>
           <Button type="button" variant="secondary" className="flex-1" onClick={onClose} disabled={busy}>
             Cancelar
           </Button>
           <Button type="submit" variant="primary" className="flex-1" loading={busy}>
             Guardar
           </Button>
-        </div>
+        </SaveBar>
       </form>
     </Modal>
   );

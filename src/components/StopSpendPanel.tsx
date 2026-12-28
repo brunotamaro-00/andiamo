@@ -1,4 +1,4 @@
-import { ExternalLink, Wallet } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
@@ -36,10 +36,9 @@ export default async function StopSpendPanel({
     return (
       <Card className="animate-fade-in">
         <div className="flex items-center gap-3">
-          <Wallet size={18} strokeWidth={1.5} className="text-gold shrink-0" aria-hidden="true" />
           <div className="flex-1 min-w-0">
-            <p className="label-caps text-ink-3">
-              {person ? `Gastos · ${personLabel(person)}` : "Gastos"}
+            <p className="text-title-lg font-bold text-ink">
+              {person ? `Gastos de ${personLabel(person)}` : "Gastos"}
             </p>
             <p className="text-sm text-ink-2">Sin gastos todavía</p>
           </div>
@@ -54,17 +53,16 @@ export default async function StopSpendPanel({
     <Card className="animate-fade-in space-y-4">
       {/* Header */}
       <div className="flex items-start gap-3">
-        <Wallet size={18} strokeWidth={1.5} className="text-gold shrink-0 mt-1" aria-hidden="true" />
         <div className="flex-1 min-w-0">
-          <p className="label-caps text-ink-3">
-            {person ? `Gastos · ${personLabel(person)}` : "Gastos"}
-          </p>
-          <p className="font-display uppercase text-title-xl leading-tight text-ink font-tabular">
+          <h2 className="text-title-lg font-bold text-ink">
+            {person ? `Gastos de ${personLabel(person)}` : "Gastos"}
+          </h2>
+          <p className="mt-2 font-display uppercase text-3xl leading-none text-ink font-tabular">
             USD <AnimatedNumber value={total} decimals={0} />
           </p>
           {detail.itinerary_days > 0 && (
-            <p className="text-meta text-ink-2 font-tabular">
-              ≈ USD {usd(detail.avg_per_day_usd)}/día · {detail.itinerary_days}{" "}
+            <p className="mt-1.5 text-sm text-ink-2 font-tabular">
+              ≈ USD {usd(detail.avg_per_day_usd)} por día en {detail.itinerary_days}{" "}
               {detail.itinerary_days === 1 ? "día" : "días"}
             </p>
           )}
@@ -74,19 +72,19 @@ export default async function StopSpendPanel({
 
       {/* Category bars */}
       {detail.by_category.length > 0 && (
-        <ul className="space-y-2">
+        <ul className="space-y-3">
           {detail.by_category.map((cat, i) => {
             const value = Number(cat.total_usd);
             const pct = total > 0 ? Math.max((value / total) * 100, 2) : 0;
             const Icon = categoryIcon(cat.name);
             return (
               <li key={cat.category_id ?? "otros"}>
-                <div className="flex items-baseline justify-between gap-2 mb-0.5">
-                  <span className="inline-flex items-center gap-1.5 label-caps text-ink-2 truncate min-w-0">
-                    <Icon size={12} strokeWidth={2} className="shrink-0 text-gold" aria-hidden="true" />
+                <div className="flex items-baseline justify-between gap-2 mb-1">
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink truncate min-w-0">
+                    <Icon size={16} strokeWidth={1.75} className="shrink-0 text-gold-ink" aria-hidden="true" />
                     {cat.name ?? "Otros"}
                   </span>
-                  <span className="font-tabular text-meta font-bold text-ink shrink-0">
+                  <span className="font-tabular text-sm font-semibold text-ink shrink-0">
                     USD {usd(cat.total_usd)}
                   </span>
                 </div>
@@ -106,10 +104,10 @@ function SpitwiseLink({ href }: { href: string }) {
       href={href}
       target="_blank"
       rel="noopener"
-      className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1.5 label-caps text-ink shrink-0 min-h-[44px] sm:min-h-0 transition-colors duration-150 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+      className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-4 text-sm font-semibold text-ink shrink-0 min-h-[44px] transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
     >
       Spitwise
-      <ExternalLink size={11} strokeWidth={2} aria-hidden="true" />
+      <ExternalLink size={14} strokeWidth={2} aria-hidden="true" />
     </a>
   );
 }

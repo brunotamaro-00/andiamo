@@ -184,7 +184,7 @@ export function DownloadTripButton() {
       haptics.success();
       toast(
         gone > 0
-          ? `Viaje descargado · ${gone} ${gone === 1 ? "archivo ya no existe" : "archivos ya no existen"}`
+          ? `Viaje descargado, ${gone} ${gone === 1 ? "archivo ya no existe" : "archivos ya no existen"}`
           : "Viaje descargado para offline",
       );
     } catch (e) {
@@ -207,7 +207,7 @@ export function DownloadTripButton() {
 
   return (
     <Card>
-      <SectionHeader title="Offline" />
+      <SectionHeader title="Sin conexión" className="" />
 
       <MutationErrorBanner message={error} />
 
@@ -216,9 +216,9 @@ export function DownloadTripButton() {
       </p>
 
       {meta && !downloading && (
-        <p className="mt-2 flex items-center gap-1.5 label-caps text-success">
+        <p className="mt-2 flex items-center gap-1.5 label-text text-success">
           <Check size={13} strokeWidth={2.5} aria-hidden="true" />
-          Descargado {formatSince(meta.at)} · {formatBytes(meta.bytes)}
+          Descargado {formatSince(meta.at)}, {formatBytes(meta.bytes)}
         </p>
       )}
 
@@ -255,9 +255,9 @@ export function DownloadTripButton() {
         </Button>
       </div>
 
-      <p className="mt-2 flex items-center gap-1.5 text-caption text-ink-3">
-        <WifiOff size={12} strokeWidth={2} aria-hidden="true" />
-        Offline es solo lectura — para editar necesitás conexión.
+      <p className="mt-3 flex items-center gap-1.5 text-caption text-ink-3">
+        <WifiOff size={14} className="shrink-0" strokeWidth={2} aria-hidden="true" />
+        Sin conexión solo se puede leer. Para editar necesitás internet.
       </p>
     </Card>
   );

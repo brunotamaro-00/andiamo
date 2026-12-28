@@ -116,7 +116,7 @@ export function Lockup({
       {tagline && (
         <p
           className={[
-            "label-caps",
+            "label-text",
             tone === "dark" ? "text-canvas/70" : "text-ink-3",
             vertical ? "mt-2" : "",
           ].join(" ")}

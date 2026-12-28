@@ -8,13 +8,13 @@ type Variant =
   | "danger";
 
 const variantClasses: Record<Variant, string> = {
-  default:  "bg-surface-2 text-ink-2 border border-border",
-  warning:  "bg-warning-bg text-warning border border-warning/30",
-  special:  "bg-special-bg text-special border border-special/30",
-  muted:    "bg-surface-2 text-ink-3 border border-border",
-  success:  "bg-success-bg text-success border border-success/30",
-  active:   "bg-brick-bg text-brick-ink border border-brick-border/60 font-semibold",
-  danger:   "bg-danger-bg text-danger border border-danger/30 font-semibold",
+  default:  "bg-surface-2 text-ink-2",
+  warning:  "bg-warning-bg text-warning",
+  special:  "bg-special-bg text-special",
+  muted:    "bg-surface-2 text-ink-3",
+  success:  "bg-success-bg text-success",
+  active:   "bg-brick-bg text-brick-ink",
+  danger:   "bg-danger-bg text-danger",
 };
 
 interface BadgeProps {
@@ -27,7 +27,7 @@ export function Badge({ variant = "default", children, className }: BadgeProps) 
   return (
     <span
       className={[
-        "inline-flex items-center text-caption font-semibold tracking-wide rounded-full px-2 py-0.5",
+        "inline-flex items-center text-caption font-semibold rounded-full px-2 py-0.5",
         variantClasses[variant],
         className,
       ]

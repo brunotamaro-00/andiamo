@@ -8,7 +8,7 @@ export default function Loading() {
         <Skeleton className="h-10 w-44" />
         <Skeleton className="h-3 w-32" />
       </div>
-      <div className="w-full max-w-xs flex flex-col gap-4">
+      <div className="w-full max-w-sm flex flex-col gap-4">
         {/* Espeja page.tsx: en producción la card de demo + el disclosure
             plegado del gate; en demo, la única card. Sin esto la pantalla salta
             de forma al hidratar. */}

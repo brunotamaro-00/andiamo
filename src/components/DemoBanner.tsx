@@ -16,15 +16,15 @@ export function DemoBanner() {
   return (
     <div
       role="status"
-      className="shrink-0 bg-gold border-b-2 border-gold-ink/25 px-4 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))] flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-gold-ink"
+      className="shrink-0 bg-gold px-4 pb-1.5 pt-[calc(0.375rem+env(safe-area-inset-top))] flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-ink"
     >
       <FlaskConical size={13} strokeWidth={2.5} aria-hidden="true" className="shrink-0" />
-      <span className="text-meta font-extrabold uppercase tracking-[0.08em]">Demo pública</span>
-      <span className="text-meta font-semibold">datos inventados, no es un viaje real</span>
+      <span className="text-caption font-bold">Demo pública</span>
+      <span className="text-caption font-medium">Datos inventados</span>
       {spitwise ? (
         <a
           href={spitwise}
-          className="text-meta font-extrabold uppercase tracking-[0.08em] underline underline-offset-2 decoration-2"
+          className="relative rounded text-caption font-bold underline underline-offset-2 before:absolute before:-inset-x-2 before:-inset-y-3.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
         >
           Ver Spitwise ↗
         </a>

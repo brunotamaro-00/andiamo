@@ -48,16 +48,16 @@ export function DemoIntro() {
   if (!hydrated || dismissed || alreadySeen()) return null;
 
   return (
-    <Modal title="Andiamo · demo pública" onClose={dismiss}>
-      <p className="text-sm text-ink-2 leading-relaxed">
-        App de itinerario de viaje que construí y uso en producción. Next.js 16 · React 19 ·
-        Prisma 7 · PostgreSQL · PWA con soporte offline.
+    <Modal title="Demo pública de Andiamo" onClose={dismiss}>
+      <p className="text-title text-ink-2 leading-relaxed">
+        App de itinerario de viaje que construí y uso en producción. Next.js 16, React 19,
+        Prisma 7, PostgreSQL y PWA que funciona sin conexión.
       </p>
-      <p className="text-sm text-ink-2 leading-relaxed">
+      <p className="text-title text-ink-2 leading-relaxed">
         <strong className="text-ink">Todos los datos que ves son inventados</strong> y se
         regeneran cada noche. Podés editar, agregar y borrar lo que quieras.
       </p>
-      <p className="text-sm text-ink-2 leading-relaxed">
+      <p className="text-title text-ink-2 leading-relaxed">
         Se integra en vivo con <strong className="text-ink">Spitwise</strong>, mi app de gastos:
         el gasto de cada ciudad que ves acá sale de su API. El link está arriba, en la barra.
       </p>
@@ -65,7 +65,7 @@ export function DemoIntro() {
           el foco inicial caía ahí (React 19 no emite `autofocus`, así que el
           fallback de Modal agarra el primer focusable) y un Enter se llevaba
           a Spitwise. El cross-link vive en el banner. */}
-      <Button onClick={dismiss} className="w-full">
+      <Button variant="primary" onClick={dismiss} className="w-full">
         Entendido
       </Button>
     </Modal>

@@ -8,13 +8,13 @@ export default function Loading() {
   return (
     <div className="min-h-full bg-canvas">
       <HeaderSkeleton />
-      <main className="px-4 py-5 max-w-lg mx-auto space-y-4 pb-24">
+      <main className="px-4 py-5 max-w-lg mx-auto space-y-4 pb-tabbar">
         {/* City header card */}
         <Skeleton className="h-40 rounded-xl" />
         {/* Prev / next stop */}
-        <div className="grid grid-cols-2 gap-3">
-          <Skeleton className="h-14 rounded-xl" />
-          <Skeleton className="h-14 rounded-xl" />
+        <div className="flex gap-2">
+          <Skeleton className="h-11 flex-1 rounded-full" />
+          <Skeleton className="h-11 flex-1 rounded-full" />
         </div>
         {/* Guide links */}
         <Skeleton className="h-32 rounded-xl" />

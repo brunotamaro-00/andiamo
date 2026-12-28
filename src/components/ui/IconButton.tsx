@@ -7,8 +7,8 @@ const variantClasses: Record<IconButtonVariant, string> = {
   default: "text-ink-3 hover:text-ink hover:bg-surface-2",
   danger: "text-ink-3 hover:text-danger hover:bg-danger-bg",
   /** Recedes into decorated surfaces (city header card): no hover fill,
-   *  border-tone icon that inks up on hover. Target stays 44px. */
-  quiet: "text-border-strong hover:text-ink hover:bg-transparent",
+   *  the icon only inks up. Target stays 44px. */
+  quiet: "text-ink-3 hover:text-ink hover:bg-transparent",
 };
 
 interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -33,7 +33,7 @@ export function IconButton({
       aria-label={label}
       {...props}
       className={[
-        "inline-flex items-center justify-center w-11 h-11 rounded-lg transition-colors duration-150",
+        "inline-flex items-center justify-center w-11 h-11 rounded-full transition-colors duration-150",
         variantClasses[variant ?? (danger ? "danger" : "default")],
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40",
         "focus-visible:ring-offset-1 focus-visible:ring-offset-surface",
