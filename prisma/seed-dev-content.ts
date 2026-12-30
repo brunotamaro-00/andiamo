@@ -30,10 +30,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Hostel Londres", kind: "checkin", note: "Check-in zona King's Cross · 8 noches (dummy)" },
-      { label: "LNER → York", kind: "train", note: "Advance ~£28+ · confirmación (dummy)" },
-      { label: "Tower of London", kind: "ticket", note: "Entrada online ~£37 · slot (dummy)" },
-      { label: "Harry Potter Studio", kind: "ticket", note: "Leavesden · reserva obligatoria (dummy)" },
+      { label: "Hostel Londres", kind: "checkin", note: "Check-in zona King's Cross · 8 noches" },
+      { label: "LNER → York", kind: "train", note: "Advance ~£28+ · confirmación" },
+      { label: "Tower of London", kind: "ticket", note: "Entrada online ~£37 · slot" },
+      { label: "Harry Potter Studio", kind: "ticket", note: "Leavesden · reserva obligatoria" },
     ],
   },
   york: {
@@ -56,10 +56,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "York Minster", kind: "ticket", note: "~£26 online · válido 1 año · Central Tower (dummy)" },
-      { label: "JORVIK Viking Centre", kind: "ticket", note: "Slot online ~£17.50 · se llena en agosto (dummy)" },
-      { label: "LNER York → Edimburgo", kind: "train", note: "Advance · opcional parada Durham (dummy)" },
-      { label: "Ghost Walk", kind: "voucher", note: "~£10+ · reservar en temporada (dummy)" },
+      { label: "York Minster", kind: "ticket", note: "~£26 online · válido 1 año · Central Tower" },
+      { label: "JORVIK Viking Centre", kind: "ticket", note: "Slot online ~£17.50 · se llena en agosto" },
+      { label: "LNER York → Edimburgo", kind: "train", note: "Advance · opcional parada Durham" },
+      { label: "Ghost Walk", kind: "voucher", note: "~£10+ · reservar en temporada" },
     ],
   },
   edimburgo: {
@@ -82,10 +82,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Edinburgh Castle", kind: "ticket", note: "Online ~£21.50 · slot 9:30 (dummy)" },
-      { label: "Auto Highlands", kind: "voucher", note: "Retiro/devolución EDI · Hertz (dummy)" },
-      { label: "Real Mary King's Close", kind: "ticket", note: "~£35 · pre-booking obligatorio (dummy)" },
-      { label: "Military Tattoo", kind: "ticket", note: "21h · plan B Calton Hill si agotado (dummy)" },
+      { label: "Edinburgh Castle", kind: "ticket", note: "Online ~£21.50 · slot 9:30" },
+      { label: "Auto Highlands", kind: "voucher", note: "Retiro/devolución EDI · Hertz" },
+      { label: "Real Mary King's Close", kind: "ticket", note: "~£35 · pre-booking obligatorio" },
+      { label: "Military Tattoo", kind: "ticket", note: "21h · plan B Calton Hill si agotado" },
     ],
   },
   "fort-william": {
@@ -108,10 +108,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Auto circuito Highlands", kind: "other", note: "Seguro + millaje · maps offline (dummy)" },
-      { label: "Jacobite Steam Train", kind: "train", note: "Opcional return · reservar o cupos día (dummy)" },
-      { label: "Nevis Range gondola", kind: "ticket", note: "~£20 ida/vuelta · clima en webcam (dummy)" },
-      { label: "Alojamiento Fort William", kind: "checkin", note: "2 noches · cocina pubs cierra ~21h (dummy)" },
+      { label: "Auto circuito Highlands", kind: "other", note: "Seguro + millaje · maps offline" },
+      { label: "Jacobite Steam Train", kind: "train", note: "Opcional return · reservar o cupos día" },
+      { label: "Nevis Range gondola", kind: "ticket", note: "~£20 ida/vuelta · clima en webcam" },
+      { label: "Alojamiento Fort William", kind: "checkin", note: "2 noches · cocina pubs cierra ~21h" },
     ],
   },
   portree: {
@@ -134,10 +134,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Parking Old Man of Storr", kind: "other", note: "£5–7 pay-and-display · efectivo backup (dummy)" },
-      { label: "Talisker Distillery", kind: "ticket", note: "Tour ~£15–20 · online (dummy)" },
-      { label: "Alojamiento Portree", kind: "checkin", note: "Noches Skye · reservar mesa cena (dummy)" },
-      { label: "Loch Coruisk boat", kind: "voucher", note: "Desde Elgol ~£20–25 · anticipado (dummy)" },
+      { label: "Parking Old Man of Storr", kind: "other", note: "£5–7 pay-and-display · efectivo backup" },
+      { label: "Talisker Distillery", kind: "ticket", note: "Tour ~£15–20 · online" },
+      { label: "Alojamiento Portree", kind: "checkin", note: "Noches Skye · reservar mesa cena" },
+      { label: "Loch Coruisk boat", kind: "voucher", note: "Desde Elgol ~£20–25 · anticipado" },
     ],
   },
   inverness: {
@@ -160,10 +160,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Urquhart Castle", kind: "ticket", note: "Explorer Pass o ~£12–14 online (dummy)" },
-      { label: "Culloden Battlefield", kind: "ticket", note: "NTS ~£14 · medio día (dummy)" },
-      { label: "Alojamiento Inverness", kind: "checkin", note: "Cargar nafta antes A9 sur (dummy)" },
-      { label: "Highland Games", kind: "other", note: "Drumnadrochit · horario del día (dummy)" },
+      { label: "Urquhart Castle", kind: "ticket", note: "Explorer Pass o ~£12–14 online" },
+      { label: "Culloden Battlefield", kind: "ticket", note: "NTS ~£14 · medio día" },
+      { label: "Alojamiento Inverness", kind: "checkin", note: "Cargar nafta antes A9 sur" },
+      { label: "Highland Games", kind: "other", note: "Drumnadrochit · horario del día" },
     ],
   },
   "edimburgo-2": {
@@ -186,10 +186,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Hotel tránsito Rosyth", kind: "checkin", note: "Noche pre-vuelo · cerca EDI (dummy)" },
-      { label: "Devolución auto EDI", kind: "other", note: "Mañana salida · Rentalcars/Hertz (dummy)" },
-      { label: "Vuelo EDI → Amsterdam", kind: "flight", note: "Confirmación comprada (dummy)" },
-      { label: "Lockers equipaje", kind: "other", note: "Solo si hay hueco antes del vuelo (dummy)" },
+      { label: "Hotel tránsito Rosyth", kind: "checkin", note: "Noche pre-vuelo · cerca EDI" },
+      { label: "Devolución auto EDI", kind: "other", note: "Mañana salida · Rentalcars/Hertz" },
+      { label: "Vuelo EDI → Amsterdam", kind: "flight", note: "Confirmación comprada" },
+      { label: "Lockers equipaje", kind: "other", note: "Solo si hay hueco antes del vuelo" },
     ],
   },
   amsterdam: {
@@ -212,10 +212,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Anne Frank House", kind: "ticket", note: "€16.50 online · slot (dummy)" },
-      { label: "Van Gogh Museum", kind: "ticket", note: "€25–27 · obligatorio online (dummy)" },
-      { label: "Hostel Ámsterdam", kind: "checkin", note: "4 noches · zona centro (dummy)" },
-      { label: "Eurostar → París", kind: "train", note: "Centraal → Gare du Nord (dummy)" },
+      { label: "Anne Frank House", kind: "ticket", note: "€16.50 online · slot" },
+      { label: "Van Gogh Museum", kind: "ticket", note: "€25–27 · obligatorio online" },
+      { label: "Hostel Ámsterdam", kind: "checkin", note: "4 noches · zona centro" },
+      { label: "Eurostar → París", kind: "train", note: "Centraal → Gare du Nord" },
     ],
   },
   paris: {
@@ -238,10 +238,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Louvre / Sainte-Chapelle", kind: "ticket", note: "Slots online (dummy)" },
-      { label: "Torre Eiffel", kind: "ticket", note: "Cima online semanas antes (dummy)" },
-      { label: "Catacumbas", kind: "ticket", note: "Reserva obligatoria · slot temprano (dummy)" },
-      { label: "Vuelo París → Lisboa", kind: "flight", note: "Navigo cubre traslado aeropuerto (dummy)" },
+      { label: "Louvre / Sainte-Chapelle", kind: "ticket", note: "Slots online" },
+      { label: "Torre Eiffel", kind: "ticket", note: "Cima online semanas antes" },
+      { label: "Catacumbas", kind: "ticket", note: "Reserva obligatoria · slot temprano" },
+      { label: "Vuelo París → Lisboa", kind: "flight", note: "Navigo cubre traslado aeropuerto" },
     ],
   },
   lisboa: {
@@ -264,10 +264,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Pastéis de Belém", kind: "other", note: "Fila rápida · canela en el local (dummy)" },
-      { label: "Lisboa Card", kind: "voucher", note: "48–72h si Jerónimos + castillo + transporte (dummy)" },
-      { label: "Hostel Lisboa (Bruno)", kind: "checkin", note: "Viva Viagem si no card (dummy)" },
-      { label: "Tren Lisboa → Porto", kind: "train", note: "Alfa/CP advance (dummy)" },
+      { label: "Pastéis de Belém", kind: "other", note: "Fila rápida · canela en el local" },
+      { label: "Lisboa Card", kind: "voucher", note: "48–72h si Jerónimos + castillo + transporte" },
+      { label: "Hostel Lisboa (Bruno)", kind: "checkin", note: "Viva Viagem si no card" },
+      { label: "Tren Lisboa → Porto", kind: "train", note: "Alfa/CP advance" },
     ],
   },
   porto: {
@@ -290,10 +290,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Livraria Lello", kind: "ticket", note: "Silver ~€10 · slot online (dummy)" },
-      { label: "Crucero 6 puentes", kind: "voucher", note: "~€15 · atardecer Ribeira (dummy)" },
-      { label: "Bodega Gaia", kind: "ticket", note: "Sandeman o Graham's (dummy)" },
-      { label: "Alojamiento Porto", kind: "checkin", note: "Bolhão sáb mañana antes salida (dummy)" },
+      { label: "Livraria Lello", kind: "ticket", note: "Silver ~€10 · slot online" },
+      { label: "Crucero 6 puentes", kind: "voucher", note: "~€15 · atardecer Ribeira" },
+      { label: "Bodega Gaia", kind: "ticket", note: "Sandeman o Graham's" },
+      { label: "Alojamiento Porto", kind: "checkin", note: "Bolhão sáb mañana antes salida" },
     ],
   },
   pititas: {
@@ -317,10 +317,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Alojamiento amigas", kind: "checkin", note: "Confirmación grupo (dummy)" },
-      { label: "Tren / bus del tramo", kind: "train", note: "Transporte Pititas (dummy)" },
-      { label: "Entrada museo / evento", kind: "ticket", note: "Lo que reserven juntas (dummy)" },
-      { label: "Salida del tramo", kind: "flight", note: "Tren o vuelo de cierre (dummy)" },
+      { label: "Alojamiento amigas", kind: "checkin", note: "Confirmación grupo" },
+      { label: "Tren / bus del tramo", kind: "train", note: "Transporte Pititas" },
+      { label: "Entrada museo / evento", kind: "ticket", note: "Lo que reserven juntas" },
+      { label: "Salida del tramo", kind: "flight", note: "Tren o vuelo de cierre" },
     ],
   },
   estrasburgo: {
@@ -343,10 +343,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Catedral Notre-Dame", kind: "ticket", note: "Plataforma e interior (dummy)" },
-      { label: "Batorama Ill", kind: "voucher", note: "Crucero canales ~1h (dummy)" },
-      { label: "Winstub cena", kind: "other", note: "Reserva nombre + hora (dummy)" },
-      { label: "Tren → Colmar", kind: "train", note: "~15 min TER frecuente (dummy)" },
+      { label: "Catedral Notre-Dame", kind: "ticket", note: "Plataforma e interior" },
+      { label: "Batorama Ill", kind: "voucher", note: "Crucero canales ~1h" },
+      { label: "Winstub cena", kind: "other", note: "Reserva nombre + hora" },
+      { label: "Tren → Colmar", kind: "train", note: "~15 min TER frecuente" },
     ],
   },
   colmar: {
@@ -369,10 +369,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Musée Unterlinden", kind: "ticket", note: "Retablo Isenheim · evitar martes (dummy)" },
-      { label: "Kut'zig Bus", kind: "ticket", note: "Eguisheim / Kaysersberg (dummy)" },
-      { label: "Winstub Colmar", kind: "other", note: "Cena día 1 Petite Venise (dummy)" },
-      { label: "Alojamiento Colmar", kind: "checkin", note: "2 noches Alsacia (dummy)" },
+      { label: "Musée Unterlinden", kind: "ticket", note: "Retablo Isenheim · evitar martes" },
+      { label: "Kut'zig Bus", kind: "ticket", note: "Eguisheim / Kaysersberg" },
+      { label: "Winstub Colmar", kind: "other", note: "Cena día 1 Petite Venise" },
+      { label: "Alojamiento Colmar", kind: "checkin", note: "2 noches Alsacia" },
     ],
   },
   friburgo: {
@@ -395,10 +395,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Augustinermuseum", kind: "ticket", note: "Plan día gris (dummy)" },
-      { label: "Wanderbus Wutach", kind: "train", note: "Solo finde · PDF horarios (dummy)" },
-      { label: "Alquiler bici Frelo", kind: "voucher", note: "Titisee → Friburgo downhill (dummy)" },
-      { label: "Alojamiento Friburgo", kind: "checkin", note: "Münstermarkt sáb (dummy)" },
+      { label: "Augustinermuseum", kind: "ticket", note: "Plan día gris" },
+      { label: "Wanderbus Wutach", kind: "train", note: "Solo finde · PDF horarios" },
+      { label: "Alquiler bici Frelo", kind: "voucher", note: "Titisee → Friburgo downhill" },
+      { label: "Alojamiento Friburgo", kind: "checkin", note: "Münstermarkt sáb" },
     ],
   },
   interlaken: {
@@ -421,10 +421,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Parapente / canyoning", kind: "voucher", note: "CHF 115–208 · cancelación por viento (dummy)" },
-      { label: "Harder Kulm", kind: "ticket", note: "Funicular · sunset (dummy)" },
-      { label: "Alojamiento Interlaken", kind: "checkin", note: "Ost o West según treks (dummy)" },
-      { label: "SBB / Jungfrau", kind: "train", note: "First/Schynige según clima · Eurail (dummy)" },
+      { label: "Parapente / canyoning", kind: "voucher", note: "CHF 115–208 · cancelación por viento" },
+      { label: "Harder Kulm", kind: "ticket", note: "Funicular · sunset" },
+      { label: "Alojamiento Interlaken", kind: "checkin", note: "Ost o West según treks" },
+      { label: "SBB / Jungfrau", kind: "train", note: "First/Schynige según clima · Eurail" },
     ],
   },
   grindelwald: {
@@ -447,10 +447,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Grindelwald First", kind: "ticket", note: "Return · −25% Eurail (dummy)" },
-      { label: "Jungfraujoch", kind: "ticket", note: "Solo buen tiempo · webcam (dummy)" },
-      { label: "Pfingstegg", kind: "ticket", note: "Teleférico barato · mirador glaciar (dummy)" },
-      { label: "Hostel Grindelwald", kind: "checkin", note: "Provisiones Coop (dummy)" },
+      { label: "Grindelwald First", kind: "ticket", note: "Return · −25% Eurail" },
+      { label: "Jungfraujoch", kind: "ticket", note: "Solo buen tiempo · webcam" },
+      { label: "Pfingstegg", kind: "ticket", note: "Teleférico barato · mirador glaciar" },
+      { label: "Hostel Grindelwald", kind: "checkin", note: "Provisiones Coop" },
     ],
   },
   lauterbrunnen: {
@@ -473,10 +473,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Schilthorn Piz Gloria", kind: "ticket", note: "Desde Mürren · vistas Eiger (dummy)" },
-      { label: "Trümmelbachfälle", kind: "ticket", note: "Interior montaña · plan lluvia (dummy)" },
-      { label: "Alojamiento valle", kind: "checkin", note: "Lauterbrunnen / Mürren / Wengen (dummy)" },
-      { label: "Wengen–Männlichen", kind: "train", note: "Panoramaweg · jungfrau.ch (dummy)" },
+      { label: "Schilthorn Piz Gloria", kind: "ticket", note: "Desde Mürren · vistas Eiger" },
+      { label: "Trümmelbachfälle", kind: "ticket", note: "Interior montaña · plan lluvia" },
+      { label: "Alojamiento valle", kind: "checkin", note: "Lauterbrunnen / Mürren / Wengen" },
+      { label: "Wengen–Männlichen", kind: "train", note: "Panoramaweg · jungfrau.ch" },
     ],
   },
   innsbruck: {
@@ -499,10 +499,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Innsbruck Card 48h", kind: "voucher", note: "Nordkette + museos (dummy)" },
-      { label: "Nordkette cable", kind: "ticket", note: "Card o suelto · webcam primero (dummy)" },
-      { label: "Schloss Ambras", kind: "ticket", note: "Card o entrada individual (dummy)" },
-      { label: "Hostel Innsbruck", kind: "checkin", note: "Tránsito o 1–2 noches (dummy)" },
+      { label: "Innsbruck Card 48h", kind: "voucher", note: "Nordkette + museos" },
+      { label: "Nordkette cable", kind: "ticket", note: "Card o suelto · webcam primero" },
+      { label: "Schloss Ambras", kind: "ticket", note: "Card o entrada individual" },
+      { label: "Hostel Innsbruck", kind: "checkin", note: "Tránsito o 1–2 noches" },
     ],
   },
   viena: {
@@ -526,10 +526,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Check-in Wombats Vienna", kind: "checkin", note: "15:00 · locker · WiFi (dummy)" },
-      { label: "Voucher Wombats", kind: "voucher", note: "Booking · dorm · cancelación (dummy)" },
-      { label: "Entrada Belvedere", kind: "ticket", note: "Upper Belvedere · El Beso (dummy)" },
-      { label: "Vienna City Card", kind: "voucher", note: "72h si transporte diario (dummy)" },
+      { label: "Check-in Wombats Vienna", kind: "checkin", note: "15:00 · locker · WiFi" },
+      { label: "Voucher Wombats", kind: "voucher", note: "Booking · dorm · cancelación" },
+      { label: "Entrada Belvedere", kind: "ticket", note: "Upper Belvedere · El Beso" },
+      { label: "Vienna City Card", kind: "voucher", note: "72h si transporte diario" },
     ],
   },
   praga: {
@@ -553,10 +553,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Hostel Prague", kind: "voucher", note: "Check-in 14:00 · cerca Náměstí Míru (dummy)" },
-      { label: "Castillo de Praga", kind: "ticket", note: "Interiores + Golden Lane (dummy)" },
-      { label: "Concierto / jazz", kind: "ticket", note: "Iglesia barroca o club (dummy)" },
-      { label: "Tren Praga → Cracovia", kind: "train", note: "RegioJet / PKP advance (dummy)" },
+      { label: "Hostel Prague", kind: "voucher", note: "Check-in 14:00 · cerca Náměstí Míru" },
+      { label: "Castillo de Praga", kind: "ticket", note: "Interiores + Golden Lane" },
+      { label: "Concierto / jazz", kind: "ticket", note: "Iglesia barroca o club" },
+      { label: "Tren Praga → Cracovia", kind: "train", note: "RegioJet / PKP advance" },
     ],
   },
   cracovia: {
@@ -586,10 +586,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Auschwitz — visit.auschwitz.org", kind: "ticket", note: "Slot · tour educator EN (dummy)" },
-      { label: "Check-in Cracovia", kind: "checkin", note: "Código puerta · check-in 15hs (dummy)" },
-      { label: "Minas Wieliczka", kind: "ticket", note: "Ruta turística · slot online (dummy)" },
-      { label: "Wawel", kind: "ticket", note: "Salas Reales · reservar online (dummy)" },
+      { label: "Auschwitz — visit.auschwitz.org", kind: "ticket", note: "Slot · tour educator EN" },
+      { label: "Check-in Cracovia", kind: "checkin", note: "Código puerta · check-in 15hs" },
+      { label: "Minas Wieliczka", kind: "ticket", note: "Ruta turística · slot online" },
+      { label: "Wawel", kind: "ticket", note: "Salas Reales · reservar online" },
     ],
   },
   budapest: {
@@ -613,10 +613,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Széchenyi baths", kind: "ticket", note: "Online · evitar reventa calle (dummy)" },
-      { label: "Parlamento tour", kind: "ticket", note: "Slot idioma · online (dummy)" },
-      { label: "BKK travel pass", kind: "voucher", note: "Según días · bkk.hu (dummy)" },
-      { label: "Hostel Budapest", kind: "checkin", note: "Tramo Hungría (dummy)" },
+      { label: "Széchenyi baths", kind: "ticket", note: "Online · evitar reventa calle" },
+      { label: "Parlamento tour", kind: "ticket", note: "Slot idioma · online" },
+      { label: "BKK travel pass", kind: "voucher", note: "Según días · bkk.hu" },
+      { label: "Hostel Budapest", kind: "checkin", note: "Tramo Hungría" },
     ],
   },
   liubliana: {
@@ -639,10 +639,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Castillo funicular", kind: "ticket", note: "Ljubljana Castle · vista (dummy)" },
-      { label: "Postojna / Predjama", kind: "ticket", note: "Day trip cuevas (dummy)" },
-      { label: "Ljubljana Card", kind: "voucher", note: "Transporte + museos si rinde (dummy)" },
-      { label: "Alojamiento Liubliana", kind: "checkin", note: "Noches Eslovenia (dummy)" },
+      { label: "Castillo funicular", kind: "ticket", note: "Ljubljana Castle · vista" },
+      { label: "Postojna / Predjama", kind: "ticket", note: "Day trip cuevas" },
+      { label: "Ljubljana Card", kind: "voucher", note: "Transporte + museos si rinde" },
+      { label: "Alojamiento Liubliana", kind: "checkin", note: "Noches Eslovenia" },
     ],
   },
   bled: {
@@ -665,10 +665,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Vintgar Gorge", kind: "ticket", note: "tickets.vintgar.si · slot (dummy)" },
-      { label: "Pletna / bote isla", kind: "voucher", note: "Lago Bled (dummy)" },
-      { label: "Castillo de Bled", kind: "ticket", note: "Entrada + vista (dummy)" },
-      { label: "Hostel / apt Bled", kind: "checkin", note: "Candidata lagos (dummy)" },
+      { label: "Vintgar Gorge", kind: "ticket", note: "tickets.vintgar.si · slot" },
+      { label: "Pletna / bote isla", kind: "voucher", note: "Lago Bled" },
+      { label: "Castillo de Bled", kind: "ticket", note: "Entrada + vista" },
+      { label: "Hostel / apt Bled", kind: "checkin", note: "Candidata lagos" },
     ],
   },
   bovec: {
@@ -691,10 +691,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Parking / info Tolmin", kind: "voucher", note: "Gargantas · temporada (dummy)" },
-      { label: "Alojamiento Bovec", kind: "checkin", note: "Candidata Soča (dummy)" },
-      { label: "Mapa Triglav / Soča", kind: "other", note: "Offline en el celu (dummy)" },
-      { label: "Bus / transfer Bled", kind: "train", note: "Si no hay auto (dummy)" },
+      { label: "Parking / info Tolmin", kind: "voucher", note: "Gargantas · temporada" },
+      { label: "Alojamiento Bovec", kind: "checkin", note: "Candidata Soča" },
+      { label: "Mapa Triglav / Soča", kind: "other", note: "Offline en el celu" },
+      { label: "Bus / transfer Bled", kind: "train", note: "Si no hay auto" },
     ],
   },
   florencia: {
@@ -717,10 +717,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Brunelleschi Pass", kind: "ticket", note: "€30 · Cúpola slot (dummy)" },
-      { label: "Galería Accademia", kind: "ticket", note: "David · reserva online (dummy)" },
-      { label: "Uffizi", kind: "ticket", note: "Slot · evitar lunes (dummy)" },
-      { label: "Tren Firenze → Roma", kind: "train", note: "Italo advance (dummy)" },
+      { label: "Brunelleschi Pass", kind: "ticket", note: "€30 · Cúpola slot" },
+      { label: "Galería Accademia", kind: "ticket", note: "David · reserva online" },
+      { label: "Uffizi", kind: "ticket", note: "Slot · evitar lunes" },
+      { label: "Tren Firenze → Roma", kind: "train", note: "Italo advance" },
     ],
   },
   roma: {
@@ -743,10 +743,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Coliseo + Foro", kind: "ticket", note: "Full Experience opcional (dummy)" },
-      { label: "Museos Vaticanos", kind: "ticket", note: "Online · horario (dummy)" },
-      { label: "Hostel Roma", kind: "checkin", note: "City tax cash posible (dummy)" },
-      { label: "Tren Roma → Napoli", kind: "train", note: "Italo advance (dummy)" },
+      { label: "Coliseo + Foro", kind: "ticket", note: "Full Experience opcional" },
+      { label: "Museos Vaticanos", kind: "ticket", note: "Online · horario" },
+      { label: "Hostel Roma", kind: "checkin", note: "City tax cash posible" },
+      { label: "Tren Roma → Napoli", kind: "train", note: "Italo advance" },
     ],
   },
   napoles: {
@@ -769,10 +769,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Entrada Pompeya", kind: "ticket", note: "Parque arqueológico (dummy)" },
-      { label: "Circumvesuviana", kind: "train", note: "Day trip · EAV (dummy)" },
-      { label: "Ferry / Sur", kind: "other", note: "Opcional nocturno a Sicilia (dummy)" },
-      { label: "Hostel Napoles", kind: "checkin", note: "Antes salida Sur (dummy)" },
+      { label: "Entrada Pompeya", kind: "ticket", note: "Parque arqueológico" },
+      { label: "Circumvesuviana", kind: "train", note: "Day trip · EAV" },
+      { label: "Ferry / Sur", kind: "other", note: "Opcional nocturno a Sicilia" },
+      { label: "Hostel Napoles", kind: "checkin", note: "Antes salida Sur" },
     ],
   },
   puglia: {
@@ -795,10 +795,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Hostel Bari / Puglia", kind: "checkin", note: "5 noches hub (dummy)" },
-      { label: "Tren/bus Matera", kind: "train", note: "Bus suele ser más rápido (dummy)" },
-      { label: "Castello Svevo", kind: "ticket", note: "AditusCulture online (dummy)" },
-      { label: "Tren Bari → Lecce", kind: "train", note: "Frecuente · barato (dummy)" },
+      { label: "Hostel Bari / Puglia", kind: "checkin", note: "5 noches hub" },
+      { label: "Tren/bus Matera", kind: "train", note: "Bus suele ser más rápido" },
+      { label: "Castello Svevo", kind: "ticket", note: "AditusCulture online" },
+      { label: "Tren Bari → Lecce", kind: "train", note: "Frecuente · barato" },
     ],
   },
   calabria: {
@@ -821,10 +821,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Ferry / auto Messina", kind: "other", note: "Cruce Calabria→Sicilia (dummy)" },
-      { label: "Alojamiento Tropea", kind: "checkin", note: "Candidata 2–3n (dummy)" },
-      { label: "Tren Lamezia / Reggio", kind: "train", note: "Hub costa (dummy)" },
-      { label: "Mapa costa tirrena", kind: "other", note: "Offline (dummy)" },
+      { label: "Ferry / auto Messina", kind: "other", note: "Cruce Calabria→Sicilia" },
+      { label: "Alojamiento Tropea", kind: "checkin", note: "Candidata 2–3n" },
+      { label: "Tren Lamezia / Reggio", kind: "train", note: "Hub costa" },
+      { label: "Mapa costa tirrena", kind: "other", note: "Offline" },
     ],
   },
   sicilia: {
@@ -847,10 +847,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Hostel Palermo / Catania", kind: "checkin", note: "8 noches Sicilia (dummy)" },
-      { label: "Funivia Etna", kind: "ticket", note: "funiviaetna.com · capas (dummy)" },
-      { label: "Valle dei Templi", kind: "ticket", note: "Agrigento · online (dummy)" },
-      { label: "Vuelo / ferry salida", kind: "flight", note: "Hacia BCN · equipaje (dummy)" },
+      { label: "Hostel Palermo / Catania", kind: "checkin", note: "8 noches Sicilia" },
+      { label: "Funivia Etna", kind: "ticket", note: "funiviaetna.com · capas" },
+      { label: "Valle dei Templi", kind: "ticket", note: "Agrigento · online" },
+      { label: "Vuelo / ferry salida", kind: "flight", note: "Hacia BCN · equipaje" },
     ],
   },
   barcelona: {
@@ -873,10 +873,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Sagrada Família", kind: "ticket", note: "Slot · torre opcional (dummy)" },
-      { label: "Park Güell", kind: "ticket", note: "Franja zona monumental (dummy)" },
-      { label: "Hostel Barcelona", kind: "checkin", note: "Eixample o Born (dummy)" },
-      { label: "Vuelo / tren salida", kind: "flight", note: "Fin tramo o hacia Madrid (dummy)" },
+      { label: "Sagrada Família", kind: "ticket", note: "Slot · torre opcional" },
+      { label: "Park Güell", kind: "ticket", note: "Franja zona monumental" },
+      { label: "Hostel Barcelona", kind: "checkin", note: "Eixample o Born" },
+      { label: "Vuelo / tren salida", kind: "flight", note: "Fin tramo o hacia Madrid" },
     ],
   },
   madrid: {
@@ -899,10 +899,10 @@ export const STOP_DUMMY: Record<string, StopDummy> = {
       },
     ],
     docs: [
-      { label: "Abono Turístico CRTM", kind: "voucher", note: "Zona A · días del tramo (dummy)" },
-      { label: "Prado / Reina Sofía", kind: "ticket", note: "Slot gratis o paid (dummy)" },
-      { label: "Hostel Madrid", kind: "checkin", note: "Lavapiés / Malasaña (dummy)" },
-      { label: "Vuelo Madrid → BUE", kind: "flight", note: "Fin viaje · equipaje (dummy)" },
+      { label: "Abono Turístico CRTM", kind: "voucher", note: "Zona A · días del tramo" },
+      { label: "Prado / Reina Sofía", kind: "ticket", note: "Slot gratis o paid" },
+      { label: "Hostel Madrid", kind: "checkin", note: "Lavapiés / Malasaña" },
+      { label: "Vuelo Madrid → BUE", kind: "flight", note: "Fin viaje · equipaje" },
     ],
   },
 };

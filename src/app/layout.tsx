@@ -7,8 +7,6 @@ import { Providers } from "@/components/Providers";
 import { ServiceWorkerRegister } from "@/components/ServiceWorkerRegister";
 import { OfflineBanner } from "@/components/OfflineBanner";
 import { DemoBanner } from "@/components/DemoBanner";
-import { DemoIntro } from "@/components/DemoIntro";
-import { IS_DEMO } from "@/lib/demo";
 import { PullToRefresh } from "@/components/PullToRefresh";
 import { BRAND_NAME, BRAND_OG_IMAGE, BRAND_TAGLINE, BRAND_TITLE, SITE_URL } from "@/lib/brand";
 
@@ -93,7 +91,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* First flex children so they push the header down instead of overlaying it. */}
         <DemoBanner />
         <OfflineBanner />
-        {IS_DEMO ? <DemoIntro /> : null}
         <Providers>
           {/* Scroll container, not a landmark: every page renders its own
               <main>, and nesting them made VoiceOver's rotor list two "main"

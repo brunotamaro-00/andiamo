@@ -176,23 +176,23 @@ export async function seedDummyData({
     {
       label: "Vuelo ida BUE → LHR",
       kind: "flight",
-      note: "Smiles · ~USD 484 pp · 4→5 ago (data dummy)",
+      note: "Smiles · ~USD 484 pp · 4→5 ago",
       docDate: shift("2026-08-05") ?? undefined,
     },
     {
       label: "Seguro PAX Assistance Long Stay",
       kind: "insurance",
-      note: "BASIC 4 meses · USD 350 pp · COMPRADO (dummy)",
+      note: "BASIC 4 meses · USD 350 pp · COMPRADO",
     },
     {
       label: "Eurail Pass Global",
       kind: "train",
-      note: "Activar en ventana correcta — ver EURAIL.md (dummy)",
+      note: "Activar en ventana correcta — ver EURAIL.md",
     },
     {
       label: "Vuelo regreso MAD → BUE",
       kind: "flight",
-      note: "Plus Ultra · USD 473 pp · 21 nov (dummy)",
+      note: "Plus Ultra · USD 473 pp · 21 nov",
       docDate: shift("2026-11-21") ?? undefined,
     },
   ];
@@ -249,8 +249,8 @@ export async function seedDummyData({
       pinned: true,
     },
     {
-      title: "Schengen — Persona 2",
-      body: "89 días en Schengen (límite 90). Ámsterdam → fin del viaje incluyendo Portugal.",
+      title: "Días en Schengen",
+      body: "89 días de los 90 permitidos, desde Ámsterdam hasta el final del viaje.",
       pinned: true,
     },
     {

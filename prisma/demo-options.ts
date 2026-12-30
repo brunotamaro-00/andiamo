@@ -38,9 +38,9 @@ export const DEMO_SEED_OPTIONS: DummySeedOptions = {
   clearOwners: true,
   fullPools: true,
   globalDocNotes: {
-    "Vuelo ida BUE → LHR": "Con millas · confirmado (data ficticia)",
-    "Seguro PAX Assistance Long Stay": "Cobertura larga estadía · contratado (ficticio)",
-    "Eurail Pass Global": "Activar en la ventana correcta (ficticio)",
-    "Vuelo regreso MAD → BUE": "Vuelta desde Madrid · confirmado (ficticio)",
+    "Vuelo ida BUE → LHR": "Con millas · confirmado",
+    "Seguro PAX Assistance Long Stay": "Cobertura larga estadía · contratado",
+    "Eurail Pass Global": "Activar en la ventana correcta",
+    "Vuelo regreso MAD → BUE": "Vuelta desde Madrid · confirmado",
   },
 };

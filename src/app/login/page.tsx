@@ -62,18 +62,29 @@ export default async function LoginPage({ searchParams }: Props) {
 
       <div className="w-full max-w-sm flex flex-col gap-4">
         {IS_DEMO ? (
-          /* En el propio deploy de demo no hay nada que explicar ni que elegir:
-             una pantalla, un botón, adentro. Quién sos lo resuelve el server
-             (siempre Bruno) — ver actions/auth.ts. */
+          /* Primera impresión de quien llega desde el CV: una sola tarjeta que
+             dice qué es, con el botón a la vista. No hay presentación aparte ni
+             nada que elegir: quién sos lo resuelve el server (siempre Bruno) —
+             ver actions/auth.ts. El link a Spitwise vive en DemoBanner. */
           <form action={login} className={`${CARD} animate-slide-up stagger-2`}>
             <input type="hidden" name="from" value={from} />
+            <h1 className="mb-1.5 text-title-lg font-bold text-ink">
+              La app que construí para nuestro viaje por Europa
+            </h1>
             <p className="text-title leading-relaxed text-ink-2">
-              Estás entrando a la demo pública de Andiamo: la misma app que usamos en el viaje,
-              con datos de ejemplo que se regeneran cada noche.
+              Itinerario, guías y documentos en un solo lugar, con los gastos en vivo desde
+              Spitwise, mi otra app.
+            </p>
+            <p className="mt-2 text-title leading-relaxed text-ink-2">
+              Los datos son inventados y se regeneran cada noche: podés editar y borrar lo que
+              quieras.
             </p>
             <Button type="submit" variant="primary" className="mt-4 w-full min-h-[52px]">
               Entrar a la demo
             </Button>
+            <p className="mt-2.5 text-caption text-ink-3 text-center text-balance">
+              Next.js 16, React 19, Prisma 7, PostgreSQL y PWA sin conexión
+            </p>
           </form>
         ) : (
           <>

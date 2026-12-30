@@ -13,8 +13,7 @@ import { MutationErrorBanner } from "@/components/ui/MutationErrorBanner";
 const ASKED_KEY = "andiamo_person_asked";
 
 /* El estado inicial no puede leer sessionStorage (no existe en el server), así
- * que el prompt se decide recién con la app hidratada — mismo patrón que
- * DemoIntro. Derivado en el render, no en un efecto: un setState sincrónico en
+ * que el prompt se decide recién con la app hidratada. Derivado en el render, no en un efecto: un setState sincrónico en
  * useEffect encadena renders (y lo prohíbe react-hooks/set-state-in-effect). */
 const subscribeNoop = () => () => {};
 const getTrue = () => true;
