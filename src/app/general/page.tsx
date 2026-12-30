@@ -36,7 +36,7 @@ export default async function GeneralPage() {
     <div className="min-h-full bg-canvas">
       <PageHeader subtitle="General del viaje" />
 
-      <main className="px-4 py-5 max-w-lg mx-auto space-y-4 pb-tabbar">
+      <main className="px-4 py-5 max-w-lg lg:max-w-2xl mx-auto space-y-4 pb-tabbar">
         <h1 className="sr-only">General del viaje</h1>
         <HashScroller />
 

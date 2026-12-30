@@ -175,187 +175,195 @@ export default async function StopPage({ params }: Props) {
         }
       />
 
-      <main className="px-4 py-5 max-w-lg mx-auto space-y-4 pb-tabbar">
+      {/* One column on the phone, in this order. From 1024px the documents and
+          notes move beside the city instead of under it. */}
+      <main className="px-4 py-5 max-w-lg lg:max-w-4xl mx-auto space-y-4 lg:space-y-0 lg:gap-y-4 lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-5 pb-tabbar">
         <HashScroller />
         {/* Publish the current stop to the TabBar so "Hoy" lights up here */}
         <CurrentStopSync slug={currentSlug} />
 
-        {/* City header — the hero of this screen. "Estás acá" turns it into the
-            gold sticker, the only double border of the app (same treatment as
-            the current-stop card in /stops), and so does the end of the trip. */}
-        <div
-          className={[
-            "rounded-xl p-4 card-shadow",
-            isGold
-              ? "bg-gold-bg border-2 border-gold"
-              : isActive
-              ? "bg-surface border border-brick-border"
-              : "bg-surface border border-border",
-          ].join(" ")}
-        >
-          <div className="flex items-center justify-between gap-3">
-            {isFinale ? (
-              <p className="label-text text-gold-ink">Acá terminó el viaje</p>
-            ) : tripDay !== null ? (
-              <p className={`label-text ${isHere ? "text-gold-ink" : "text-ink-3"}`}>
-                {isHere ? `Estás acá, día ${tripDay} del viaje` : `Día ${tripDay} del viaje`}
-              </p>
-            ) : (
-              <span />
-            )}
-            <div className="flex items-center gap-2 shrink-0">
-              {daysLeft !== null && (
-                <p className="label-text text-brick-ink">
-                  {/* isActive requires arrival <= today < departure, so daysLeft is
-                      never 0 here: on the last night it's exactly 1. Keying "Última
-                      noche" off 0 made it unreachable and showed "1 día acá". */}
-                  {daysLeft === 1 ? "Última noche" : `Quedan ${daysLeft} días`}
+        <div className="space-y-4">
+          {/* City header — the hero of this screen. "Estás acá" turns it into the
+              gold sticker, the only double border of the app (same treatment as
+              the current-stop card in /stops), and so does the end of the trip. */}
+          <div
+            className={[
+              "rounded-xl p-4 card-shadow",
+              isGold
+                ? "bg-gold-bg border-2 border-gold"
+                : isActive
+                ? "bg-surface border border-brick-border"
+                : "bg-surface border border-border",
+            ].join(" ")}
+          >
+            <div className="flex items-center justify-between gap-3">
+              {isFinale ? (
+                <p className="label-text text-gold-ink">Acá terminó el viaje</p>
+              ) : tripDay !== null ? (
+                <p className={`label-text ${isHere ? "text-gold-ink" : "text-ink-3"}`}>
+                  {isHere ? `Estás acá, día ${tripDay} del viaje` : `Día ${tripDay} del viaje`}
                 </p>
-              )}
-              {isActive && !isGold && (
-                <Badge variant="active">Próxima parada</Badge>
-              )}
-              {stop.isCandidate && <Badge variant="special">Tentativa</Badge>}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 mt-2">
-            <Flag flag={stop.countryFlag} className="shrink-0 text-4xl" />
-            <div className="min-w-0">
-              <h1 className="text-3xl font-display uppercase text-ink leading-tight">
-                {stop.name}
-              </h1>
-              <p className="text-sm text-ink-2">{stop.country}</p>
-            </div>
-            {/* Edit trigger in the header's top-right slot — IconButton's quiet
-                variant keeps the 44px target; negative margins hold density. */}
-            <div className="ml-auto shrink-0 -m-2">
-              <EditStopPanel
-                stopId={stop.id}
-                slug={stop.slug}
-                name={stop.name}
-                countryFlag={stop.countryFlag}
-                nights={stop.nights}
-                isCandidate={stop.isCandidate}
-                isLocal={stop.isLocal}
-                currentOrder={stop.order}
-                allStops={spine}
-                tripStartStr={tripStartStr}
-              />
-            </div>
-          </div>
-
-          {(stop.tempRange || sunTimes || stop.departureDate || stayWindow) && (
-            <div className="mt-3 pt-3 border-t border-border flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-ink-2">
-              {stop.departureDate ? (
-                <span>Hasta el {formatShortDate(stop.departureDate)}</span>
               ) : (
-                stayWindow && (
-                  <span>Hasta el ≈{formatShortDate(stayWindow.departure)}</span>
-                )
+                <span />
               )}
-              {stop.tempRange && (
-                <span className="flex items-center gap-1">
-                  <Thermometer size={16} aria-hidden="true" />
-                  ≈{stop.tempRange}
-                </span>
-              )}
-              {sunTimes && (
-                <span className="ml-auto flex items-center gap-1.5 tabular-nums">
-                  <Sunrise size={16} aria-hidden="true" className="text-warning" />
-                  {sunTimes.sunrise}
-                  <Sunset size={16} aria-hidden="true" className="ml-1.5" />
-                  {sunTimes.sunset}
-                </span>
-              )}
+              <div className="flex items-center gap-2 shrink-0">
+                {daysLeft !== null && (
+                  <p className="label-text text-brick-ink">
+                    {/* isActive requires arrival <= today < departure, so daysLeft is
+                        never 0 here: on the last night it's exactly 1. Keying "Última
+                        noche" off 0 made it unreachable and showed "1 día acá". */}
+                    {daysLeft === 1 ? "Última noche" : `Quedan ${daysLeft} días`}
+                  </p>
+                )}
+                {isActive && !isGold && (
+                  <Badge variant="active">Próxima parada</Badge>
+                )}
+                {stop.isCandidate && <Badge variant="special">Tentativa</Badge>}
+              </div>
             </div>
-          )}
+
+            <div className="flex items-center gap-3 mt-2">
+              <Flag flag={stop.countryFlag} className="shrink-0 text-4xl" />
+              <div className="min-w-0">
+                <h1 className="text-3xl font-display uppercase text-ink leading-tight">
+                  {stop.name}
+                </h1>
+                <p className="text-sm text-ink-2">{stop.country}</p>
+              </div>
+              {/* Edit trigger in the header's top-right slot — IconButton's quiet
+                  variant keeps the 44px target; negative margins hold density. */}
+              <div className="ml-auto shrink-0 -m-2">
+                <EditStopPanel
+                  stopId={stop.id}
+                  slug={stop.slug}
+                  name={stop.name}
+                  countryFlag={stop.countryFlag}
+                  nights={stop.nights}
+                  isCandidate={stop.isCandidate}
+                  isLocal={stop.isLocal}
+                  currentOrder={stop.order}
+                  allStops={spine}
+                  tripStartStr={tripStartStr}
+                />
+              </div>
+            </div>
+
+            {(stop.tempRange || sunTimes || stop.departureDate || stayWindow) && (
+              <div className="mt-3 pt-3 border-t border-border flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-ink-2">
+                {stop.departureDate ? (
+                  <span>Hasta el {formatShortDate(stop.departureDate)}</span>
+                ) : (
+                  stayWindow && (
+                    <span>Hasta el ≈{formatShortDate(stayWindow.departure)}</span>
+                  )
+                )}
+                {stop.tempRange && (
+                  <span className="flex items-center gap-1">
+                    <Thermometer size={16} aria-hidden="true" />
+                    ≈{stop.tempRange}
+                  </span>
+                )}
+                {sunTimes && (
+                  <span className="ml-auto flex items-center gap-1.5 tabular-nums">
+                    <Sunrise size={16} aria-hidden="true" className="text-warning" />
+                    {sunTimes.sunrise}
+                    <Sunset size={16} aria-hidden="true" className="ml-1.5" />
+                    {sunTimes.sunset}
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Prev / Next navigation */}
+          <div className="flex gap-2">
+            {prevStop ? (
+              <Link
+                href={`/stops/${prevStop.slug}`}
+                className={[
+                  "group flex-1 min-w-0 flex items-center gap-2 bg-surface border border-border card-shadow card-hover",
+                  "rounded-full px-4 min-h-[44px] text-sm font-semibold text-ink-2 hover:border-border-strong hover:text-ink hover:-translate-y-[1px] motion-reduce:hover:translate-y-0",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick",
+                  "focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+              >
+                <ArrowLeft
+                  size={14}
+                  aria-hidden="true"
+                  className="shrink-0 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:group-hover:translate-x-0"
+                />
+                <Flag flag={prevStop.countryFlag} className="shrink-0" />
+                <span className="truncate">{prevStop.name}</span>
+              </Link>
+            ) : (
+              <div className="flex-1" />
+            )}
+            {nextStop ? (
+              <Link
+                href={`/stops/${nextStop.slug}`}
+                className={[
+                  "group flex-1 min-w-0 flex items-center justify-end gap-2 bg-surface border border-border card-shadow card-hover",
+                  "rounded-full px-4 min-h-[44px] text-sm font-semibold text-ink-2 hover:border-border-strong hover:text-ink hover:-translate-y-[1px] motion-reduce:hover:translate-y-0 text-right",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick",
+                  "focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+              >
+                <Flag flag={nextStop.countryFlag} className="shrink-0" />
+                <span className="truncate">{nextStop.name}</span>
+                <ArrowRight
+                  size={14}
+                  aria-hidden="true"
+                  className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0"
+                />
+              </Link>
+            ) : (
+              <div className="flex-1" />
+            )}
+          </div>
         </div>
 
-        {/* Prev / Next navigation */}
-        <div className="flex gap-2">
-          {prevStop ? (
-            <Link
-              href={`/stops/${prevStop.slug}`}
-              className={[
-                "group flex-1 min-w-0 flex items-center gap-2 bg-surface border border-border card-shadow card-hover",
-                "rounded-full px-4 min-h-[44px] text-sm font-semibold text-ink-2 hover:border-border-strong hover:text-ink hover:-translate-y-[1px] motion-reduce:hover:translate-y-0",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick",
-                "focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-            >
-              <ArrowLeft
-                size={14}
-                aria-hidden="true"
-                className="shrink-0 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:group-hover:translate-x-0"
-              />
-              <Flag flag={prevStop.countryFlag} className="shrink-0" />
-              <span className="truncate">{prevStop.name}</span>
-            </Link>
-          ) : (
-            <div className="flex-1" />
-          )}
-          {nextStop ? (
-            <Link
-              href={`/stops/${nextStop.slug}`}
-              className={[
-                "group flex-1 min-w-0 flex items-center justify-end gap-2 bg-surface border border-border card-shadow card-hover",
-                "rounded-full px-4 min-h-[44px] text-sm font-semibold text-ink-2 hover:border-border-strong hover:text-ink hover:-translate-y-[1px] motion-reduce:hover:translate-y-0 text-right",
-                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick",
-                "focus-visible:ring-offset-2 focus-visible:ring-offset-canvas",
-              ]
-                .filter(Boolean)
-                .join(" ")}
-            >
-              <Flag flag={nextStop.countryFlag} className="shrink-0" />
-              <span className="truncate">{nextStop.name}</span>
-              <ArrowRight
-                size={14}
-                aria-hidden="true"
-                className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0"
-              />
-            </Link>
-          ) : (
-            <div className="flex-1" />
-          )}
+        <div className="space-y-4 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          {/* Documents first: the voucher is what you open this screen for, and the
+              notes used to push it below the fold. */}
+          <div id="docs" className="scroll-mt-20">
+            <DocumentsPanel
+              stopId={stop.id}
+              slug={stop.slug}
+              documents={
+                stop.documents.map((d) => ({
+                  ...d,
+                  docDate: d.docDate ? d.docDate.toISOString().slice(0, 10) : null,
+                })) as Parameters<typeof DocumentsPanel>[0]["documents"]
+              }
+              path={path}
+            />
+          </div>
+
+          {/* Notes */}
+          <div id="notas" className="scroll-mt-20">
+            <NotesPanel
+              stopId={stop.id}
+              slug={stop.slug}
+              notes={stop.notes.map((n) => ({ ...n, createdAt: n.createdAt }))}
+              path={path}
+            />
+          </div>
         </div>
 
-        {/* Documents first: the voucher is what you open this screen for, and the
-            notes used to push it below the fold. */}
-        <div id="docs" className="scroll-mt-20">
-          <DocumentsPanel
-            stopId={stop.id}
-            slug={stop.slug}
-            documents={
-              stop.documents.map((d) => ({
-                ...d,
-                docDate: d.docDate ? d.docDate.toISOString().slice(0, 10) : null,
-              })) as Parameters<typeof DocumentsPanel>[0]["documents"]
-            }
-            path={path}
-          />
-        </div>
+        <div className="space-y-4">
+          {/* City guide */}
+          <GuideCard stopSlug={stop.slug} />
 
-        {/* Notes */}
-        <div id="notas" className="scroll-mt-20">
-          <NotesPanel
-            stopId={stop.id}
-            slug={stop.slug}
-            notes={stop.notes.map((n) => ({ ...n, createdAt: n.createdAt }))}
-            path={path}
-          />
-        </div>
-
-        {/* City guide */}
-        <GuideCard stopSlug={stop.slug} />
-
-        {/* Spend panel — fed by Spitwise; degrades silently if unreachable */}
-        <div id="gastos" className="scroll-mt-20">
-          <Suspense fallback={<SpendPanelSkeleton />}>
-            <StopSpendPanel slug={stop.slug} arrivalDate={stop.arrivalDate} />
-          </Suspense>
+          {/* Spend panel — fed by Spitwise; degrades silently if unreachable */}
+          <div id="gastos" className="scroll-mt-20">
+            <Suspense fallback={<SpendPanelSkeleton />}>
+              <StopSpendPanel slug={stop.slug} arrivalDate={stop.arrivalDate} />
+            </Suspense>
+          </div>
         </div>
       </main>
     </div>

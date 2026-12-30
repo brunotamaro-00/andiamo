@@ -25,7 +25,7 @@ interface PageHeaderProps {
 export function PageHeader({ subtitle, actions }: PageHeaderProps) {
   return (
     <StickyHeader>
-      <div className="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <div className="max-w-lg lg:max-w-4xl mx-auto flex items-center justify-between gap-2">
         <BrandLink>
           <Wordmark size="sm" />
           {subtitle && (

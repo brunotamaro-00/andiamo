@@ -1,4 +1,4 @@
-// Andiamo Service Worker v19
+// Andiamo Service Worker v20
 // Strategy summary:
 //   /api/documents/*  GET  → cache-first (offline-capable document files)
 //   Navigation             → network-first (fresh data online, cached shell offline)
@@ -29,7 +29,7 @@
 // offline); "Descargar viaje" cancela la corrida anterior, separa lo que falta
 // para siempre de lo que falló por espacio/red, y poda DOCS_CACHE.
 // v19: rediseño sutil — cambian los estilos, los chunks y offline.html.
-const CACHE_VERSION = "v19";
+const CACHE_VERSION = "v20";
 const SHELL_CACHE = `andiamo-shell-${CACHE_VERSION}`;
 const TRIP_CACHE  = `andiamo-trip-${CACHE_VERSION}`;  // on-demand precache of stop/guide route HTML
 // Document files are addressed by immutable id and don't depend on the build.

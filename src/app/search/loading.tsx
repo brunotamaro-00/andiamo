@@ -5,7 +5,7 @@ export default function Loading() {
   return (
     <div className="min-h-full bg-canvas">
       <HeaderSkeleton />
-      <main className="px-4 py-5 max-w-lg mx-auto pb-tabbar">
+      <main className="px-4 py-5 max-w-lg lg:max-w-2xl mx-auto pb-tabbar">
         {/* Search input */}
         <Skeleton className="h-[50px] rounded-full mb-6" />
         <div className="space-y-6">

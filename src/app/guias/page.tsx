@@ -16,65 +16,67 @@ export default function GuidesIndexPage() {
     <div className="min-h-full bg-canvas">
       <PageHeader subtitle="Guías del viaje" />
 
-      <main className="px-4 py-5 max-w-lg mx-auto space-y-6 pb-tabbar">
+      <main className="px-4 py-5 max-w-lg lg:max-w-4xl mx-auto pb-tabbar">
         <h1 className="sr-only">Guías del viaje</h1>
         {/* Per-country guides. The trip-wide docs ("El viaje": Eurail,
             presupuesto, packing list) are not here — they read at /general,
             with the rest of the trip-wide material. */}
-        {manifest.countries.map((country, idx) => (
-          <section
-            key={country.slug}
-            className={`animate-fade-in ${idx < 6 ? `stagger-${idx + 1}` : ""}`}
-          >
-            <div className="mb-2 flex items-center gap-2.5">
-              <Flag flag={country.flag} className="text-lg leading-none shrink-0" />
-              <h2 className="min-w-0 flex-1 truncate text-title-lg font-bold text-ink">{country.name}</h2>
-              <span className="shrink-0 text-meta font-tabular text-ink-3">
-                {country.guides.length} {country.guides.length === 1 ? "guía" : "guías"}
-              </span>
-            </div>
+        <div className="space-y-6 lg:space-y-0 lg:columns-2 lg:gap-5">
+          {manifest.countries.map((country, idx) => (
+            <section
+              key={country.slug}
+              className={`animate-fade-in lg:break-inside-avoid lg:pb-6 ${idx < 6 ? `stagger-${idx + 1}` : ""}`}
+            >
+              <div className="mb-2 flex items-center gap-2.5">
+                <Flag flag={country.flag} className="text-lg leading-none shrink-0" />
+                <h2 className="min-w-0 flex-1 truncate text-title-lg font-bold text-ink">{country.name}</h2>
+                <span className="shrink-0 text-meta font-tabular text-ink-3">
+                  {country.guides.length} {country.guides.length === 1 ? "guía" : "guías"}
+                </span>
+              </div>
 
-            {/* One grouped card per country: divided rows instead of a stack of
-                separate cards — same border for every guide, uniform row height. */}
-            <div className={`${cardClass} divide-y divide-border`}>
-              {country.guides.map((guide) => (
-                <Link
-                  key={guide.slug}
-                  href={`/guias/${guide.slug}`}
-                  className="flex items-center gap-3 min-h-[52px] px-4 py-2.5 transition-colors duration-150 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-inset"
-                >
-                  <BookOpen size={16} className="text-brick shrink-0" aria-hidden="true" />
-                  <span className="flex-1 min-w-0 font-display uppercase text-title-lg leading-tight text-ink truncate">
-                    {guide.title}
-                  </span>
-                  <span className="shrink-0 text-meta font-tabular text-ink-3">
-                    {guideSummary(guide)}
-                  </span>
-                  <ChevronRight size={14} className="text-border-strong shrink-0" aria-hidden="true" />
-                </Link>
-              ))}
-            </div>
-
-            {/* Country-wide docs (Costumbres, Frases útiles) — short titles by
-                construction (the sync strips the country, which is the section
-                header right above), so they ride as chips instead of one
-                full-width card each. */}
-            {country.countryDocs.length > 0 && (
-              <div className="grid grid-cols-2 gap-2 mt-2">
-                {country.countryDocs.map((doc, i) => (
-                  <DocChip
-                    key={doc.slug}
-                    href={`/guias/${country.slug}/${doc.slug}`}
-                    label={doc.title}
-                    // Odd count: the last chip fills the row so the block stays
-                    // a flush rectangle instead of leaving a hole.
-                    wide={country.countryDocs.length % 2 === 1 && i === country.countryDocs.length - 1}
-                  />
+              {/* One grouped card per country: divided rows instead of a stack of
+                  separate cards — same border for every guide, uniform row height. */}
+              <div className={`${cardClass} divide-y divide-border`}>
+                {country.guides.map((guide) => (
+                  <Link
+                    key={guide.slug}
+                    href={`/guias/${guide.slug}`}
+                    className="flex items-center gap-3 min-h-[52px] px-4 py-2.5 transition-colors duration-150 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-inset"
+                  >
+                    <BookOpen size={16} className="text-brick shrink-0" aria-hidden="true" />
+                    <span className="flex-1 min-w-0 font-display uppercase text-title-lg leading-tight text-ink truncate">
+                      {guide.title}
+                    </span>
+                    <span className="shrink-0 text-meta font-tabular text-ink-3">
+                      {guideSummary(guide)}
+                    </span>
+                    <ChevronRight size={14} className="text-border-strong shrink-0" aria-hidden="true" />
+                  </Link>
                 ))}
               </div>
-            )}
-          </section>
-        ))}
+
+              {/* Country-wide docs (Costumbres, Frases útiles) — short titles by
+                  construction (the sync strips the country, which is the section
+                  header right above), so they ride as chips instead of one
+                  full-width card each. */}
+              {country.countryDocs.length > 0 && (
+                <div className="grid grid-cols-2 gap-2 mt-2">
+                  {country.countryDocs.map((doc, i) => (
+                    <DocChip
+                      key={doc.slug}
+                      href={`/guias/${country.slug}/${doc.slug}`}
+                      label={doc.title}
+                      // Odd count: the last chip fills the row so the block stays
+                      // a flush rectangle instead of leaving a hole.
+                      wide={country.countryDocs.length % 2 === 1 && i === country.countryDocs.length - 1}
+                    />
+                  ))}
+                </div>
+              )}
+            </section>
+          ))}
+        </div>
 
         <ListEnd />
       </main>

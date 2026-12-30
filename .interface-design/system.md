@@ -106,3 +106,12 @@ Fuente de verdad de la *dirección* visual. Los tokens viven en `src/app/globals
 
 - **2026-12**: rediseño sutil, el mismo tipo de trabajo que en Spitwise. Mismos datos,
   pantallas y secciones; cambian superficies, botones, textos, barra, encabezado y hojas.
+
+## Mejoras de 2026-12 (accesibilidad, uso diario y escritorio)
+
+- Foco en ladrillo pleno; íconos en 14/16/20/24 con trazo 2; un `h1` por pantalla.
+- Itinerario: visitadas en un renglón, tentativas sin número, cierre dorado al terminar el viaje.
+- Ciudad: documentos antes que notas. "Salir" con confirmación, fuera del header.
+- Guías: índice plegado desde 4 secciones, una sola línea entre secciones, listas con sus números.
+- Desde 1024px, dos columnas dentro de 896px; el teléfono no cambia.
+- Descartado: agrupar el itinerario por país, pantalla de resumen, cifras en el login, otra tipografía.

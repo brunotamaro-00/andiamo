@@ -45,7 +45,7 @@ export default async function TripDocPage({ params }: { params: Promise<{ doc: s
     <div className="min-h-full bg-canvas">
       <PageHeader subtitle={found.doc.title} />
 
-      <main className="px-4 py-5 max-w-lg mx-auto pb-tabbar">
+      <main className="px-4 py-5 max-w-lg lg:max-w-2xl mx-auto pb-tabbar">
         <HashScroller />
         <Link
           href="/general"

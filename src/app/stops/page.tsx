@@ -74,11 +74,13 @@ export default async function StopsPage() {
           /stops#current), so the itinerary opens on "today" instead of the top. */}
       <HashScroller block="center" fallbackId="current" />
 
-      <main className="px-4 py-5 max-w-lg mx-auto pb-tabbar">
+      {/* From 1024px the list keeps the left and the numbers go beside it, with
+          the tools below them following the scroll. */}
+      <main className="px-4 py-5 max-w-lg lg:max-w-4xl mx-auto lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-5 pb-tabbar">
         <h1 className="sr-only">Itinerario</h1>
         {/* Quick stats — one quiet line. The focal point of this screen is the
             current stop, so the numbers don't get a card of their own. */}
-        <dl className="mb-4 flex flex-wrap items-baseline gap-x-5 gap-y-1 animate-fade-in">
+        <dl className="mb-4 lg:col-start-2 flex flex-wrap items-baseline gap-x-5 gap-y-1 animate-fade-in">
           <Stat label="paradas" value={confirmedWithDates.length.toString()} />
           <Stat label="noches" value={tripNights > 0 ? tripNights.toString() : "—"} />
           <Stat
@@ -89,7 +91,7 @@ export default async function StopsPage() {
 
         {/* Timeline — flat list, flag on every card; the current stop is the
             gold sticker of the album. */}
-        <div className="space-y-3">
+        <div className="space-y-3 lg:col-start-1 lg:row-start-1 lg:row-span-2">
           {visibleStops.length === 0 && (
             <EmptyState
               title="Sin paradas todavía"
@@ -273,21 +275,22 @@ export default async function StopsPage() {
           })}
         </div>
 
-        {/* Add stop — the spine comes from `allStops`, not the person-filtered
-            list: the position picker previews the dates the server will write,
-            and that walk doesn't know about the person swap. */}
-        <AddStopButton
-          stops={itinerarySpine(allStops)}
-          tripStartStr={tripStartValue || tripStartFallback || null}
-        />
+        <div className="lg:col-start-2 lg:sticky lg:top-20">
+          {/* Add stop — the spine comes from `allStops`, not the person-filtered
+              list: the position picker previews the dates the server will write,
+              and that walk doesn't know about the person swap. */}
+          <AddStopButton
+            stops={itinerarySpine(allStops)}
+            tripStartStr={tripStartValue || tripStartFallback || null}
+          />
 
-        {/* Trip start editor — below fold, low noise */}
-        <div className="mt-4 animate-fade-in">
-          <TripStartEditor value={tripStartValue} fallbackValue={tripStartFallback} />
+          {/* Trip start editor — below fold, low noise */}
+          <div className="mt-4 animate-fade-in">
+            <TripStartEditor value={tripStartValue} fallbackValue={tripStartFallback} />
+          </div>
+
+          {visibleStops.length > 0 && <ListEnd />}
         </div>
-
-        {visibleStops.length > 0 && <ListEnd />}
-
       </main>
     </div>
   );

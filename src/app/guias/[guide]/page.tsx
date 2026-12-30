@@ -69,7 +69,7 @@ function DocGrid({
   cityPrefix?: string;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-2">
+    <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
       {docs.map((doc) => {
         const Icon = iconFor(doc.slug, cityPrefix);
         return (
@@ -124,7 +124,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
     <div className="min-h-full bg-canvas">
       <PageHeader subtitle={guide.title} />
 
-      <main className="px-4 py-5 max-w-lg mx-auto space-y-5 pb-tabbar">
+      <main className="px-4 py-5 max-w-lg lg:max-w-4xl mx-auto space-y-5 pb-tabbar">
         <Link
           href={backHref}
           className="-mt-3 -mb-1 inline-flex min-h-[44px] items-center gap-1.5 label-text text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick rounded-lg"
