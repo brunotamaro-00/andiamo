@@ -35,7 +35,7 @@ export function OfflineBanner() {
       role="status"
       className="shrink-0 bg-warning-bg px-4 pb-1.5 pt-[calc(0.375rem+env(safe-area-inset-top))] flex items-center justify-center gap-1.5 animate-fade-in"
     >
-      <WifiOff size={14} strokeWidth={2} aria-hidden="true" className="text-warning shrink-0" />
+      <WifiOff size={14} aria-hidden="true" className="text-warning shrink-0" />
       <span className="label-text text-warning">
         Sin conexión. Ves los datos guardados.
       </span>

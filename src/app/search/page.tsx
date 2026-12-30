@@ -218,7 +218,7 @@ function ResultRow({
   const inner = (
     <>
       <span className="text-lg shrink-0" aria-hidden="true">
-        {flag ? <Flag flag={flag} /> : Fallback ? <Fallback size={16} strokeWidth={1.5} className="text-ink-3" /> : "•"}
+        {flag ? <Flag flag={flag} /> : Fallback ? <Fallback size={16} className="text-ink-3" /> : "•"}
       </span>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-1.5">
@@ -227,7 +227,7 @@ function ResultRow({
         </div>
         <p className="text-meta text-ink-3 truncate">{subtitle}</p>
       </div>
-      <ChevronRight size={16} strokeWidth={1.5} aria-hidden="true" className="text-border-strong shrink-0" />
+      <ChevronRight size={16} aria-hidden="true" className="text-border-strong shrink-0" />
     </>
   );
 

@@ -177,9 +177,9 @@ function DownloadDocButton({
       className={docActionBtnClass}
     >
       {saving ? (
-        <Loader2 size={13} className="animate-spin" aria-hidden="true" />
+        <Loader2 size={14} className="animate-spin" aria-hidden="true" />
       ) : (
-        <Download size={13} strokeWidth={2} aria-hidden="true" />
+        <Download size={14} aria-hidden="true" />
       )}
       {saving ? "…" : "Descargar"}
     </button>
@@ -284,7 +284,7 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
         count={optimisticDocs.length > 0 ? optimisticDocs.length : undefined}
         action={
           <Button variant="ghost" size="sm" onClick={() => setMode(addMode)}>
-            <Plus size={13} strokeWidth={1.5} aria-hidden="true" />
+            <Plus size={14} aria-hidden="true" />
             Agregar
           </Button>
         }
@@ -302,7 +302,7 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
           }
           action={
             <Button variant="primary" size="sm" onClick={() => setMode(addMode)}>
-              <Upload size={13} strokeWidth={1.5} aria-hidden="true" />
+              <Upload size={14} aria-hidden="true" />
               Agregar documento
             </Button>
           }
@@ -348,7 +348,7 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
                   aria-label={`Abrir ${doc.label}`}
                   className={`${actionBtn} text-brick hover:text-brick-hover hover:bg-surface-2`}
                 >
-                  <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />
+                  <ArrowUpRight size={20} aria-hidden="true" />
                 </a>
               </div>
             );
@@ -389,7 +389,7 @@ function KindIcon({ icon: Icon }: { icon: LucideIcon }) {
       aria-hidden="true"
       className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gold-bg text-gold-ink"
     >
-      <Icon size={19} strokeWidth={1.75} />
+      <Icon size={20} />
     </span>
   );
 }
@@ -553,7 +553,7 @@ function DocDetailModal({
             className={docActionBtnClass}
           >
             Abrir
-            <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
+            <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
 
@@ -562,11 +562,11 @@ function DocDetailModal({
         ) : (
           <div className="flex gap-2">
             <Button type="button" variant="secondary" className="flex-1" onClick={() => setEditing(true)}>
-              <Pencil size={14} strokeWidth={1.5} aria-hidden="true" />
+              <Pencil size={14} aria-hidden="true" />
               Editar
             </Button>
             <Button type="button" variant="danger" className="flex-1" onClick={() => setConfirming(true)}>
-              <Trash2 size={14} strokeWidth={1.5} aria-hidden="true" />
+              <Trash2 size={14} aria-hidden="true" />
               Borrar
             </Button>
           </div>
@@ -928,7 +928,7 @@ function UploadForm({
 
         {error && (
           <p className="text-danger text-sm flex items-center gap-1.5" role="alert">
-            <AlertCircle size={13} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
+            <AlertCircle size={14} aria-hidden="true" className="shrink-0" />
             {error}
           </p>
         )}

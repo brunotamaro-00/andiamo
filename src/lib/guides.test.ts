@@ -288,4 +288,11 @@ describe("guide names and counts", () => {
     expect(guideSummary(getGuide("sur-de-italia")!)).toMatch(/^\d+ temas, 5 guías$/);
     expect(guideSummary(getGuide("sicilia")!)).toMatch(/^\d+ temas, 6 ciudades$/);
   });
+
+  it("names docs in Spanish and day trips without a prefix", () => {
+    const docs = getAllGuides().flatMap((g) => guideDocs(g));
+    for (const doc of docs) expect(doc.title).not.toMatch(/nightlife|day ?trip/i);
+    expect(getDoc("paris", "nightlife")?.doc.title).toBe("Salir de noche");
+    expect(getDoc("paris", "versalles")?.doc.title).toBe("Versalles");
+  });
 });

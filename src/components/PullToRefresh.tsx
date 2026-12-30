@@ -158,7 +158,6 @@ export function PullToRefresh() {
       >
         <RefreshCw
           size={16}
-          strokeWidth={2.5}
           aria-hidden="true"
           className={refreshing ? "animate-spin" : ""}
           style={

@@ -78,14 +78,12 @@ export function TripStartEditor({ value, fallbackValue = "" }: Props) {
         {isPending ? (
           <Loader2
             size={16}
-            strokeWidth={2}
             aria-hidden="true"
             className="shrink-0 animate-spin text-brick"
           />
         ) : (
           <CalendarDays
             size={16}
-            strokeWidth={1.5}
             aria-hidden="true"
             className="shrink-0 text-ink-3"
           />

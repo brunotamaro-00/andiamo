@@ -48,7 +48,7 @@ export function EditStopPanel(props: Props) {
       <IconButton
         label="Editar ciudad"
         icon={Pencil}
-        iconSize={15}
+        iconSize={16}
         variant="quiet"
         onClick={() => setOpen(true)}
       />

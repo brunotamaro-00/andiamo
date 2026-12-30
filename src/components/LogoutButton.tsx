@@ -94,7 +94,7 @@ export function LogoutButton({ className }: { className?: string }) {
           setAsking(true);
         }}
       >
-        <LogOut size={16} strokeWidth={2} aria-hidden="true" />
+        <LogOut size={16} aria-hidden="true" />
         Salir
       </Button>
 

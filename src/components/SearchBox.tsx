@@ -34,14 +34,12 @@ export function SearchBox({ initialQuery }: { initialQuery: string }) {
       {isPending ? (
         <Loader2
           size={16}
-          strokeWidth={1.5}
           aria-hidden="true"
           className="absolute left-4 top-1/2 -translate-y-1/2 text-brick animate-spin pointer-events-none"
         />
       ) : (
         <Search
           size={16}
-          strokeWidth={1.5}
           aria-hidden="true"
           className="absolute left-4 top-1/2 -translate-y-1/2 text-ink-3 pointer-events-none"
         />
@@ -62,7 +60,7 @@ export function SearchBox({ initialQuery }: { initialQuery: string }) {
           aria-label="Limpiar búsqueda"
           className="absolute right-1 top-1/2 -translate-y-1/2 h-11 w-11 flex items-center justify-center rounded-full text-ink-3 hover:text-ink hover:bg-surface-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
         >
-          <X size={17} strokeWidth={2} aria-hidden="true" />
+          <X size={16} aria-hidden="true" />
         </button>
       )}
     </div>

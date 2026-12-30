@@ -78,7 +78,7 @@ function DocGrid({
             href={`/guias/${guideSlug}/${doc.slug}`}
             className={`flex flex-col gap-2 ${cardClass} px-4 py-3.5 transition-all duration-150 hover:border-border-strong hover:-translate-y-[1px] motion-reduce:hover:translate-y-0 hover:hover-shadow-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-offset-1 focus-visible:ring-offset-canvas`}
           >
-            <Icon size={20} strokeWidth={1.75} className="text-brick" aria-hidden="true" />
+            <Icon size={20} className="text-brick" aria-hidden="true" />
             <span className="font-display uppercase text-title text-ink leading-snug">{doc.title}</span>
           </Link>
         );
@@ -96,9 +96,9 @@ function DayTripList({ guideSlug, docs }: { guideSlug: string; docs: GuideDoc[] 
           href={`/guias/${guideSlug}/${doc.slug}`}
           className="flex items-center gap-3 min-h-[52px] px-4 py-2.5 transition-colors duration-150 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-inset"
         >
-          <Signpost size={16} strokeWidth={1.5} className="text-gold-ink shrink-0" aria-hidden="true" />
+          <Signpost size={16} className="text-gold-ink shrink-0" aria-hidden="true" />
           <span className="flex-1 min-w-0 text-title font-semibold text-ink truncate">{doc.title}</span>
-          <ChevronRight size={14} strokeWidth={2} className="text-border-strong shrink-0" aria-hidden="true" />
+          <ChevronRight size={14} className="text-border-strong shrink-0" aria-hidden="true" />
         </Link>
       ))}
     </div>
@@ -129,7 +129,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
           href={backHref}
           className="-mt-3 -mb-1 inline-flex min-h-[44px] items-center gap-1.5 label-text text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick rounded-lg"
         >
-          <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
+          <ArrowLeft size={16} aria-hidden="true" />
           {backLabel}
         </Link>
 
@@ -161,14 +161,14 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
                   href={`/guias/${child.slug}`}
                   className="flex items-center gap-3 min-h-[52px] px-4 py-2.5 transition-colors duration-150 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-inset"
                 >
-                  <BookOpen size={16} strokeWidth={1.5} className="text-brick shrink-0" aria-hidden="true" />
+                  <BookOpen size={16} className="text-brick shrink-0" aria-hidden="true" />
                   <span className="flex-1 min-w-0 font-display uppercase text-title-lg leading-tight text-ink truncate">
                     {child.title}
                   </span>
                   <span className="shrink-0 text-meta font-tabular text-ink-3">
                     {guideSummary(child)}
                   </span>
-                  <ChevronRight size={14} strokeWidth={2} className="text-border-strong shrink-0" aria-hidden="true" />
+                  <ChevronRight size={14} className="text-border-strong shrink-0" aria-hidden="true" />
                 </Link>
               ))}
             </div>
@@ -188,7 +188,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
         {/* Guide-level day trips */}
         {guide.dayTrips.length > 0 && (
           <section className="animate-fade-in stagger-2">
-            <SectionLabel>Day trips</SectionLabel>
+            <SectionLabel>Excursiones</SectionLabel>
             <DayTripList guideSlug={guide.slug} docs={guide.dayTrips} />
           </section>
         )}
@@ -200,7 +200,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
             className={`animate-fade-in ${idx < 5 ? `stagger-${idx + 2}` : "stagger-6"} space-y-3 pt-3`}
           >
             <h3 className="font-display uppercase text-2xl leading-tight text-ink flex items-center gap-2">
-              <MapPin size={18} strokeWidth={2} className="text-brick shrink-0" aria-hidden="true" />
+              <MapPin size={20} className="text-brick shrink-0" aria-hidden="true" />
               {city.title}
             </h3>
 
@@ -210,7 +210,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
 
             {city.dayTrips.length > 0 && (
               <div>
-                <SectionLabel>Day trips desde {city.title}</SectionLabel>
+                <SectionLabel>Excursiones desde {city.title}</SectionLabel>
                 <DayTripList guideSlug={guide.slug} docs={city.dayTrips} />
               </div>
             )}
@@ -228,7 +228,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
                   href={`/stops/${stopSlug}`}
                   className="inline-flex items-center min-h-[44px] gap-1.5 rounded-full border border-border bg-surface px-4 text-sm font-semibold text-ink-2 transition-colors duration-150 hover:border-border-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
                 >
-                  <MapPin size={15} strokeWidth={2} aria-hidden="true" />
+                  <MapPin size={16} aria-hidden="true" />
                   {STOP_NAMES.get(stopSlug) ?? stopSlug}
                 </Link>
               ))}

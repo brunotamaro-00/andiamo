@@ -287,6 +287,8 @@ select {
 .font-display, .font-sans, .font-numeral { font-optical-sizing: auto; }
 
 /* Display headings balance their line breaks (short strings = no-op); large
-   editorial numerals get a hair of negative tracking to read tighter. */
-.font-display { text-wrap: balance; }
+   editorial numerals get a hair of negative tracking to read tighter.
+   `-style`, not the `text-wrap` shorthand: that one also resets the wrap mode,
+   which silently undid `truncate` on every Anton title. */
+.font-display { text-wrap-style: balance; }
 .font-numeral { letter-spacing: -0.01em; }

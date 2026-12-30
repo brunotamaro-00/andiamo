@@ -130,7 +130,7 @@ const DISPLAY_NAMES: Record<string, string> = {
 
 const PRETTY_NAMES: Record<string, string> = {
   actividades: "Actividades",
-  nightlife: "Nightlife",
+  nightlife: "Salir de noche",
   gastronomia: "Gastronomía",
   alojamiento: "Alojamiento",
   transporte: "Transporte",
@@ -228,6 +228,12 @@ function sortDocs(docs: GuideDoc[], slugPrefix = ""): GuideDoc[] {
   });
 }
 
+/** "Day Trip: Haarlem" → "Haarlem": the list it sits in is already titled
+ *  Excursiones, and without the prefix the names fit whole. */
+function withoutTripPrefix(title: string): string {
+  return title.replace(/^Day trip en bici:\s*/i, "En bici: ").replace(/^Day trip:\s*/i, "");
+}
+
 /** Copies the `Day_trips/` folder of a city or region, if it has one. */
 function buildDayTrips(sourceDir: string, destRelDir: string, slugPrefix?: string): GuideDoc[] {
   const { dirs } = listDir(sourceDir);
@@ -236,9 +242,12 @@ function buildDayTrips(sourceDir: string, destRelDir: string, slugPrefix?: strin
     if (sub.toLowerCase() !== "day_trips") continue;
     const { files } = listDir(path.join(sourceDir, sub));
     for (const f of files) {
-      trips.push(
-        copyDoc(path.join(sourceDir, sub, f), path.posix.join(destRelDir, "day-trips"), { slugPrefix })
+      const doc = copyDoc(
+        path.join(sourceDir, sub, f),
+        path.posix.join(destRelDir, "day-trips"),
+        { slugPrefix }
       );
+      trips.push({ ...doc, title: withoutTripPrefix(doc.title) });
     }
   }
   return trips.sort((a, b) => a.title.localeCompare(b.title, "es"));

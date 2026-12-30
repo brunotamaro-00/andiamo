@@ -55,7 +55,7 @@ export function AddStopButton(props: Props) {
           .filter(Boolean)
           .join(" ")}
       >
-        <Plus size={16} strokeWidth={2} aria-hidden="true" />
+        <Plus size={16} aria-hidden="true" />
         Agregar ciudad
       </button>
       {open && <AddStopModal {...props} onClose={() => setOpen(false)} />}
@@ -208,7 +208,7 @@ function AddStopModal({
             }}
             className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-3 label-text text-ink-3 transition-colors duration-150 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
           >
-            <RotateCcw size={12} strokeWidth={2} aria-hidden="true" />
+            <RotateCcw size={14} aria-hidden="true" />
             Cambiar
           </button>
         </div>
@@ -216,7 +216,7 @@ function AddStopModal({
         <form action={handleSubmit} className="space-y-3">
           {submitError && (
             <p className="text-sm text-danger flex items-center gap-1.5" role="alert">
-              <AlertCircle size={12} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
+              <AlertCircle size={14} aria-hidden="true" className="shrink-0" />
               {submitError}
             </p>
           )}
@@ -281,7 +281,7 @@ function AddStopModal({
         />
         {geoError && (
           <p className="text-sm text-danger flex items-center gap-1.5 mt-1" role="alert">
-            <AlertCircle size={12} strokeWidth={1.5} aria-hidden="true" className="shrink-0" />
+            <AlertCircle size={14} aria-hidden="true" className="shrink-0" />
             {geoError}
           </p>
         )}

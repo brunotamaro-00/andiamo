@@ -88,9 +88,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                   ].join(" ")}
                 >
                   {current.kind === "success" ? (
-                    <Check size={14} strokeWidth={3} className="shrink-0 text-gold" aria-hidden="true" />
+                    <Check size={14} className="shrink-0 text-gold" aria-hidden="true" />
                   ) : (
-                    <AlertCircle size={14} strokeWidth={2.5} className="shrink-0" aria-hidden="true" />
+                    <AlertCircle size={14} className="shrink-0" aria-hidden="true" />
                   )}
                   <span className="text-sm font-semibold truncate">{current.message}</span>
                 </motion.div>

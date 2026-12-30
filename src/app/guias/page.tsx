@@ -43,14 +43,14 @@ export default function GuidesIndexPage() {
                   href={`/guias/${guide.slug}`}
                   className="flex items-center gap-3 min-h-[52px] px-4 py-2.5 transition-colors duration-150 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-inset"
                 >
-                  <BookOpen size={16} strokeWidth={1.5} className="text-brick shrink-0" aria-hidden="true" />
+                  <BookOpen size={16} className="text-brick shrink-0" aria-hidden="true" />
                   <span className="flex-1 min-w-0 font-display uppercase text-title-lg leading-tight text-ink truncate">
                     {guide.title}
                   </span>
                   <span className="shrink-0 text-meta font-tabular text-ink-3">
                     {guideSummary(guide)}
                   </span>
-                  <ChevronRight size={14} strokeWidth={2} className="text-border-strong shrink-0" aria-hidden="true" />
+                  <ChevronRight size={14} className="text-border-strong shrink-0" aria-hidden="true" />
                 </Link>
               ))}
             </div>
@@ -98,7 +98,7 @@ function DocChip({
         wide ? "col-span-2" : ""
       }`}
     >
-      <FileText size={15} strokeWidth={1.75} className="text-ink-3 shrink-0" aria-hidden="true" />
+      <FileText size={16} className="text-ink-3 shrink-0" aria-hidden="true" />
       <span className="truncate">{label}</span>
     </Link>
   );

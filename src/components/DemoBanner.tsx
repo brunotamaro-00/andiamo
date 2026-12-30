@@ -18,7 +18,7 @@ export function DemoBanner() {
       role="status"
       className="shrink-0 bg-gold px-4 pb-1.5 pt-[calc(0.375rem+env(safe-area-inset-top))] flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-ink"
     >
-      <FlaskConical size={13} strokeWidth={2.5} aria-hidden="true" className="shrink-0" />
+      <FlaskConical size={14} aria-hidden="true" className="shrink-0" />
       <span className="text-caption font-bold">Demo pública</span>
       <span className="text-caption font-medium">Datos inventados</span>
       {spitwise ? (

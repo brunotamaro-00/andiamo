@@ -12,7 +12,6 @@ export function GuideIndex({ sections }: { sections: GuideSection[] }) {
         <span className="text-meta text-ink-2">{sections.length} secciones</span>
         <ChevronDown
           size={16}
-          strokeWidth={2}
           aria-hidden="true"
           className="shrink-0 text-ink-2 transition-transform duration-150 group-open:rotate-180 motion-reduce:transition-none"
         />

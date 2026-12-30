@@ -60,7 +60,7 @@ describe("demoDocMarkdown", () => {
   it("uses the day trip template regardless of the slug", () => {
     // `place` is where the trip starts from — the guide (or city) it hangs off
     const trip = demoDocMarkdown({ docSlug: "oxford", place: "Londres", isDayTrip: true });
-    expect(trip).toContain("el day trip desde **Londres**");
+    expect(trip).toContain("la excursión desde **Londres**");
     expect(trip).not.toBe(demoDocMarkdown({ docSlug: "oxford", place: "Londres" }));
   });
 

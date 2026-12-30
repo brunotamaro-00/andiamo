@@ -35,8 +35,7 @@ export function Fold({
           {!open && <span className="mt-0.5 block text-meta text-ink-2">{summary}</span>}
         </span>
         <ChevronDown
-          size={18}
-          strokeWidth={2}
+          size={20}
           aria-hidden="true"
           className={`shrink-0 text-ink-3 transition-transform duration-150 motion-reduce:transition-none ${open ? "rotate-180" : ""}`}
         />

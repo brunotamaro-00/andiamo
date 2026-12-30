@@ -198,7 +198,6 @@ export function PositionField({
         </span>
         <ChevronRight
           size={16}
-          strokeWidth={1.5}
           aria-hidden="true"
           className="shrink-0 text-ink-3"
         />
@@ -263,8 +262,8 @@ function SlotButton({
       className="group relative -my-[14px] flex h-11 w-full items-center px-5 focus-visible:outline-none"
     >
       <span className="h-px flex-1 bg-border transition-colors duration-150 group-hover:bg-brick-border group-focus-visible:bg-brick" />
-      <span className="ml-2 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-border text-ink-faint opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
-        <Plus size={10} strokeWidth={2.5} aria-hidden="true" />
+      <span className="ml-2 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-border text-ink-3 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <Plus size={14} aria-hidden="true" />
       </span>
     </button>
   );

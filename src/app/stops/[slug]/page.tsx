@@ -220,9 +220,9 @@ export default async function StopPage({ params }: Props) {
           </div>
 
           <div className="flex items-center gap-3 mt-2">
-            <Flag flag={stop.countryFlag} className="text-4xl" />
+            <Flag flag={stop.countryFlag} className="shrink-0 text-4xl" />
             <div className="min-w-0">
-              <h1 className="text-3xl font-display uppercase text-ink leading-tight truncate">
+              <h1 className="text-3xl font-display uppercase text-ink leading-tight">
                 {stop.name}
               </h1>
               <p className="text-sm text-ink-2">{stop.country}</p>
@@ -256,15 +256,15 @@ export default async function StopPage({ params }: Props) {
               )}
               {stop.tempRange && (
                 <span className="flex items-center gap-1">
-                  <Thermometer size={15} strokeWidth={1.75} aria-hidden="true" />
+                  <Thermometer size={16} aria-hidden="true" />
                   ≈{stop.tempRange}
                 </span>
               )}
               {sunTimes && (
                 <span className="ml-auto flex items-center gap-1.5 tabular-nums">
-                  <Sunrise size={15} strokeWidth={1.75} aria-hidden="true" className="text-warning" />
+                  <Sunrise size={16} aria-hidden="true" className="text-warning" />
                   {sunTimes.sunrise}
-                  <Sunset size={15} strokeWidth={1.75} aria-hidden="true" className="ml-1.5" />
+                  <Sunset size={16} aria-hidden="true" className="ml-1.5" />
                   {sunTimes.sunset}
                 </span>
               )}
@@ -288,7 +288,6 @@ export default async function StopPage({ params }: Props) {
             >
               <ArrowLeft
                 size={14}
-                strokeWidth={1.5}
                 aria-hidden="true"
                 className="shrink-0 transition-transform duration-150 group-hover:-translate-x-0.5 motion-reduce:group-hover:translate-x-0"
               />
@@ -314,7 +313,6 @@ export default async function StopPage({ params }: Props) {
               <span className="truncate">{nextStop.name}</span>
               <ArrowRight
                 size={14}
-                strokeWidth={1.5}
                 aria-hidden="true"
                 className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:group-hover:translate-x-0"
               />
@@ -385,11 +383,11 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
         href={`/guias/${primary.slug}`}
         className="flex items-center gap-2 min-h-[44px] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick rounded-lg"
       >
-        <BookOpen size={18} strokeWidth={1.75} className="text-brick shrink-0" aria-hidden="true" />
+        <BookOpen size={20} className="text-brick shrink-0" aria-hidden="true" />
         <span className="flex-1 min-w-0 truncate text-title-lg font-bold text-ink group-hover:text-brick-ink transition-colors duration-150">
           {city ? `Guía de ${city.title}, ${primary.title}` : `Guía de ${primary.title}`}
         </span>
-        <ChevronRight size={14} strokeWidth={2} className="text-border-strong shrink-0" aria-hidden="true" />
+        <ChevronRight size={14} className="text-border-strong shrink-0" aria-hidden="true" />
       </Link>
 
       {chips.length > 0 && <DocChips guideSlug={primary.slug} docs={chips} />}
@@ -406,7 +404,7 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
           <span className="flex-1 min-w-0 text-meta text-ink-2 truncate">
             {primary.cities.map((c) => c.title).join(", ")}
           </span>
-          <ChevronRight size={14} strokeWidth={2} className="text-border-strong shrink-0" aria-hidden="true" />
+          <ChevronRight size={14} className="text-border-strong shrink-0" aria-hidden="true" />
         </Link>
       )}
 
@@ -427,7 +425,7 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
               href={`/guias/${guide.slug}`}
               className="flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick rounded"
             >
-              <ChevronRight size={12} strokeWidth={2} aria-hidden="true" />
+              <ChevronRight size={14} aria-hidden="true" />
               También cerca: {guide.title}
             </Link>
           ))}

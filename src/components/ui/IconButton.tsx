@@ -43,7 +43,7 @@ export function IconButton({
         .filter(Boolean)
         .join(" ")}
     >
-      <Icon size={iconSize} strokeWidth={1.5} aria-hidden="true" />
+      <Icon size={iconSize} aria-hidden="true" />
     </button>
   );
 }

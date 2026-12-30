@@ -114,7 +114,6 @@ export function TabBar() {
                   )}
                   <Icon
                     size={20}
-                    strokeWidth={active ? 2.25 : 1.75}
                     aria-hidden="true"
                     className="relative"
                   />

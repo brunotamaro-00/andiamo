@@ -50,11 +50,11 @@ export default async function GeneralPage() {
                   href={`/general/${doc.slug}`}
                   className="flex items-center gap-3 min-h-[52px] px-4 py-2.5 transition-colors duration-150 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-inset"
                 >
-                  <FileText size={16} strokeWidth={1.5} className="text-ink-3 shrink-0" aria-hidden="true" />
+                  <FileText size={16} className="text-ink-3 shrink-0" aria-hidden="true" />
                   <span className="flex-1 min-w-0 text-title font-semibold text-ink truncate">
                     {doc.title}
                   </span>
-                  <ChevronRight size={14} strokeWidth={2} className="text-border-strong shrink-0" aria-hidden="true" />
+                  <ChevronRight size={14} className="text-border-strong shrink-0" aria-hidden="true" />
                 </Link>
               ))}
             </div>

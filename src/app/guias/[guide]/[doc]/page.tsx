@@ -65,7 +65,7 @@ export default async function GuideDocPage({
           href={`/guias/${found.guide.slug}`}
           className="inline-flex items-center gap-1.5 -mt-3 mb-1 min-h-[44px] label-text text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick rounded-lg"
         >
-          <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
+          <ArrowLeft size={16} aria-hidden="true" />
           <span className="truncate max-w-[16rem]">
             {found.city ? `${found.guide.title}, ${found.city.title}` : found.guide.title}
           </span>

@@ -139,6 +139,9 @@ export function buildGuidesExport(): Promise<GuidesExport> {
     for (const doc of docs) {
       hash.update(doc.file);
       hash.update("\0");
+      // Titles are part of the payload: renaming a doc has to reach Spitwise too.
+      hash.update(`${doc.guideTitle}\0${doc.country}\0${doc.title}`);
+      hash.update("\0");
       hash.update(doc.content);
       hash.update("\0");
     }

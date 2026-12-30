@@ -30,7 +30,7 @@ export default function Error({
         </p>
         <div className="mt-5 flex justify-center">
           <Button variant="primary" onClick={reset}>
-            <RotateCw size={14} strokeWidth={1.5} aria-hidden="true" />
+            <RotateCw size={14} aria-hidden="true" />
             Reintentar
           </Button>
         </div>

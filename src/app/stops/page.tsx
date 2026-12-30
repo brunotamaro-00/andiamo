@@ -193,15 +193,15 @@ export default async function StopsPage() {
                   ].join(" ")}
                 >
                   <span className="flex w-7 shrink-0 justify-center text-success">
-                    <Check size={16} strokeWidth={2} role="img" aria-label="Visitada" />
+                    <Check size={16} role="img" aria-label="Visitada" />
                   </span>
                   <Flag flag={stop.countryFlag} className="text-lg leading-none shrink-0" />
                   <span className="flex min-w-0 flex-1 items-baseline gap-2">
-                    <span className="truncate font-display uppercase text-title leading-tight text-ink-2">
+                    <span className="max-w-full shrink-0 truncate font-display uppercase text-title leading-tight text-ink-2">
                       {stop.name}
                     </span>
                     {/* Gives way first when the name is long. */}
-                    <span className="min-w-0 shrink-[9] truncate text-meta text-ink-3">
+                    <span className="min-w-0 truncate text-meta text-ink-3">
                       {stop.country}
                     </span>
                   </span>

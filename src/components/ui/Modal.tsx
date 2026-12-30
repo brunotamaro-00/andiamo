@@ -222,7 +222,7 @@ export function Modal({ title, onClose, children, locked = false, onBack }: Moda
                     {title}
                   </h3>
                 </div>
-                <IconButton label="Cerrar" icon={X} iconSize={18} onClick={requestClose} className="-mr-3" />
+                <IconButton label="Cerrar" icon={X} iconSize={20} onClick={requestClose} className="-mr-3" />
               </div>
             </div>
             {/* Scrollable body */}

@@ -215,7 +215,7 @@ export function DownloadTripButton() {
 
       {meta && !downloading && (
         <p className="mt-2 flex items-center gap-1.5 label-text text-success">
-          <Check size={13} strokeWidth={2.5} aria-hidden="true" />
+          <Check size={14} aria-hidden="true" />
           Descargado {formatSince(meta.at)}, {formatBytes(meta.bytes)}
         </p>
       )}
@@ -241,12 +241,12 @@ export function DownloadTripButton() {
         >
           {downloading ? (
             <>
-              <Loader2 size={15} className="animate-spin" aria-hidden="true" />
+              <Loader2 size={16} className="animate-spin" aria-hidden="true" />
               Descargando…
             </>
           ) : (
             <>
-              <CloudDownload size={15} strokeWidth={2} aria-hidden="true" />
+              <CloudDownload size={16} aria-hidden="true" />
               {meta ? "Actualizar descarga" : "Descargar viaje"}
             </>
           )}
@@ -254,7 +254,7 @@ export function DownloadTripButton() {
       </div>
 
       <p className="mt-3 flex items-center gap-1.5 text-caption text-ink-3">
-        <WifiOff size={14} className="shrink-0" strokeWidth={2} aria-hidden="true" />
+        <WifiOff size={14} className="shrink-0" aria-hidden="true" />
         Sin conexión solo se puede leer. Para editar necesitás internet.
       </p>
     </Card>

@@ -51,13 +51,13 @@ export default async function TripDocPage({ params }: { params: Promise<{ doc: s
           href="/general"
           className="inline-flex items-center gap-1.5 -mt-3 mb-1 min-h-[44px] label-text text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick rounded-lg"
         >
-          <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
+          <ArrowLeft size={16} aria-hidden="true" />
           <span className="truncate max-w-[16rem]">General</span>
         </Link>
 
         <article className={`${cardClass} px-4 py-5 animate-fade-in`}>
           <div className="flex items-center gap-3 mb-4 pb-4 border-b border-border">
-            <Globe size={22} strokeWidth={1.5} className="text-brick shrink-0" aria-hidden="true" />
+            <Globe size={24} className="text-brick shrink-0" aria-hidden="true" />
             <div className="min-w-0">
               <p className="text-sm text-ink-2">El viaje</p>
               <h1 className="font-display uppercase text-2xl leading-tight text-ink">

@@ -19,7 +19,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "inglaterra/londres/nightlife.md"
             },
             {
@@ -56,22 +56,22 @@
           "dayTrips": [
             {
               "slug": "bath",
-              "title": "Day Trip: Bath",
+              "title": "Bath",
               "file": "inglaterra/londres/day-trips/bath.md"
             },
             {
               "slug": "cambridge",
-              "title": "Day Trip: Cambridge",
+              "title": "Cambridge",
               "file": "inglaterra/londres/day-trips/cambridge.md"
             },
             {
               "slug": "cotswolds",
-              "title": "Day Trip: Cotswolds",
+              "title": "Cotswolds",
               "file": "inglaterra/londres/day-trips/cotswolds.md"
             },
             {
               "slug": "oxford",
-              "title": "Day Trip: Oxford",
+              "title": "Oxford",
               "file": "inglaterra/londres/day-trips/oxford.md"
             }
           ],
@@ -91,7 +91,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "inglaterra/york/nightlife.md"
             },
             {
@@ -162,7 +162,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "escocia/edimburgo/nightlife.md"
             },
             {
@@ -213,7 +213,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "escocia/highlands/nightlife.md"
             },
             {
@@ -284,7 +284,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "paises-bajos/amsterdam/nightlife.md"
             },
             {
@@ -321,12 +321,12 @@
           "dayTrips": [
             {
               "slug": "haarlem",
-              "title": "Day Trip: Haarlem",
+              "title": "Haarlem",
               "file": "paises-bajos/amsterdam/day-trips/haarlem.md"
             },
             {
               "slug": "utrecht",
-              "title": "Day Trip: Utrecht",
+              "title": "Utrecht",
               "file": "paises-bajos/amsterdam/day-trips/utrecht.md"
             }
           ],
@@ -366,7 +366,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "francia/colmar/nightlife.md"
             },
             {
@@ -417,7 +417,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "francia/estrasburgo/nightlife.md"
             },
             {
@@ -454,7 +454,7 @@
           "dayTrips": [
             {
               "slug": "baden-baden",
-              "title": "Day Trip: Baden-Baden (Alemania)",
+              "title": "Baden-Baden (Alemania)",
               "file": "francia/estrasburgo/day-trips/baden-baden.md"
             }
           ],
@@ -474,7 +474,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "francia/paris/nightlife.md"
             },
             {
@@ -511,12 +511,12 @@
           "dayTrips": [
             {
               "slug": "fontainebleau",
-              "title": "Day Trip: Fontainebleau",
+              "title": "Fontainebleau",
               "file": "francia/paris/day-trips/fontainebleau.md"
             },
             {
               "slug": "versalles",
-              "title": "Day Trip: Versalles",
+              "title": "Versalles",
               "file": "francia/paris/day-trips/versalles.md"
             }
           ],
@@ -556,7 +556,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "portugal/lisboa/nightlife.md"
             },
             {
@@ -588,22 +588,22 @@
           "dayTrips": [
             {
               "slug": "cascais",
-              "title": "Day Trip: Cascais + Cabo da Roca",
+              "title": "Cascais + Cabo da Roca",
               "file": "portugal/lisboa/day-trips/cascais.md"
             },
             {
               "slug": "obidos",
-              "title": "Day Trip: Óbidos",
+              "title": "Óbidos",
               "file": "portugal/lisboa/day-trips/obidos.md"
             },
             {
               "slug": "setubal-arrabida",
-              "title": "Day Trip: Setúbal / Serra da Arrábida",
+              "title": "Setúbal / Serra da Arrábida",
               "file": "portugal/lisboa/day-trips/setubal-arrabida.md"
             },
             {
               "slug": "sintra",
-              "title": "Day Trip: Sintra",
+              "title": "Sintra",
               "file": "portugal/lisboa/day-trips/sintra.md"
             }
           ],
@@ -623,7 +623,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "portugal/porto/nightlife.md"
             },
             {
@@ -689,7 +689,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "alemania/friburgo/nightlife.md"
             },
             {
@@ -725,23 +725,23 @@
           ],
           "dayTrips": [
             {
-              "slug": "bici-selva-negra",
-              "title": "Day Trip en bici: Selva Negra desde Friburgo",
-              "file": "alemania/friburgo/day-trips/bici-selva-negra.md"
-            },
-            {
               "slug": "belchen-wutachschlucht",
-              "title": "Day Trip: Belchen / Wutachschlucht (trekking)",
+              "title": "Belchen / Wutachschlucht (trekking)",
               "file": "alemania/friburgo/day-trips/belchen-wutachschlucht.md"
             },
             {
+              "slug": "bici-selva-negra",
+              "title": "En bici: Selva Negra desde Friburgo",
+              "file": "alemania/friburgo/day-trips/bici-selva-negra.md"
+            },
+            {
               "slug": "titisee-feldberg",
-              "title": "Day Trip: Titisee + Feldberg / Feldsee",
+              "title": "Titisee + Feldberg / Feldsee",
               "file": "alemania/friburgo/day-trips/titisee-feldberg.md"
             },
             {
               "slug": "triberg-gengenbach",
-              "title": "Day Trip: Triberg + Gengenbach",
+              "title": "Triberg + Gengenbach",
               "file": "alemania/friburgo/day-trips/triberg-gengenbach.md"
             }
           ],
@@ -991,7 +991,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "austria/viena/nightlife.md"
             },
             {
@@ -1028,12 +1028,12 @@
           "dayTrips": [
             {
               "slug": "bratislava",
-              "title": "Day Trip: Bratislava",
+              "title": "Bratislava",
               "file": "austria/viena/day-trips/bratislava.md"
             },
             {
               "slug": "wachau",
-              "title": "Day Trip: Wachau (Melk + Dürnstein + Danubio)",
+              "title": "Wachau (Melk + Dürnstein + Danubio)",
               "file": "austria/viena/day-trips/wachau.md"
             }
           ],
@@ -1073,7 +1073,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "chequia/praga/nightlife.md"
             },
             {
@@ -1110,12 +1110,12 @@
           "dayTrips": [
             {
               "slug": "cesky-krumlov",
-              "title": "Day Trip: Český Krumlov",
+              "title": "Český Krumlov",
               "file": "chequia/praga/day-trips/cesky-krumlov.md"
             },
             {
               "slug": "kutna-hora",
-              "title": "Day Trip: Kutná Hora",
+              "title": "Kutná Hora",
               "file": "chequia/praga/day-trips/kutna-hora.md"
             }
           ],
@@ -1155,7 +1155,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "polonia/cracovia/nightlife.md"
             },
             {
@@ -1192,17 +1192,17 @@
           "dayTrips": [
             {
               "slug": "auschwitz",
-              "title": "Day Trip: Auschwitz-Birkenau (Oświęcim)",
+              "title": "Auschwitz-Birkenau (Oświęcim)",
               "file": "polonia/cracovia/day-trips/auschwitz.md"
             },
             {
               "slug": "wieliczka",
-              "title": "Day Trip: Mina de Sal de Wieliczka",
+              "title": "Mina de Sal de Wieliczka",
               "file": "polonia/cracovia/day-trips/wieliczka.md"
             },
             {
               "slug": "zakopane",
-              "title": "Day Trip: Zakopane / Montañas Tatra",
+              "title": "Zakopane / Montañas Tatra",
               "file": "polonia/cracovia/day-trips/zakopane.md"
             }
           ],
@@ -1242,7 +1242,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "hungria/budapest/nightlife.md"
             },
             {
@@ -1279,22 +1279,22 @@
           "dayTrips": [
             {
               "slug": "eger",
-              "title": "Day Trip: Eger",
+              "title": "Eger",
               "file": "hungria/budapest/day-trips/eger.md"
             },
             {
               "slug": "godollo",
-              "title": "Day Trip: Gödöllő (Palacio de Sissi)",
+              "title": "Gödöllő (Palacio de Sissi)",
               "file": "hungria/budapest/day-trips/godollo.md"
             },
             {
               "slug": "recodo-del-danubio",
-              "title": "Day Trip: Recodo del Danubio (Visegrád + Esztergom)",
+              "title": "Recodo del Danubio (Visegrád + Esztergom)",
               "file": "hungria/budapest/day-trips/recodo-del-danubio.md"
             },
             {
               "slug": "szentendre",
-              "title": "Day Trip: Szentendre",
+              "title": "Szentendre",
               "file": "hungria/budapest/day-trips/szentendre.md"
             }
           ],
@@ -1457,7 +1457,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "eslovenia/liubliana/nightlife.md"
             },
             {
@@ -1584,7 +1584,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "italia/florencia/nightlife.md"
             },
             {
@@ -1621,22 +1621,22 @@
           "dayTrips": [
             {
               "slug": "bologna",
-              "title": "Day Trip: Bologna",
+              "title": "Bologna",
               "file": "italia/florencia/day-trips/bologna.md"
             },
             {
               "slug": "lucca",
-              "title": "Day Trip: Lucca (+ Pisa)",
+              "title": "Lucca (+ Pisa)",
               "file": "italia/florencia/day-trips/lucca.md"
             },
             {
               "slug": "san-gimignano",
-              "title": "Day Trip: San Gimignano",
+              "title": "San Gimignano",
               "file": "italia/florencia/day-trips/san-gimignano.md"
             },
             {
               "slug": "siena",
-              "title": "Day Trip: Siena",
+              "title": "Siena",
               "file": "italia/florencia/day-trips/siena.md"
             }
           ],
@@ -1656,7 +1656,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "italia/napoles/nightlife.md"
             },
             {
@@ -1707,7 +1707,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "italia/roma/nightlife.md"
             },
             {
@@ -1744,22 +1744,22 @@
           "dayTrips": [
             {
               "slug": "castelli-romani",
-              "title": "Day Trip: Castelli Romani (Frascati)",
+              "title": "Castelli Romani (Frascati)",
               "file": "italia/roma/day-trips/castelli-romani.md"
             },
             {
               "slug": "orvieto",
-              "title": "Day Trip: Orvieto",
+              "title": "Orvieto",
               "file": "italia/roma/day-trips/orvieto.md"
             },
             {
               "slug": "ostia-antica",
-              "title": "Day Trip: Ostia Antica",
+              "title": "Ostia Antica",
               "file": "italia/roma/day-trips/ostia-antica.md"
             },
             {
               "slug": "tivoli",
-              "title": "Day Trip: Tívoli (Villa d'Este + Villa Adriana)",
+              "title": "Tívoli (Villa d'Este + Villa Adriana)",
               "file": "italia/roma/day-trips/tivoli.md"
             }
           ],
@@ -1843,17 +1843,17 @@
                   "dayTrips": [
                     {
                       "slug": "reggio-calabria-bova",
-                      "title": "Day Trip: Bova y el área grecanica",
+                      "title": "Bova y el área grecanica",
                       "file": "italia/calabria/reggio-calabria/day-trips/bova.md"
                     },
                     {
                       "slug": "reggio-calabria-gerace",
-                      "title": "Day Trip: Gerace y la costa jónica",
+                      "title": "Gerace y la costa jónica",
                       "file": "italia/calabria/reggio-calabria/day-trips/gerace.md"
                     },
                     {
                       "slug": "reggio-calabria-aspromonte",
-                      "title": "Day Trip: Parco Nazionale dell'Aspromonte",
+                      "title": "Parco Nazionale dell'Aspromonte",
                       "file": "italia/calabria/reggio-calabria/day-trips/aspromonte.md"
                     }
                   ]
@@ -1913,22 +1913,22 @@
                   "dayTrips": [
                     {
                       "slug": "tropea-capo-vaticano",
-                      "title": "Day Trip: Capo Vaticano",
+                      "title": "Capo Vaticano",
                       "file": "italia/calabria/tropea/day-trips/capo-vaticano.md"
                     },
                     {
                       "slug": "tropea-isole-eolie",
-                      "title": "Day Trip: Islas Eolias (desde Tropea)",
+                      "title": "Islas Eolias (desde Tropea)",
                       "file": "italia/calabria/tropea/day-trips/isole-eolie.md"
                     },
                     {
                       "slug": "tropea-pizzo",
-                      "title": "Day Trip: Pizzo Calabro",
+                      "title": "Pizzo Calabro",
                       "file": "italia/calabria/tropea/day-trips/pizzo.md"
                     },
                     {
                       "slug": "tropea-serra-san-bruno",
-                      "title": "Day Trip: Serra San Bruno y las Serre",
+                      "title": "Serra San Bruno y las Serre",
                       "file": "italia/calabria/tropea/day-trips/serra-san-bruno.md"
                     }
                   ]
@@ -1989,27 +1989,27 @@
                   "dayTrips": [
                     {
                       "slug": "amalfi-atrani",
-                      "title": "Day Trip: Atrani",
+                      "title": "Atrani",
                       "file": "italia/costa-amalfitana/amalfi/day-trips/atrani.md"
                     },
                     {
                       "slug": "amalfi-furore-praiano",
-                      "title": "Day Trip: Furore y Praiano",
+                      "title": "Furore y Praiano",
                       "file": "italia/costa-amalfitana/amalfi/day-trips/furore-praiano.md"
                     },
                     {
                       "slug": "amalfi-positano",
-                      "title": "Day Trip: Positano",
+                      "title": "Positano",
                       "file": "italia/costa-amalfitana/amalfi/day-trips/positano.md"
                     },
                     {
                       "slug": "amalfi-ravello",
-                      "title": "Day Trip: Ravello",
+                      "title": "Ravello",
                       "file": "italia/costa-amalfitana/amalfi/day-trips/ravello.md"
                     },
                     {
                       "slug": "amalfi-valle-delle-ferriere",
-                      "title": "Day Trip: Valle delle Ferriere",
+                      "title": "Valle delle Ferriere",
                       "file": "italia/costa-amalfitana/amalfi/day-trips/valle-delle-ferriere.md"
                     }
                   ]
@@ -2042,32 +2042,32 @@
                   "dayTrips": [
                     {
                       "slug": "sorrento-capri",
-                      "title": "Day Trip: Capri",
+                      "title": "Capri",
                       "file": "italia/costa-amalfitana/sorrento/day-trips/capri.md"
                     },
                     {
                       "slug": "sorrento-herculano",
-                      "title": "Day Trip: Herculano (Ercolano Scavi)",
+                      "title": "Herculano (Ercolano Scavi)",
                       "file": "italia/costa-amalfitana/sorrento/day-trips/herculano.md"
                     },
                     {
                       "slug": "sorrento-pompeya",
-                      "title": "Day Trip: Pompeya (Pompei Scavi)",
+                      "title": "Pompeya (Pompei Scavi)",
                       "file": "italia/costa-amalfitana/sorrento/day-trips/pompeya.md"
                     },
                     {
                       "slug": "sorrento-procida",
-                      "title": "Day Trip: Procida",
+                      "title": "Procida",
                       "file": "italia/costa-amalfitana/sorrento/day-trips/procida.md"
                     },
                     {
                       "slug": "sorrento-sentiero-degli-dei",
-                      "title": "Day Trip: Sentiero degli Dei (Camino de los Dioses)",
+                      "title": "Sentiero degli Dei (Camino de los Dioses)",
                       "file": "italia/costa-amalfitana/sorrento/day-trips/sentiero-degli-dei.md"
                     },
                     {
                       "slug": "sorrento-vesubio",
-                      "title": "Day Trip: Vesubio (Gran Cono)",
+                      "title": "Vesubio (Gran Cono)",
                       "file": "italia/costa-amalfitana/sorrento/day-trips/vesubio.md"
                     }
                   ]
@@ -2148,7 +2148,7 @@
                     },
                     {
                       "slug": "bari-nightlife",
-                      "title": "Nightlife",
+                      "title": "Salir de noche",
                       "file": "italia/puglia/bari/nightlife.md"
                     },
                     {
@@ -2170,22 +2170,22 @@
                   "dayTrips": [
                     {
                       "slug": "bari-castel-del-monte",
-                      "title": "Day Trip: Castel del Monte",
+                      "title": "Castel del Monte",
                       "file": "italia/puglia/bari/day-trips/castel-del-monte.md"
                     },
                     {
                       "slug": "bari-monopoli",
-                      "title": "Day Trip: Monopoli",
+                      "title": "Monopoli",
                       "file": "italia/puglia/bari/day-trips/monopoli.md"
                     },
                     {
                       "slug": "bari-polignano-a-mare",
-                      "title": "Day Trip: Polignano a Mare",
+                      "title": "Polignano a Mare",
                       "file": "italia/puglia/bari/day-trips/polignano-a-mare.md"
                     },
                     {
                       "slug": "bari-trani",
-                      "title": "Day Trip: Trani",
+                      "title": "Trani",
                       "file": "italia/puglia/bari/day-trips/trani.md"
                     }
                   ]
@@ -2201,7 +2201,7 @@
                     },
                     {
                       "slug": "lecce-nightlife",
-                      "title": "Nightlife",
+                      "title": "Salir de noche",
                       "file": "italia/puglia/lecce/nightlife.md"
                     },
                     {
@@ -2223,22 +2223,22 @@
                   "dayTrips": [
                     {
                       "slug": "lecce-costa-salento",
-                      "title": "Day Trip: Costa del Salento (norte y Jónico)",
+                      "title": "Costa del Salento (norte y Jónico)",
                       "file": "italia/puglia/lecce/day-trips/costa-salento.md"
                     },
                     {
                       "slug": "lecce-gallipoli",
-                      "title": "Day Trip: Gallipoli",
+                      "title": "Gallipoli",
                       "file": "italia/puglia/lecce/day-trips/gallipoli.md"
                     },
                     {
                       "slug": "lecce-otranto",
-                      "title": "Day Trip: Otranto",
+                      "title": "Otranto",
                       "file": "italia/puglia/lecce/day-trips/otranto.md"
                     },
                     {
                       "slug": "lecce-santa-maria-di-leuca",
-                      "title": "Day Trip: Santa Maria di Leuca (el fin del tacón)",
+                      "title": "Santa Maria di Leuca (el fin del tacón)",
                       "file": "italia/puglia/lecce/day-trips/santa-maria-di-leuca.md"
                     }
                   ]
@@ -2271,17 +2271,17 @@
                   "dayTrips": [
                     {
                       "slug": "matera-altamura",
-                      "title": "Day Trip: Altamura",
+                      "title": "Altamura",
                       "file": "italia/puglia/matera/day-trips/altamura.md"
                     },
                     {
                       "slug": "matera-craco",
-                      "title": "Day Trip: Craco (el pueblo fantasma)",
+                      "title": "Craco (el pueblo fantasma)",
                       "file": "italia/puglia/matera/day-trips/craco.md"
                     },
                     {
                       "slug": "matera-parco-murgia-materana",
-                      "title": "Day Trip: Parco della Murgia Materana",
+                      "title": "Parco della Murgia Materana",
                       "file": "italia/puglia/matera/day-trips/parco-murgia-materana.md"
                     }
                   ]
@@ -2314,22 +2314,22 @@
                   "dayTrips": [
                     {
                       "slug": "ostuni-alberobello",
-                      "title": "Day Trip: Alberobello",
+                      "title": "Alberobello",
                       "file": "italia/puglia/ostuni/day-trips/alberobello.md"
                     },
                     {
                       "slug": "ostuni-cisternino",
-                      "title": "Day Trip: Cisternino",
+                      "title": "Cisternino",
                       "file": "italia/puglia/ostuni/day-trips/cisternino.md"
                     },
                     {
                       "slug": "ostuni-locorotondo",
-                      "title": "Day Trip: Locorotondo",
+                      "title": "Locorotondo",
                       "file": "italia/puglia/ostuni/day-trips/locorotondo.md"
                     },
                     {
                       "slug": "ostuni-martina-franca",
-                      "title": "Day Trip: Martina Franca",
+                      "title": "Martina Franca",
                       "file": "italia/puglia/ostuni/day-trips/martina-franca.md"
                     }
                   ]
@@ -2390,12 +2390,12 @@
                   "dayTrips": [
                     {
                       "slug": "agrigento-piazza-armerina",
-                      "title": "Day Trip: Piazza Armerina — Villa Romana del Casale",
+                      "title": "Piazza Armerina — Villa Romana del Casale",
                       "file": "italia/sicilia/agrigento/day-trips/piazza-armerina.md"
                     },
                     {
                       "slug": "agrigento-scala-dei-turchi",
-                      "title": "Day Trip: Scala dei Turchi (y la costa blanca)",
+                      "title": "Scala dei Turchi (y la costa blanca)",
                       "file": "italia/sicilia/agrigento/day-trips/scala-dei-turchi.md"
                     }
                   ]
@@ -2411,7 +2411,7 @@
                     },
                     {
                       "slug": "catania-nightlife",
-                      "title": "Nightlife",
+                      "title": "Salir de noche",
                       "file": "italia/sicilia/catania/nightlife.md"
                     },
                     {
@@ -2433,22 +2433,22 @@
                   "dayTrips": [
                     {
                       "slug": "catania-acireale-riviera-dei-ciclopi",
-                      "title": "Day Trip: Acireale y la Riviera dei Ciclopi",
+                      "title": "Acireale y la Riviera dei Ciclopi",
                       "file": "italia/sicilia/catania/day-trips/acireale-riviera-dei-ciclopi.md"
                     },
                     {
                       "slug": "catania-bronte",
-                      "title": "Day Trip: Bronte (y el oeste del Etna)",
+                      "title": "Bronte (y el oeste del Etna)",
                       "file": "italia/sicilia/catania/day-trips/bronte.md"
                     },
                     {
                       "slug": "catania-etna",
-                      "title": "Day Trip: Monte Etna",
+                      "title": "Monte Etna",
                       "file": "italia/sicilia/catania/day-trips/etna.md"
                     },
                     {
                       "slug": "catania-taormina",
-                      "title": "Day Trip: Taormina",
+                      "title": "Taormina",
                       "file": "italia/sicilia/catania/day-trips/taormina.md"
                     }
                   ]
@@ -2481,17 +2481,17 @@
                   "dayTrips": [
                     {
                       "slug": "noto-avola",
-                      "title": "Day Trip: Avola",
+                      "title": "Avola",
                       "file": "italia/sicilia/noto/day-trips/avola.md"
                     },
                     {
                       "slug": "noto-modica",
-                      "title": "Day Trip: Modica (desde Noto)",
+                      "title": "Modica (desde Noto)",
                       "file": "italia/sicilia/noto/day-trips/modica.md"
                     },
                     {
                       "slug": "noto-scicli",
-                      "title": "Day Trip: Scicli (desde Noto)",
+                      "title": "Scicli (desde Noto)",
                       "file": "italia/sicilia/noto/day-trips/scicli.md"
                     }
                   ]
@@ -2507,7 +2507,7 @@
                     },
                     {
                       "slug": "palermo-nightlife",
-                      "title": "Nightlife",
+                      "title": "Salir de noche",
                       "file": "italia/sicilia/palermo/nightlife.md"
                     },
                     {
@@ -2529,27 +2529,27 @@
                   "dayTrips": [
                     {
                       "slug": "palermo-cefalu",
-                      "title": "Day Trip: Cefalù",
+                      "title": "Cefalù",
                       "file": "italia/sicilia/palermo/day-trips/cefalu.md"
                     },
                     {
                       "slug": "palermo-monreale",
-                      "title": "Day Trip: Monreale",
+                      "title": "Monreale",
                       "file": "italia/sicilia/palermo/day-trips/monreale.md"
                     },
                     {
                       "slug": "palermo-zingaro",
-                      "title": "Day Trip: Riserva dello Zingaro",
+                      "title": "Riserva dello Zingaro",
                       "file": "italia/sicilia/palermo/day-trips/zingaro.md"
                     },
                     {
                       "slug": "palermo-segesta-erice",
-                      "title": "Day Trip: Segesta + Erice",
+                      "title": "Segesta + Erice",
                       "file": "italia/sicilia/palermo/day-trips/segesta-erice.md"
                     },
                     {
                       "slug": "palermo-trapani-marsala",
-                      "title": "Day Trip: Trapani y Marsala",
+                      "title": "Trapani y Marsala",
                       "file": "italia/sicilia/palermo/day-trips/trapani-marsala.md"
                     }
                   ]
@@ -2582,17 +2582,17 @@
                   "dayTrips": [
                     {
                       "slug": "ragusa-caltagirone",
-                      "title": "Day Trip: Caltagirone",
+                      "title": "Caltagirone",
                       "file": "italia/sicilia/ragusa/day-trips/caltagirone.md"
                     },
                     {
                       "slug": "ragusa-modica",
-                      "title": "Day Trip: Modica",
+                      "title": "Modica",
                       "file": "italia/sicilia/ragusa/day-trips/modica.md"
                     },
                     {
                       "slug": "ragusa-scicli",
-                      "title": "Day Trip: Scicli",
+                      "title": "Scicli",
                       "file": "italia/sicilia/ragusa/day-trips/scicli.md"
                     }
                   ]
@@ -2608,7 +2608,7 @@
                     },
                     {
                       "slug": "siracusa-nightlife",
-                      "title": "Nightlife",
+                      "title": "Salir de noche",
                       "file": "italia/sicilia/siracusa/nightlife.md"
                     },
                     {
@@ -2630,17 +2630,17 @@
                   "dayTrips": [
                     {
                       "slug": "siracusa-marzamemi",
-                      "title": "Day Trip: Marzamemi",
+                      "title": "Marzamemi",
                       "file": "italia/sicilia/siracusa/day-trips/marzamemi.md"
                     },
                     {
                       "slug": "siracusa-palazzolo-acreide",
-                      "title": "Day Trip: Palazzolo Acreide",
+                      "title": "Palazzolo Acreide",
                       "file": "italia/sicilia/siracusa/day-trips/palazzolo-acreide.md"
                     },
                     {
                       "slug": "siracusa-vendicari",
-                      "title": "Day Trip: Riserva Naturale di Vendicari",
+                      "title": "Riserva Naturale di Vendicari",
                       "file": "italia/sicilia/siracusa/day-trips/vendicari.md"
                     }
                   ]
@@ -2689,7 +2689,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "espana/barcelona/nightlife.md"
             },
             {
@@ -2721,22 +2721,22 @@
           "dayTrips": [
             {
               "slug": "colonia-guell",
-              "title": "Day Trip: Colònia Güell (medio día)",
+              "title": "Colònia Güell (medio día)",
               "file": "espana/barcelona/day-trips/colonia-guell.md"
             },
             {
               "slug": "girona",
-              "title": "Day Trip: Girona (+ Figueres)",
+              "title": "Girona (+ Figueres)",
               "file": "espana/barcelona/day-trips/girona.md"
             },
             {
               "slug": "montserrat",
-              "title": "Day Trip: Montserrat",
+              "title": "Montserrat",
               "file": "espana/barcelona/day-trips/montserrat.md"
             },
             {
               "slug": "tarragona",
-              "title": "Day Trip: Tarragona",
+              "title": "Tarragona",
               "file": "espana/barcelona/day-trips/tarragona.md"
             }
           ],
@@ -2756,7 +2756,7 @@
             },
             {
               "slug": "nightlife",
-              "title": "Nightlife",
+              "title": "Salir de noche",
               "file": "espana/madrid/nightlife.md"
             },
             {
@@ -2788,22 +2788,22 @@
           "dayTrips": [
             {
               "slug": "cuenca",
-              "title": "Day Trip: Cuenca",
+              "title": "Cuenca",
               "file": "espana/madrid/day-trips/cuenca.md"
             },
             {
               "slug": "el-escorial",
-              "title": "Day Trip: El Escorial (+ Valle de Cuelgamuros)",
+              "title": "El Escorial (+ Valle de Cuelgamuros)",
               "file": "espana/madrid/day-trips/el-escorial.md"
             },
             {
               "slug": "segovia",
-              "title": "Day Trip: Segovia",
+              "title": "Segovia",
               "file": "espana/madrid/day-trips/segovia.md"
             },
             {
               "slug": "toledo",
-              "title": "Day Trip: Toledo",
+              "title": "Toledo",
               "file": "espana/madrid/day-trips/toledo.md"
             }
           ],

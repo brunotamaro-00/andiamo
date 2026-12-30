@@ -144,7 +144,7 @@ export function NotesPanel({ stopId, slug, notes, path }: NotesPanelProps) {
         count={optimisticNotes.length > 0 ? optimisticNotes.length : undefined}
         action={
           <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>
-            <Plus size={13} strokeWidth={1.5} aria-hidden="true" />
+            <Plus size={14} aria-hidden="true" />
             Agregar
           </Button>
         }
@@ -158,7 +158,7 @@ export function NotesPanel({ stopId, slug, notes, path }: NotesPanelProps) {
           description="Guardá recordatorios: códigos de reserva, horarios, lo que pagás en efectivo."
           action={
             <Button variant="primary" size="sm" onClick={() => setOpen(true)}>
-              <Plus size={13} strokeWidth={1.5} aria-hidden="true" />
+              <Plus size={14} aria-hidden="true" />
               Agregar la primera
             </Button>
           }
@@ -240,8 +240,7 @@ function NoteRow({
         }`}
       >
         <Pin
-          size={17}
-          strokeWidth={1.75}
+          size={16}
           fill={note.pinned ? "currentColor" : "none"}
           aria-hidden="true"
         />
@@ -278,7 +277,7 @@ function NoteDetailModal({
       <div className="space-y-4">
         <div className="flex items-center gap-2">
           {note.pinned && (
-            <Pin size={14} strokeWidth={1.5} aria-hidden="true" className="text-warning shrink-0" />
+            <Pin size={14} aria-hidden="true" className="text-warning shrink-0" />
           )}
           <p className="text-title-lg font-bold text-ink">{note.title}</p>
         </div>
@@ -292,11 +291,11 @@ function NoteDetailModal({
         ) : (
           <div className="flex gap-2 pt-1">
             <Button type="button" variant="secondary" className="flex-1" onClick={() => setEditing(true)}>
-              <Pencil size={14} strokeWidth={1.5} aria-hidden="true" />
+              <Pencil size={14} aria-hidden="true" />
               Editar
             </Button>
             <Button type="button" variant="danger" className="flex-1" onClick={() => setConfirming(true)}>
-              <Trash2 size={14} strokeWidth={1.5} aria-hidden="true" />
+              <Trash2 size={14} aria-hidden="true" />
               Borrar
             </Button>
           </div>
@@ -396,7 +395,7 @@ function NoteEditor({
           setBody(e.target.value);
           scheduleSave(title, e.target.value);
         }}
-        aria-label="Cuerpo de la nota"
+        aria-label="Texto de la nota"
         placeholder="Detalles..."
         rows={Math.min(12, Math.max(3, body.split("\n").length + 1))}
         className="w-full bg-transparent text-base text-ink-2 placeholder:text-ink-3 focus:outline-none resize-none"
@@ -405,19 +404,19 @@ function NoteEditor({
         <span className="text-caption text-ink-3 flex items-center gap-1" aria-live="polite">
           {status === "saving" && (
             <>
-              <Loader2 size={11} className="animate-spin" aria-hidden="true" />
+              <Loader2 size={14} className="animate-spin" aria-hidden="true" />
               Guardando…
             </>
           )}
           {status === "saved" && (
             <>
-              <Check size={11} strokeWidth={2} aria-hidden="true" className="text-success" />
+              <Check size={14} aria-hidden="true" className="text-success" />
               Guardado
             </>
           )}
           {status === "error" && (
             <span className="text-danger flex items-center gap-1 font-semibold">
-              <AlertCircle size={11} strokeWidth={1.5} aria-hidden="true" />
+              <AlertCircle size={14} aria-hidden="true" />
               No se guardó. No cierres.
             </span>
           )}
@@ -475,7 +474,7 @@ function AddNoteModal({
           onChange={(e) => setTitle(e.target.value)}
         />
         <TextareaField
-          label="Cuerpo"
+          label="Texto"
           name="body"
           placeholder="Detalles..."
           rows={3}

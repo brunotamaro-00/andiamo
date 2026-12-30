@@ -103,7 +103,7 @@ const TEMPLATES: Record<string, Template> = {
 };
 
 const DAY_TRIP: Template = {
-  lead: "el day trip desde",
+  lead: "la excursión desde",
   sections: [
     ["El plan", ["Cuánto lleva ir y volver, y a qué hora conviene salir."]],
     ["Qué ver", ["Los dos o tres puntos que hacen que valga el viaje."]],
