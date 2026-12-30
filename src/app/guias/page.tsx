@@ -17,6 +17,7 @@ export default function GuidesIndexPage() {
       <PageHeader subtitle="Guías del viaje" />
 
       <main className="px-4 py-5 max-w-lg mx-auto space-y-6 pb-tabbar">
+        <h1 className="sr-only">Guías del viaje</h1>
         {/* Per-country guides. The trip-wide docs ("El viaje": Eurail,
             presupuesto, packing list) are not here — they read at /general,
             with the rest of the trip-wide material. */}

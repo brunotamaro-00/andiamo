@@ -324,17 +324,8 @@ export default async function StopPage({ params }: Props) {
           )}
         </div>
 
-        {/* Notes */}
-        <div id="notas" className="scroll-mt-20">
-          <NotesPanel
-            stopId={stop.id}
-            slug={stop.slug}
-            notes={stop.notes.map((n) => ({ ...n, createdAt: n.createdAt }))}
-            path={path}
-          />
-        </div>
-
-        {/* Documents */}
+        {/* Documents first: the voucher is what you open this screen for, and the
+            notes used to push it below the fold. */}
         <div id="docs" className="scroll-mt-20">
           <DocumentsPanel
             stopId={stop.id}
@@ -345,6 +336,16 @@ export default async function StopPage({ params }: Props) {
                 docDate: d.docDate ? d.docDate.toISOString().slice(0, 10) : null,
               })) as Parameters<typeof DocumentsPanel>[0]["documents"]
             }
+            path={path}
+          />
+        </div>
+
+        {/* Notes */}
+        <div id="notas" className="scroll-mt-20">
+          <NotesPanel
+            stopId={stop.id}
+            slug={stop.slug}
+            notes={stop.notes.map((n) => ({ ...n, createdAt: n.createdAt }))}
             path={path}
           />
         </div>

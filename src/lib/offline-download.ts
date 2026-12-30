@@ -29,3 +29,7 @@ export function precacheOutcome(report: {
   if (failed > 0) return { status: "fatal", failed, total };
   return { status: "ok", gone, bytes };
 }
+
+/** localStorage key with when and how much was downloaded. Logging out clears it
+ *  along with the caches, or /general would keep claiming the trip is saved. */
+export const TRIP_DOWNLOADED_KEY = "andiamo:trip-downloaded";

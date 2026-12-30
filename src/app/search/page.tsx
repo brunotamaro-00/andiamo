@@ -87,7 +87,8 @@ export default async function SearchPage({ searchParams }: Props) {
     <div className="min-h-full bg-canvas">
       <PageHeader subtitle="Buscar" actions={<PersonSwitcher person={viewer} />} />
 
-      <main className="px-4 py-5 max-w-lg mx-auto space-y-6 pb-24">
+      <main className="px-4 py-5 max-w-lg mx-auto space-y-6 pb-tabbar">
+        <h1 className="sr-only">Buscar</h1>
         <div className="animate-fade-in">
           <SearchBox initialQuery={query} />
         </div>

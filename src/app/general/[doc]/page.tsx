@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Globe } from "lucide-react";
 import { getTripDoc, getTripDocs, readDocMarkdown } from "@/lib/guides";
 import { GuideMarkdown } from "@/components/guides/GuideMarkdown";
+import { HashScroller } from "@/components/HashScroller";
 import { PageHeader } from "@/components/PageHeader";
 import { cardClass } from "@/components/ui/Card";
 
@@ -45,6 +46,7 @@ export default async function TripDocPage({ params }: { params: Promise<{ doc: s
       <PageHeader subtitle={found.doc.title} />
 
       <main className="px-4 py-5 max-w-lg mx-auto pb-tabbar">
+        <HashScroller />
         <Link
           href="/general"
           className="inline-flex items-center gap-1.5 -mt-3 mb-1 min-h-[44px] label-text text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick rounded-lg"
@@ -58,9 +60,9 @@ export default async function TripDocPage({ params }: { params: Promise<{ doc: s
             <Globe size={22} strokeWidth={1.5} className="text-brick shrink-0" aria-hidden="true" />
             <div className="min-w-0">
               <p className="text-sm text-ink-2">El viaje</p>
-              <h2 className="font-display uppercase text-2xl leading-tight text-ink">
+              <h1 className="font-display uppercase text-2xl leading-tight text-ink">
                 {found.doc.title}
-              </h2>
+              </h1>
             </div>
           </div>
           <GuideMarkdown markdown={markdown} />

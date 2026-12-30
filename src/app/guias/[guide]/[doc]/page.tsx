@@ -6,6 +6,7 @@ import { getRoutedGuides, getDoc, guideDocs, readDocMarkdown } from "@/lib/guide
 import { demoDocMarkdown } from "@/lib/guides-demo";
 import { IS_DEMO } from "@/lib/demo";
 import { GuideMarkdown } from "@/components/guides/GuideMarkdown";
+import { HashScroller } from "@/components/HashScroller";
 import { PageHeader } from "@/components/PageHeader";
 import { Flag } from "@/components/Flag";
 import { cardClass } from "@/components/ui/Card";
@@ -59,6 +60,7 @@ export default async function GuideDocPage({
       <PageHeader subtitle={found.doc.title} />
 
       <main className="px-4 py-5 max-w-lg mx-auto pb-tabbar">
+        <HashScroller />
         <Link
           href={`/guias/${found.guide.slug}`}
           className="inline-flex items-center gap-1.5 -mt-3 mb-1 min-h-[44px] label-text text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick rounded-lg"
@@ -78,9 +80,9 @@ export default async function GuideDocPage({
                   {found.city.title}
                 </p>
               )}
-              <h2 className="font-display uppercase text-2xl leading-tight text-ink">
+              <h1 className="font-display uppercase text-2xl leading-tight text-ink">
                 {found.doc.title}
-              </h2>
+              </h1>
             </div>
           </div>
           <GuideMarkdown markdown={markdown} />

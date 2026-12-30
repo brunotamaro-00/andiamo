@@ -3,6 +3,7 @@
 import { useState, useSyncExternalStore, useTransition } from "react";
 import { setPerson } from "@/app/actions/person";
 import { PEOPLE, personLabel, type PersonView } from "@/lib/person";
+import { LogoutButton } from "@/components/LogoutButton";
 import { Modal } from "@/components/ui/Modal";
 import { MutationErrorBanner } from "@/components/ui/MutationErrorBanner";
 
@@ -92,7 +93,7 @@ export function PersonSwitcher({ person, promptWhenUnset = false }: Props) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={`Ver gastos de: ${personLabel(person)}. Cambiar`}
+        aria-label={`Ver gastos de: ${personLabel(person)}. Cambiar o salir`}
         className="group flex min-h-[44px] items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
       >
         <span className="rounded-full bg-surface-2 px-3 py-1.5 text-meta font-semibold text-ink transition-colors duration-150 group-hover:bg-border">
@@ -134,6 +135,7 @@ export function PersonSwitcher({ person, promptWhenUnset = false }: Props) {
               );
             })}
           </div>
+          <LogoutButton className="mt-2 w-full" />
         </Modal>
       )}
     </>

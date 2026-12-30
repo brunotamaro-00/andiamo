@@ -9,14 +9,12 @@ import { MutationErrorBanner } from "@/components/ui/MutationErrorBanner";
 import { useToast } from "@/components/ui/Toast";
 import { fetchWithTimeout, TIMEOUT_INTERACTIVE_MS } from "@/lib/fetch-timeout";
 import { haptics } from "@/lib/haptics";
-import { precacheOutcome } from "@/lib/offline-download";
+import { TRIP_DOWNLOADED_KEY, precacheOutcome } from "@/lib/offline-download";
 
 /* "Descargar viaje": warms the service worker caches with every stop/guide
  * page and every uploaded document so the trip is readable in airplane mode.
  * The heavy download (documents included) is manual by design; route freshness
  * while online is handled automatically by the SW's network-first navigation. */
-
-const LS_KEY = "andiamo:trip-downloaded";
 
 /** Give up if the service worker goes this long without reporting progress.
  *  Generous: the pool reports after every single file, so real silence means
@@ -87,7 +85,7 @@ export function DownloadTripButton() {
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(LS_KEY);
+      const raw = localStorage.getItem(TRIP_DOWNLOADED_KEY);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- hydration-safe read of a client-only value
       if (raw) setMeta(JSON.parse(raw) as DownloadedMeta);
     } catch {
@@ -168,7 +166,7 @@ export function DownloadTripButton() {
             gone = outcome.gone;
             const saved: DownloadedMeta = { at: Date.now(), bytes: outcome.bytes };
             try {
-              localStorage.setItem(LS_KEY, JSON.stringify(saved));
+              localStorage.setItem(TRIP_DOWNLOADED_KEY, JSON.stringify(saved));
             } catch {
               /* storage may be full — the cache still succeeded */
             }

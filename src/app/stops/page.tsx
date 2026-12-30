@@ -14,10 +14,11 @@ import { PersonSwitcher } from "@/components/PersonSwitcher";
 import { IS_DEMO } from "@/lib/demo";
 import { TripStartEditor } from "@/components/TripStartEditor";
 import { Badge } from "@/components/ui/Badge";
-import { Check, Search } from "lucide-react";
+import { Check } from "lucide-react";
 import { EmptyState, ListEnd } from "@/components/ui/EmptyState";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import { Flag } from "@/components/Flag";
+import { stopNumbers } from "@/lib/stop-numbers";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Itinerario · Andiamo" };
@@ -55,6 +56,7 @@ export default async function StopsPage() {
   const tripStartFallback = tripStartDate ? dateToStr(tripStartDate) : "";
 
   const visibleStops = stops.filter((s) => !s.isFlexMargin);
+  const numbers = stopNumbers(stops, viewer);
 
   return (
     <div className="min-h-full bg-canvas">
@@ -62,19 +64,10 @@ export default async function StopsPage() {
       <PageHeader
         subtitle="Itinerario"
         actions={
-          <>
-            {/* El login ya no pregunta quién sos, así que la pregunta cae acá:
-                sin cookie `trip_person`, PersonSwitcher abre su modal una vez.
-                La demo entra siempre como Bruno y no pregunta nada. */}
-            <PersonSwitcher person={viewer} promptWhenUnset={!IS_DEMO && viewer === null} />
-            <Link
-              href="/search"
-              aria-label="Buscar en el viaje"
-              className="h-11 w-11 flex items-center justify-center rounded-full text-ink-2 hover:text-ink hover:bg-surface-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
-            >
-              <Search size={17} strokeWidth={1.5} aria-hidden="true" />
-            </Link>
-          </>
+          /* El login ya no pregunta quién sos, así que la pregunta cae acá: sin
+             cookie `trip_person`, PersonSwitcher abre su modal una vez. La demo
+             entra siempre como Bruno y no pregunta nada. */
+          <PersonSwitcher person={viewer} promptWhenUnset={!IS_DEMO && viewer === null} />
         }
       />
       {/* Auto-center the current stop on load (and when the logo links to
@@ -82,6 +75,7 @@ export default async function StopsPage() {
       <HashScroller block="center" fallbackId="current" />
 
       <main className="px-4 py-5 max-w-lg mx-auto pb-tabbar">
+        <h1 className="sr-only">Itinerario</h1>
         {/* Quick stats — one quiet line. The focal point of this screen is the
             current stop, so the numbers don't get a card of their own. */}
         <dl className="mb-4 flex flex-wrap items-baseline gap-x-5 gap-y-1 animate-fade-in">
@@ -183,6 +177,43 @@ export default async function StopsPage() {
               );
             }
 
+            if (isPast && !isCandidate) {
+              // Visited: still its own card, with flag and country, but in one
+              // line — what's ahead gets the room.
+              return (
+                <Link
+                  key={stop.id}
+                  href={`/stops/${stop.slug}`}
+                  style={{ animationDelay: staggerDelay }}
+                  className={[
+                    "flex min-h-[46px] items-center gap-3 px-4 rounded-xl border border-border bg-surface/45",
+                    "transition-all duration-150 animate-fade-in hover:border-border-strong",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick",
+                    "focus-visible:ring-offset-1 focus-visible:ring-offset-canvas",
+                  ].join(" ")}
+                >
+                  <span className="flex w-7 shrink-0 justify-center text-success">
+                    <Check size={16} strokeWidth={2} role="img" aria-label="Visitada" />
+                  </span>
+                  <Flag flag={stop.countryFlag} className="text-lg leading-none shrink-0" />
+                  <span className="flex min-w-0 flex-1 items-baseline gap-2">
+                    <span className="truncate font-display uppercase text-title leading-tight text-ink-2">
+                      {stop.name}
+                    </span>
+                    {/* Gives way first when the name is long. */}
+                    <span className="min-w-0 shrink-[9] truncate text-meta text-ink-3">
+                      {stop.country}
+                    </span>
+                  </span>
+                  {stop.arrivalDate && (
+                    <span className="shrink-0 text-meta text-ink-3">
+                      {formatShortDate(new Date(stop.arrivalDate))}
+                    </span>
+                  )}
+                </Link>
+              );
+            }
+
             return (
               <Link
                 key={stop.id}
@@ -194,26 +225,15 @@ export default async function StopsPage() {
                   "focus-visible:ring-offset-1 focus-visible:ring-offset-canvas",
                   isCandidate
                     ? "bg-surface/60 border-dashed border-border-strong"
-                    : isPast
-                    ? "bg-surface/45 border-border"
                     : "bg-surface border-border hover:border-border-strong card-shadow hover:-translate-y-[1px] motion-reduce:hover:translate-y-0 hover:hover-shadow-ink",
                 ]
                   .filter(Boolean)
                   .join(" ")}
               >
-                {/* Order indicator — past (visited) stops show a check
-                    instead of the number to tell them apart from tentativas */}
-                <div
-                  className={[
-                    "w-7 shrink-0 font-numeral text-sm text-center flex items-center justify-center",
-                    isPast && !isCandidate ? "text-success" : "text-ink-3",
-                  ].join(" ")}
-                >
-                  {isPast && !isCandidate ? (
-                    <Check size={16} strokeWidth={2.5} aria-label="Visitada" />
-                  ) : (
-                    idx + 1
-                  )}
+                {/* Position — a tentativa has none, but keeps the column so
+                    flags and names stay aligned down the list */}
+                <div className="w-7 shrink-0 font-numeral text-sm text-center text-ink-3">
+                  {numbers.get(stop.id)}
                 </div>
 
                 {/* Info */}
@@ -223,7 +243,7 @@ export default async function StopsPage() {
                     <div className="min-w-0">
                       <p
                         className={`truncate font-display uppercase text-title-lg leading-tight ${
-                          isPast || isCandidate ? "text-ink-2" : "text-ink"
+                          isCandidate ? "text-ink-2" : "text-ink"
                         }`}
                       >
                         {stop.name}
@@ -239,7 +259,7 @@ export default async function StopsPage() {
                     <Badge variant="special">Tentativa</Badge>
                   ) : (
                     stop.arrivalDate && (
-                      <p className={isPast ? "" : "font-semibold text-ink-2"}>
+                      <p className="font-semibold text-ink-2">
                         {formatShortDate(new Date(stop.arrivalDate))}
                       </p>
                     )

@@ -7,6 +7,7 @@ import { cardClass } from "@/components/ui/Card";
 import { requireAuth } from "@/lib/auth";
 import { NotesPanel } from "@/components/NotesPanel";
 import { DocumentsPanel } from "@/components/DocumentsPanel";
+import { LogoutButton } from "@/components/LogoutButton";
 import { DownloadTripButton } from "@/components/DownloadTripButton";
 import { PageHeader } from "@/components/PageHeader";
 import { HashScroller } from "@/components/HashScroller";
@@ -36,6 +37,7 @@ export default async function GeneralPage() {
       <PageHeader subtitle="General del viaje" />
 
       <main className="px-4 py-5 max-w-lg mx-auto space-y-4 pb-tabbar">
+        <h1 className="sr-only">General del viaje</h1>
         <HashScroller />
 
         {tripDocs.length > 0 && (
@@ -79,6 +81,8 @@ export default async function GeneralPage() {
         />
 
         <DownloadTripButton />
+
+        <LogoutButton className="w-full" />
       </main>
     </div>
   );

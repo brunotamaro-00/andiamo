@@ -3,15 +3,33 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { Components } from "react-markdown";
 import { Check, HelpCircle } from "lucide-react";
+import { GuideIndex } from "@/components/guides/GuideIndex";
+import { MIN_SECTIONS_FOR_INDEX, guideSections } from "@/lib/guide-sections";
 
 /** Renders guide markdown with the Panini design system.
  *  Corpus quirks handled here:
  *  - URLs wrapped in backticks become tappable links.
  *  - `[?]` task state (non-GFM) renders as a "candidata" check in special. */
 export function GuideMarkdown({ markdown }: { markdown: string }) {
+  const sections = guideSections(markdown);
+  const idByLine = new Map(sections.map((s) => [s.line, s.id]));
   return (
     <div className="space-y-3 text-reading text-ink break-words">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+      {sections.length >= MIN_SECTIONS_FOR_INDEX && <GuideIndex sections={sections} />}
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={{
+          ...components,
+          h2: ({ children, node }) => (
+            <h2
+              id={idByLine.get(node?.position?.start.line ?? -1)}
+              className="scroll-mt-20 font-display uppercase text-xl text-ink pt-5 border-t border-border first:pt-0 first:border-t-0 [hr+&]:pt-0 [hr+&]:border-t-0"
+            >
+              {children}
+            </h2>
+          ),
+        }}
+      >
         {markdown}
       </ReactMarkdown>
     </div>
@@ -78,11 +96,6 @@ function extractMaybeMarker(children: ReactNode): { isMaybe: boolean; children: 
 const components: Components = {
   h1: ({ children }) => (
     <h2 className="font-display uppercase text-2xl text-ink !mt-0">{children}</h2>
-  ),
-  h2: ({ children }) => (
-    <h2 className="font-display uppercase text-xl text-ink pt-5 border-t border-border first:pt-0 first:border-t-0 [hr+&]:pt-0 [hr+&]:border-t-0">
-      {children}
-    </h2>
   ),
   h3: ({ children }) => (
     <h3 className="text-title font-bold text-ink pt-2">

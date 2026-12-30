@@ -137,9 +137,9 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
         <div className="bg-surface rounded-xl border border-border card-shadow p-4 flex items-center gap-3 animate-fade-in">
           <Flag flag={guide.countryFlag} className="text-4xl leading-none" />
           <div className="min-w-0">
-            <h2 className="font-display uppercase text-3xl leading-tight text-ink">
+            <h1 className="font-display uppercase text-3xl leading-tight text-ink">
               {guide.title}
-            </h2>
+            </h1>
             <p className="text-sm text-ink-2">
               {guide.country}
               {guide.guides.length > 0 &&

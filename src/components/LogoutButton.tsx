@@ -1,8 +1,12 @@
 "use client";
 
-import { useTransition } from "react";
+import { useState, useTransition } from "react";
 import { LogOut } from "lucide-react";
 import { logout } from "@/app/actions/auth";
+import { Button } from "@/components/ui/Button";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { fetchWithTimeout, TIMEOUT_INTERACTIVE_MS } from "@/lib/fetch-timeout";
+import { TRIP_DOWNLOADED_KEY } from "@/lib/offline-download";
 
 /** Total budget for the cache wipe. Logging out must never be blocked by the
  *  service worker, and `navigator.serviceWorker.ready` is the trap: it does not
@@ -40,24 +44,71 @@ function clearSwCachesBounded(): Promise<void> {
   ]);
 }
 
-export function LogoutButton() {
+/** Whether the server answers right now. `navigator.onLine` alone is not enough:
+ *  a hotel wifi that doesn't route still reports online. HEAD never goes through
+ *  the service worker's cache. */
+async function serverReachable(): Promise<boolean> {
+  if (!navigator.onLine) return false;
+  try {
+    await fetchWithTimeout("/login", { method: "HEAD", cache: "no-store" }, TIMEOUT_INTERACTIVE_MS);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** "Salir", with its confirmation. Leaving wipes the downloaded trip, so it asks
+ *  first and says so — and without a connection it does nothing at all: the wipe
+ *  would go through and the logout wouldn't, leaving you with an empty app and
+ *  no way to load it again. Lives in the person sheet and in /general, never in
+ *  the header, where it was one stray tap away on every screen. */
+export function LogoutButton({ className }: { className?: string }) {
+  const [asking, setAsking] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
 
-  return (
-    <button
-      type="button"
-      disabled={isPending}
-      onClick={() =>
-        startTransition(async () => {
-          await clearSwCachesBounded();
-          await logout();
-        })
+  const leave = () =>
+    startTransition(async () => {
+      setError(null);
+      if (!(await serverReachable())) {
+        setError("Sin conexión no se puede salir. No se borró nada.");
+        return;
       }
-      aria-label="Salir"
-      title="Salir"
-      className="-mr-2 flex h-11 w-11 items-center justify-center text-ink-2 hover:text-ink transition-colors duration-150 rounded-full hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick disabled:opacity-50"
-    >
-      <LogOut size={18} strokeWidth={1.75} aria-hidden="true" />
-    </button>
+      await clearSwCachesBounded();
+      try {
+        localStorage.removeItem(TRIP_DOWNLOADED_KEY);
+      } catch {
+        /* storage blocked: nothing was saved there either */
+      }
+      await logout();
+    });
+
+  return (
+    <>
+      <Button
+        type="button"
+        variant="ghost"
+        className={className}
+        onClick={() => {
+          setError(null);
+          setAsking(true);
+        }}
+      >
+        <LogOut size={16} strokeWidth={2} aria-hidden="true" />
+        Salir
+      </Button>
+
+      {asking && (
+        <ConfirmDialog
+          title="¿Salir de Andiamo?"
+          message="Se borra el viaje descargado en este dispositivo. Para leerlo sin conexión vas a tener que descargarlo de nuevo."
+          confirmLabel="Salir"
+          busy={isPending}
+          error={error}
+          onConfirm={leave}
+          onClose={() => setAsking(false)}
+        />
+      )}
+    </>
   );
 }
