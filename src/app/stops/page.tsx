@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { getCurrentStopSlug } from "@/lib/current-stop";
-import { todayStr, dateToStr, daysBetween, itineraryNights, tripDayNumber } from "@/lib/trip";
+import { todayStr, dateToStr, daysBetween, isTripOver, itineraryNights, tripDayNumber } from "@/lib/trip";
 import { requireAuth } from "@/lib/auth";
 import { getPerson } from "@/lib/person-server";
 import { countsTowardTripStats, stopVisibleTo } from "@/lib/person";
@@ -48,6 +48,7 @@ export default async function StopsPage() {
     stops.filter((s) => !s.isFlexMargin && !s.isCandidate),
   );
   const today = todayStr();
+  const tripOver = isTripOver(stops, today);
 
   const tripStartValue = tripStartSetting?.value ?? "";
   // Fallback: compute start date from first confirmed stop's arrivalDate
@@ -69,7 +70,7 @@ export default async function StopsPage() {
             <Link
               href="/search"
               aria-label="Buscar en el viaje"
-              className="h-11 w-11 flex items-center justify-center rounded-full text-ink-2 hover:text-ink hover:bg-surface-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+              className="h-11 w-11 flex items-center justify-center rounded-full text-ink-2 hover:text-ink hover:bg-surface-2 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
             >
               <Search size={17} strokeWidth={1.5} aria-hidden="true" />
             </Link>
@@ -138,7 +139,7 @@ export default async function StopsPage() {
                     "block px-4 py-4 rounded-xl border-2 border-gold bg-gold-bg card-shadow",
                     "transition-all duration-150 animate-fade-in",
                     "hover:-translate-y-[1px] motion-reduce:hover:translate-y-0 hover:hover-shadow-ink",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick",
                     "focus-visible:ring-offset-1 focus-visible:ring-offset-canvas",
                   ].join(" ")}
                 >
@@ -147,6 +148,8 @@ export default async function StopsPage() {
                       ? tripDay !== null
                         ? `Estás acá, día ${tripDay} del viaje`
                         : "Estás acá"
+                      : tripOver
+                      ? "Acá terminó el viaje"
                       : "Próxima parada"}
                   </p>
                   <div className="mt-2 flex items-center gap-3">
@@ -187,7 +190,7 @@ export default async function StopsPage() {
                 style={{ animationDelay: staggerDelay }}
                 className={[
                   "flex items-center gap-3 px-4 py-3.5 rounded-xl border transition-all duration-150 animate-fade-in",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick",
                   "focus-visible:ring-offset-1 focus-visible:ring-offset-canvas",
                   isCandidate
                     ? "bg-surface/60 border-dashed border-border-strong"

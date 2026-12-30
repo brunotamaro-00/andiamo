@@ -220,7 +220,7 @@ function NoteRow({
         onClick={onOpen}
         disabled={pending}
         aria-label={`Ver nota "${note.title}"`}
-        className="flex min-h-[60px] min-w-0 flex-1 flex-col justify-center py-3 pl-4 text-left transition-colors hover:bg-surface-2/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick/40 disabled:cursor-default"
+        className="flex min-h-[60px] min-w-0 flex-1 flex-col justify-center py-3 pl-4 text-left transition-colors hover:bg-surface-2/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick disabled:cursor-default"
       >
         <span className="block w-full truncate text-title font-semibold text-ink">{note.title}</span>
         {hasBody && (
@@ -236,7 +236,7 @@ function NoteRow({
         aria-label={note.pinned ? "Quitar pin" : "Fijar arriba"}
         aria-pressed={note.pinned}
         className={`${actionBtn} disabled:opacity-50 hover:bg-surface-2 ${
-          note.pinned ? "text-warning" : "text-ink-faint hover:text-ink-2"
+          note.pinned ? "text-warning" : "text-ink-3 hover:text-ink"
         }`}
       >
         <Pin
@@ -387,7 +387,7 @@ function NoteEditor({
         }}
         aria-label="Título de la nota"
         placeholder="Título"
-        className="w-full bg-transparent text-base font-medium text-ink placeholder:text-ink-faint focus:outline-none"
+        className="w-full bg-transparent text-base font-medium text-ink placeholder:text-ink-3 focus:outline-none"
         autoFocus
       />
       <textarea
@@ -399,7 +399,7 @@ function NoteEditor({
         aria-label="Cuerpo de la nota"
         placeholder="Detalles..."
         rows={Math.min(12, Math.max(3, body.split("\n").length + 1))}
-        className="w-full bg-transparent text-base text-ink-2 placeholder:text-ink-faint focus:outline-none resize-none"
+        className="w-full bg-transparent text-base text-ink-2 placeholder:text-ink-3 focus:outline-none resize-none"
       />
       <div className="flex items-center justify-between pt-1">
         <span className="text-caption text-ink-3 flex items-center gap-1" aria-live="polite">
@@ -489,7 +489,7 @@ function AddNoteModal({
             value="true"
             checked={pinned}
             onChange={(e) => setPinned(e.target.checked)}
-            className="h-5 w-5 rounded border-ink-faint accent-brick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
+            className="h-5 w-5 rounded border-ink-3 accent-brick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
           />
           Fijar arriba
         </label>

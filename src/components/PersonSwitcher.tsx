@@ -93,7 +93,7 @@ export function PersonSwitcher({ person, promptWhenUnset = false }: Props) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`Ver gastos de: ${personLabel(person)}. Cambiar`}
-        className="group flex min-h-[44px] items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+        className="group flex min-h-[44px] items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
       >
         <span className="rounded-full bg-surface-2 px-3 py-1.5 text-meta font-semibold text-ink transition-colors duration-150 group-hover:bg-border">
           {personLabel(person)}
@@ -116,7 +116,7 @@ export function PersonSwitcher({ person, promptWhenUnset = false }: Props) {
                   autoFocus={i === 0}
                   disabled={isPending}
                   onClick={() => choose(opt.value)}
-                  className={`w-full text-left min-h-[56px] px-4 py-3 rounded-2xl transition-colors duration-150 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 ${
+                  className={`w-full text-left min-h-[56px] px-4 py-3 rounded-2xl transition-colors duration-150 disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick ${
                     active
                       ? "bg-brick-bg"
                       : "bg-surface-2 hover:bg-border"

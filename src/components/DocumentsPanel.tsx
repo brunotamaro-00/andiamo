@@ -101,7 +101,7 @@ type DocAction =
   | { type: "update"; doc: Document };
 
 const docActionBtnClass =
-  "flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-surface-2 px-4 py-2 text-title font-semibold text-ink min-h-[50px] transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 disabled:opacity-40";
+  "flex-1 inline-flex items-center justify-center gap-1.5 rounded-full bg-surface-2 px-4 py-2 text-title font-semibold text-ink min-h-[50px] transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick disabled:opacity-40";
 
 /** Downloads an uploaded file to the device. On mobile, prefers the native
  *  share sheet (Save to Files / Photos). Offline cache is automatic via the
@@ -323,7 +323,7 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
                 <button
                   onClick={() => setOpenId(doc.id)}
                   disabled={isTempId(doc.id)}
-                  className="flex min-h-[64px] min-w-0 flex-1 items-center gap-3 py-3 pl-4 text-left transition-colors hover:bg-surface-2/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick/40 disabled:cursor-default"
+                  className="flex min-h-[64px] min-w-0 flex-1 items-center gap-3 py-3 pl-4 text-left transition-colors hover:bg-surface-2/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick disabled:cursor-default"
                   aria-label={`Ver detalle de "${doc.label}"`}
                 >
                   <KindIcon icon={Icon} />

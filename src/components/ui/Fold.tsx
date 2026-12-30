@@ -28,7 +28,7 @@ export function Fold({
         aria-expanded={open}
         aria-controls={id}
         onClick={onToggle}
-        className="flex min-h-[56px] w-full items-center gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+        className="flex min-h-[56px] w-full items-center gap-3 rounded-xl text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
       >
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-semibold text-ink">{label}</span>

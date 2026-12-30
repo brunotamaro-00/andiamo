@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { BookOpen, ChevronRight, FileText } from "lucide-react";
-import { getManifest, guideDocs } from "@/lib/guides";
+import { getManifest, guideSummary } from "@/lib/guides";
 import { PageHeader } from "@/components/PageHeader";
 import { Flag } from "@/components/Flag";
 import { cardClass } from "@/components/ui/Card";
@@ -36,42 +36,22 @@ export default function GuidesIndexPage() {
             {/* One grouped card per country: divided rows instead of a stack of
                 separate cards — same border for every guide, uniform row height. */}
             <div className={`${cardClass} divide-y divide-border`}>
-              {country.guides.map((guide) => {
-                const all = guideDocs(guide);
-                const tripCount =
-                  guide.dayTrips.length +
-                  guide.cities.reduce((n, c) => n + c.dayTrips.length, 0);
-                // One meta line only. Nested guides (Sur de Italia) beat cities
-                // and day trips so the container reads as a group, not a leaf.
-                const extra =
-                  guide.guides.length > 0
-                    ? `, ${guide.guides.length} ${guide.guides.length === 1 ? "guía" : "guías"}`
-                    : guide.cities.length > 0
-                      ? `, ${guide.cities.length} ${guide.cities.length === 1 ? "ciudad" : "ciudades"}`
-                      : tripCount > 0
-                        ? `, ${tripCount} day trips`
-                        : "";
-                const meta =
-                  guide.guides.length > 0 && all.length === 0
-                    ? `${guide.guides.length} ${guide.guides.length === 1 ? "guía" : "guías"}`
-                    : `${all.length} docs${extra}`;
-                return (
-                  <Link
-                    key={guide.slug}
-                    href={`/guias/${guide.slug}`}
-                    className="flex items-center gap-3 min-h-[52px] px-4 py-2.5 transition-colors duration-150 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 focus-visible:ring-inset"
-                  >
-                    <BookOpen size={16} strokeWidth={1.5} className="text-brick shrink-0" aria-hidden="true" />
-                    <span className="flex-1 min-w-0 font-display uppercase text-title-lg leading-tight text-ink truncate">
-                      {guide.title}
-                    </span>
-                    <span className="shrink-0 text-meta font-tabular text-ink-3">
-                      {meta}
-                    </span>
-                    <ChevronRight size={14} strokeWidth={2} className="text-border-strong shrink-0" aria-hidden="true" />
-                  </Link>
-                );
-              })}
+              {country.guides.map((guide) => (
+                <Link
+                  key={guide.slug}
+                  href={`/guias/${guide.slug}`}
+                  className="flex items-center gap-3 min-h-[52px] px-4 py-2.5 transition-colors duration-150 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick focus-visible:ring-inset"
+                >
+                  <BookOpen size={16} strokeWidth={1.5} className="text-brick shrink-0" aria-hidden="true" />
+                  <span className="flex-1 min-w-0 font-display uppercase text-title-lg leading-tight text-ink truncate">
+                    {guide.title}
+                  </span>
+                  <span className="shrink-0 text-meta font-tabular text-ink-3">
+                    {guideSummary(guide)}
+                  </span>
+                  <ChevronRight size={14} strokeWidth={2} className="text-border-strong shrink-0" aria-hidden="true" />
+                </Link>
+              ))}
             </div>
 
             {/* Country-wide docs (Costumbres, Frases útiles) — short titles by
@@ -113,7 +93,7 @@ function DocChip({
   return (
     <Link
       href={href}
-      className={`flex items-center justify-center gap-1.5 min-h-[44px] min-w-0 px-3 rounded-full border border-border bg-surface text-sm font-semibold text-ink-2 transition-colors duration-150 hover:border-border-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 ${
+      className={`flex items-center justify-center gap-1.5 min-h-[44px] min-w-0 px-3 rounded-full border border-border bg-surface text-sm font-semibold text-ink-2 transition-colors duration-150 hover:border-border-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick ${
         wide ? "col-span-2" : ""
       }`}
     >

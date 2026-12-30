@@ -79,7 +79,7 @@ export default async function StopSpendPanel({
             const Icon = categoryIcon(cat.name);
             return (
               <li key={cat.category_id ?? "otros"}>
-                <div className="flex items-baseline justify-between gap-2 mb-1">
+                <div className="flex items-center justify-between gap-2 mb-1">
                   <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink truncate min-w-0">
                     <Icon size={16} strokeWidth={1.75} className="shrink-0 text-gold-ink" aria-hidden="true" />
                     {cat.name ?? "Otros"}
@@ -104,7 +104,7 @@ function SpitwiseLink({ href }: { href: string }) {
       href={href}
       target="_blank"
       rel="noopener"
-      className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-4 text-sm font-semibold text-ink shrink-0 min-h-[44px] transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+      className="inline-flex items-center gap-1.5 rounded-full bg-surface-2 px-4 text-sm font-semibold text-ink shrink-0 min-h-[44px] transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
     >
       Spitwise
       <ExternalLink size={14} strokeWidth={2} aria-hidden="true" />

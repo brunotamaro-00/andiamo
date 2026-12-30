@@ -206,7 +206,7 @@ function AddStopModal({
               setStep("search");
               setResults([]);
             }}
-            className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-3 label-text text-ink-3 transition-colors duration-150 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+            className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-3 label-text text-ink-3 transition-colors duration-150 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
           >
             <RotateCcw size={12} strokeWidth={2} aria-hidden="true" />
             Cambiar
@@ -334,7 +334,7 @@ function AddStopModal({
                 setResults([]);
                 setStep("detail");
               }}
-              className="block w-full min-h-[60px] text-left px-5 py-2.5 hover:bg-surface-2/60 active:bg-surface-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick/40"
+              className="block w-full min-h-[60px] text-left px-5 py-2.5 hover:bg-surface-2/60 active:bg-surface-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick"
             >
               <p className="text-title font-semibold text-ink">
                 {r.name}{r.admin1 ? `, ${r.admin1}` : ""}

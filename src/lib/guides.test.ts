@@ -14,6 +14,7 @@ import {
   guideCityForStop,
   guideDocHref,
   guideDocs,
+  guideSummary,
   guidesForStop,
   searchGuides,
 } from "./guides";
@@ -255,5 +256,36 @@ describe("country sections", () => {
     for (const c of uk) {
       expect(c.countryDocs.map((d) => d.slug)).toEqual(["costumbres", "frases-utiles"]);
     }
+  });
+});
+
+describe("guide names and counts", () => {
+  it("writes names with their accents and keeps the URLs", () => {
+    for (const [slug, title] of [
+      ["paris", "París"],
+      ["napoles", "Nápoles"],
+      ["amsterdam", "Ámsterdam"],
+    ]) {
+      expect(getGuide(slug)?.title).toBe(title);
+    }
+    const names = getManifest().countries.map((c) => `${c.slug}:${c.name}`);
+    expect(names).toContain("paises-bajos:Países Bajos");
+    expect(names).toContain("hungria:Hungría");
+  });
+
+  it("counts day trips apart from the topics", () => {
+    const amsterdam = getGuide("amsterdam")!;
+    expect(guideSummary(amsterdam)).toBe(
+      `${amsterdam.docs.length} temas, ${amsterdam.dayTrips.length} excursiones`
+    );
+  });
+
+  it("gets singulars right and names one qualifier only", () => {
+    const base = { ...getGuide("amsterdam")!, cities: [], guides: [] };
+    const [doc] = base.docs;
+    expect(guideSummary({ ...base, docs: [doc], dayTrips: [doc] })).toBe("1 tema, 1 excursión");
+    expect(guideSummary({ ...base, docs: [doc], dayTrips: [] })).toBe("1 tema");
+    expect(guideSummary(getGuide("sur-de-italia")!)).toMatch(/^\d+ temas, 5 guías$/);
+    expect(guideSummary(getGuide("sicilia")!)).toMatch(/^\d+ temas, 6 ciudades$/);
   });
 });

@@ -9,7 +9,7 @@ export { labelClass };
 
 export const inputClass =
   "block w-full min-h-[50px] bg-surface-2 border border-transparent rounded-xl px-4 py-2.5 text-base text-ink " +
-  "placeholder:text-ink-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 " +
+  "placeholder:text-ink-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-brick " +
   "focus-visible:border-brick focus-visible:bg-surface focus-visible:ring-offset-0 " +
   "aria-invalid:border-danger disabled:opacity-50 transition-colors duration-150";
 

@@ -117,7 +117,7 @@ export default async function LoginPage({ searchParams }: Props) {
                 hay un error que mostrar. `<details>` nativo — la pantalla sigue
                 funcionando sin JS, igual que el resto del login. */}
             <details open={error !== null} className="group animate-slide-up stagger-3">
-              <summary className="flex items-center justify-center gap-1 min-h-[44px] cursor-pointer list-none text-sm font-semibold text-ink-2 hover:text-ink transition-colors duration-150 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 [&::-webkit-details-marker]:hidden">
+              <summary className="flex items-center justify-center gap-1 min-h-[44px] cursor-pointer list-none text-sm font-semibold text-ink-2 hover:text-ink transition-colors duration-150 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick [&::-webkit-details-marker]:hidden">
                 <ChevronRight
                   className="w-3.5 h-3.5 transition-transform duration-150 group-open:rotate-90 motion-reduce:transition-none"
                   aria-hidden="true"

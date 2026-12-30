@@ -60,7 +60,7 @@ export function TripStartEditor({ value, fallbackValue = "" }: Props) {
       <div
         className={[
           "relative flex items-center min-h-[50px] gap-3 rounded-xl border bg-surface px-4 py-2.5 transition-colors duration-150",
-          "focus-within:border-brick focus-within:ring-2 focus-within:ring-brick/40",
+          "focus-within:border-brick focus-within:ring-2 focus-within:ring-brick",
           error ? "border-danger/50" : "border-border hover:border-border-strong",
         ].join(" ")}
       >
@@ -69,7 +69,7 @@ export function TripStartEditor({ value, fallbackValue = "" }: Props) {
         </span>
         <span
           className={`flex-1 truncate text-right text-sm font-semibold ${
-            displayValue ? "text-ink" : "text-ink-faint"
+            displayValue ? "text-ink" : "text-ink-3"
           }`}
           aria-hidden="true"
         >

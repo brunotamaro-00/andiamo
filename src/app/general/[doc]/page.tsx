@@ -47,7 +47,7 @@ export default async function TripDocPage({ params }: { params: Promise<{ doc: s
       <main className="px-4 py-5 max-w-lg mx-auto pb-tabbar">
         <Link
           href="/general"
-          className="inline-flex items-center gap-1.5 -mt-3 mb-1 min-h-[44px] label-text text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 rounded-lg"
+          className="inline-flex items-center gap-1.5 -mt-3 mb-1 min-h-[44px] label-text text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick rounded-lg"
         >
           <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
           <span className="truncate max-w-[16rem]">General</span>

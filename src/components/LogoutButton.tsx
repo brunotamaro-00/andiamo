@@ -55,7 +55,7 @@ export function LogoutButton() {
       }
       aria-label="Salir"
       title="Salir"
-      className="-mr-2 flex h-11 w-11 items-center justify-center text-ink-2 hover:text-ink transition-colors duration-150 rounded-full hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 disabled:opacity-50"
+      className="-mr-2 flex h-11 w-11 items-center justify-center text-ink-2 hover:text-ink transition-colors duration-150 rounded-full hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick disabled:opacity-50"
     >
       <LogOut size={18} strokeWidth={1.75} aria-hidden="true" />
     </button>

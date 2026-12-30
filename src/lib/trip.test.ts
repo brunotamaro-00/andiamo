@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDaysStr, dateToStr, daysBetween, itineraryNights, strToDate, todayStr, tripDayNumber, TRIP_TIMEZONE } from "./trip";
+import { addDaysStr, dateToStr, daysBetween, isTripOver, itineraryNights, strToDate, todayStr, tripDayNumber, TRIP_TIMEZONE } from "./trip";
 
 describe("todayStr", () => {
   it("returns a YYYY-MM-DD string", () => {
@@ -109,5 +109,36 @@ describe("itineraryNights", () => {
 
   it("returns 0 for an empty itinerary", () => {
     expect(itineraryNights([])).toBe(0);
+  });
+});
+
+describe("isTripOver", () => {
+  const stop = (departure: string | null, extra = {}) => ({
+    isCandidate: false,
+    isFlexMargin: false,
+    departureDate: departure ? strToDate(departure) : null,
+    ...extra,
+  });
+  const trip = [stop("2026-11-14"), stop("2026-11-21")];
+
+  it("is false until the last departure, true from that day on", () => {
+    expect(isTripOver(trip, "2026-08-01")).toBe(false);
+    expect(isTripOver(trip, "2026-11-20")).toBe(false);
+    expect(isTripOver(trip, "2026-11-21")).toBe(true);
+    expect(isTripOver(trip, "2026-12-30")).toBe(true);
+  });
+
+  it("ignores tentative and flex stops, which don't extend the trip", () => {
+    const extended = [
+      ...trip,
+      stop("2027-02-01", { isCandidate: true }),
+      stop("2027-02-01", { isFlexMargin: true }),
+    ];
+    expect(isTripOver(extended, "2026-12-30")).toBe(true);
+  });
+
+  it("never ends a trip without dates", () => {
+    expect(isTripOver([], "2026-12-30")).toBe(false);
+    expect(isTripOver([stop(null)], "2026-12-30")).toBe(false);
   });
 });

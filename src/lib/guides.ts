@@ -6,7 +6,7 @@ import type { Guide, GuideCity, GuideCountry, GuideDoc, GuideManifest } from "./
 import { docKind, flattenGuides, isNotasKatia } from "./guide-types";
 
 export type { Guide, GuideCity, GuideCountry, GuideDoc, GuideManifest } from "./guide-types";
-export { docKind, flattenGuides, guideDocs, isNotasKatia } from "./guide-types";
+export { docKind, flattenGuides, guideDocs, guideSummary, isNotasKatia } from "./guide-types";
 
 const source = manifestJson as GuideManifest;
 

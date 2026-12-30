@@ -98,7 +98,7 @@ export function ItineraryPositionPicker({
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={springSheet}
-                className="mx-5 my-2 block w-[calc(100%-2.5rem)] rounded-xl border border-brick bg-brick-bg px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+                className="mx-5 my-2 block w-[calc(100%-2.5rem)] rounded-xl border border-brick bg-brick-bg px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
               >
                 <span className="flex items-baseline gap-2">
                   <Flag flag={moving.countryFlag} className="text-sm" />
@@ -184,7 +184,7 @@ export function PositionField({
       <button
         type="button"
         onClick={onOpen}
-        className="flex min-h-[56px] w-full items-center gap-3 rounded-xl bg-surface-2 px-4 py-2.5 text-left transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+        className="flex min-h-[56px] w-full items-center gap-3 rounded-xl bg-surface-2 px-4 py-2.5 text-left transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
       >
         <span className="min-w-0 flex-1">
           <span className="block truncate text-title font-medium text-ink">

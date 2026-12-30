@@ -54,7 +54,7 @@ export function SearchBox({ initialQuery }: { initialQuery: string }) {
         aria-label="Buscar en el viaje"
         autoFocus
         enterKeyHint="search"
-        className="w-full min-h-[50px] bg-surface border border-border rounded-full pl-11 pr-12 py-2.5 text-base text-ink placeholder:text-ink-3 focus:outline-none focus-visible:border-brick focus-visible:ring-2 focus-visible:ring-brick/40 transition-colors"
+        className="w-full min-h-[50px] bg-surface border border-border rounded-full pl-11 pr-12 py-2.5 text-base text-ink placeholder:text-ink-3 focus:outline-none focus-visible:border-brick focus-visible:ring-2 focus-visible:ring-brick transition-colors"
       />
       {value && (
         <button

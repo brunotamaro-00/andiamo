@@ -99,7 +99,7 @@ export function TabBar() {
                   className={[
                     "relative flex h-12 flex-col items-center justify-center gap-1 rounded-full px-1.5",
                     "text-caption font-semibold leading-none tracking-[-0.01em] transition-colors duration-150",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick/40",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick",
                     active ? "text-brick-ink" : "text-ink-2 hover:text-ink",
                   ].join(" ")}
                 >

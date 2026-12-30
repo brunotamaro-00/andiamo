@@ -32,7 +32,7 @@ export function BrandLink({ children }: { children: ReactNode }) {
       href="/stops#current"
       onClick={handleClick}
       aria-label="Ir al itinerario"
-      className="flex min-h-[44px] min-w-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+      className="flex min-h-[44px] min-w-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
     >
       {children}
     </Link>

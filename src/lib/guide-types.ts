@@ -49,6 +49,31 @@ export function guideDocs(guide: Guide): GuideDoc[] {
   ];
 }
 
+function plural(n: number, one: string, many: string): string {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+/** What a guide holds, in one line for a list row ("8 temas, 2 excursiones").
+ *  Day trips are counted apart, never inside the topics. One qualifier at most:
+ *  nested guides beat cities and those beat day trips, so a container reads as
+ *  a group and not as a leaf. */
+export function guideSummary(guide: Guide): string {
+  const topics = guide.docs.length + guide.cities.reduce((n, c) => n + c.docs.length, 0);
+  const trips =
+    guide.dayTrips.length + guide.cities.reduce((n, c) => n + c.dayTrips.length, 0);
+  const parts = [
+    topics > 0 ? plural(topics, "tema", "temas") : null,
+    guide.guides.length > 0
+      ? plural(guide.guides.length, "guía", "guías")
+      : guide.cities.length > 0
+        ? plural(guide.cities.length, "ciudad", "ciudades")
+        : trips > 0
+          ? plural(trips, "excursión", "excursiones")
+          : null,
+  ];
+  return parts.filter(Boolean).join(", ");
+}
+
 /** Depth-first flatten of a guide tree (container → children). Used wherever
  *  routes, search or export need every guide regardless of nesting. */
 export function flattenGuides(guides: Guide[]): Guide[] {

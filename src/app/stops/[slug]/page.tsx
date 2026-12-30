@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
 import { computeCurrentStopSlug } from "@/lib/current-stop";
-import { todayStr, dateToStr, daysBetween, tripDayNumber } from "@/lib/trip";
+import { todayStr, dateToStr, daysBetween, isTripOver, tripDayNumber } from "@/lib/trip";
 import { requireAuth } from "@/lib/auth";
 import { Suspense } from "react";
 import { NotesPanel } from "@/components/NotesPanel";
@@ -117,32 +117,11 @@ export default async function StopPage({ params }: Props) {
 
   const isActive = slug === currentSlug;
 
-  // UTC-safe trip phase + countdown calculations.
+  // UTC-safe trip end + countdown calculations.
   // All dates from Prisma @db.Date are UTC midnight strings — compare as YYYY-MM-DD.
   const today = todayStr();
-  const allConfirmedForPhase = [
-    { isCandidate: stop.isCandidate, arrivalDate: stop.arrivalDate, departureDate: stop.departureDate },
-    ...allOtherStops,
-  ].filter((s) => !s.isCandidate);
-
-  const firstArrivalStr =
-    allConfirmedForPhase
-      .filter((s) => s.arrivalDate)
-      .map((s) => dateToStr(s.arrivalDate!))
-      .sort()[0] ?? null;
-  const lastDepartureStr =
-    allConfirmedForPhase
-      .filter((s) => s.departureDate)
-      .map((s) => dateToStr(s.departureDate!))
-      .sort()
-      .at(-1) ?? null;
-
-  const tripPhase: "before" | "during" | "after" =
-    firstArrivalStr && today < firstArrivalStr
-      ? "before"
-      : lastDepartureStr && today >= lastDepartureStr
-      ? "after"
-      : "during";
+  // `allOtherStops` still includes this stop (see `otherStops` above).
+  const tripOver = isTripOver(allOtherStops, today);
 
   // Stay window — own dates, or the assumed gap between dated neighbors
   const stayWindow = assumedDateWindow(stop, allStopsRaw);
@@ -177,6 +156,11 @@ export default async function StopPage({ params }: Props) {
       ? Math.max(0, daysBetween(today, dateToStr(stop.departureDate)))
       : null;
 
+  // The last sticker of the album: once the trip is over the final stop stays
+  // gold, and says so instead of announcing itself as the next one.
+  const isFinale = isActive && tripOver;
+  const isGold = isHere || isFinale;
+
   const path = `/stops/${slug}`;
 
   return (
@@ -198,11 +182,11 @@ export default async function StopPage({ params }: Props) {
 
         {/* City header — the hero of this screen. "Estás acá" turns it into the
             gold sticker, the only double border of the app (same treatment as
-            the current-stop card in /stops). */}
+            the current-stop card in /stops), and so does the end of the trip. */}
         <div
           className={[
             "rounded-xl p-4 card-shadow",
-            isHere
+            isGold
               ? "bg-gold-bg border-2 border-gold"
               : isActive
               ? "bg-surface border border-brick-border"
@@ -210,7 +194,9 @@ export default async function StopPage({ params }: Props) {
           ].join(" ")}
         >
           <div className="flex items-center justify-between gap-3">
-            {tripDay !== null ? (
+            {isFinale ? (
+              <p className="label-text text-gold-ink">Acá terminó el viaje</p>
+            ) : tripDay !== null ? (
               <p className={`label-text ${isHere ? "text-gold-ink" : "text-ink-3"}`}>
                 {isHere ? `Estás acá, día ${tripDay} del viaje` : `Día ${tripDay} del viaje`}
               </p>
@@ -226,8 +212,8 @@ export default async function StopPage({ params }: Props) {
                   {daysLeft === 1 ? "Última noche" : `Quedan ${daysLeft} días`}
                 </p>
               )}
-              {isActive && !isHere && tripPhase !== "after" && (
-                <Badge variant="special">Próxima parada</Badge>
+              {isActive && !isGold && (
+                <Badge variant="active">Próxima parada</Badge>
               )}
               {stop.isCandidate && <Badge variant="special">Tentativa</Badge>}
             </div>
@@ -396,7 +382,7 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
     <div className={`${cardClass} p-4 animate-fade-in`}>
       <Link
         href={`/guias/${primary.slug}`}
-        className="flex items-center gap-2 min-h-[44px] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 rounded-lg"
+        className="flex items-center gap-2 min-h-[44px] group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick rounded-lg"
       >
         <BookOpen size={18} strokeWidth={1.75} className="text-brick shrink-0" aria-hidden="true" />
         <span className="flex-1 min-w-0 truncate text-title-lg font-bold text-ink group-hover:text-brick-ink transition-colors duration-150">
@@ -411,7 +397,7 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
       {!city && primary.cities.length > 0 && (
         <Link
           href={`/guias/${primary.slug}`}
-          className="flex items-center gap-2 min-h-[50px] mt-2.5 rounded-xl bg-surface-2 px-4 py-2 transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+          className="flex items-center gap-2 min-h-[50px] mt-2.5 rounded-xl bg-surface-2 px-4 py-2 transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
         >
           <span className="label-text text-ink-3 shrink-0">
             {primary.cities.length} ciudades
@@ -438,7 +424,7 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
             <Link
               key={guide.slug}
               href={`/guias/${guide.slug}`}
-              className="flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 rounded"
+              className="flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick rounded"
             >
               <ChevronRight size={12} strokeWidth={2} aria-hidden="true" />
               También cerca: {guide.title}
@@ -472,7 +458,7 @@ function DocChips({
             key={doc.slug}
             href={`/guias/${guideSlug}/${doc.slug}`}
             title={doc.title}
-            className={`flex items-center justify-center min-w-0 h-11 rounded-full bg-surface-2 px-3 label-text text-ink transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40 ${span}`}
+            className={`flex items-center justify-center min-w-0 h-11 rounded-full bg-surface-2 px-3 label-text text-ink transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick ${span}`}
           >
             <span className="truncate">{doc.title}</span>
           </Link>

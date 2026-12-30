@@ -34,7 +34,7 @@ export function ToggleRow({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-5 w-5 shrink-0 rounded border-ink-faint accent-special focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40"
+        className="mt-0.5 h-5 w-5 shrink-0 rounded border-ink-3 accent-special focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
       />
       <span className="min-w-0">
         <span className={`block text-sm ${checked ? "text-special font-semibold" : "font-medium text-ink"}`}>

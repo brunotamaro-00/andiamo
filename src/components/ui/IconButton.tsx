@@ -35,7 +35,7 @@ export function IconButton({
       className={[
         "inline-flex items-center justify-center w-11 h-11 rounded-full transition-colors duration-150",
         variantClasses[variant ?? (danger ? "danger" : "default")],
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick",
         "focus-visible:ring-offset-1 focus-visible:ring-offset-surface",
         "disabled:opacity-50 disabled:cursor-not-allowed",
         className,

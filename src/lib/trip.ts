@@ -99,3 +99,19 @@ export function tripDayNumber(
   );
   return diff + 1;
 }
+
+/**
+ * Terminó el viaje: hoy es el día de la última salida confirmada, o después.
+ * Las tentativas y los colchones no lo alargan. Sin fechas no hay final.
+ */
+export function isTripOver(
+  stops: { isCandidate: boolean; isFlexMargin: boolean; departureDate: Date | null }[],
+  today: string = todayStr(),
+): boolean {
+  const last = stops
+    .filter((s) => !s.isCandidate && !s.isFlexMargin && s.departureDate)
+    .map((s) => dateToStr(s.departureDate!))
+    .sort()
+    .at(-1);
+  return last !== undefined && today >= last;
+}

@@ -80,7 +80,7 @@ const components: Components = {
     <h2 className="font-display uppercase text-2xl text-ink !mt-0">{children}</h2>
   ),
   h2: ({ children }) => (
-    <h2 className="font-display uppercase text-xl text-ink pt-5 border-t border-border first:pt-0 first:border-t-0">
+    <h2 className="font-display uppercase text-xl text-ink pt-5 border-t border-border first:pt-0 first:border-t-0 [hr+&]:pt-0 [hr+&]:border-t-0">
       {children}
     </h2>
   ),
@@ -114,8 +114,16 @@ const components: Components = {
       {children}
     </pre>
   ),
-  ul: ({ children }) => <ul className="space-y-2 pl-1">{children}</ul>,
-  ol: ({ children }) => <ol className="space-y-2 pl-5 list-decimal">{children}</ol>,
+  // The marker is set on the list and inherited: an item doesn't know whether it
+  // sits in a `ul` or an `ol`, and forcing discs on it erased every number.
+  ul: ({ children }) => <ul className="space-y-2 pl-1 list-disc">{children}</ul>,
+  // `start`: a paragraph between two steps splits the list, and the second half
+  // has to keep counting instead of going back to 1.
+  ol: ({ children, start }) => (
+    <ol start={start} className="space-y-2 pl-5 list-decimal">
+      {children}
+    </ol>
+  ),
   li: ({ children, className }) => {
     // remark-gfm marks task items with this class; the checkbox itself is an
     // <input> child rendered by the `input` mapping below.
@@ -131,7 +139,7 @@ const components: Components = {
         </li>
       );
     }
-    return <li className="ml-3 list-disc marker:text-ink-3">{children}</li>;
+    return <li className="ml-3 marker:text-ink-3">{children}</li>;
   },
   input: ({ type, checked }) =>
     type === "checkbox" ? <TaskCheck state={checked ? "done" : "todo"} /> : null,

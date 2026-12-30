@@ -117,6 +117,17 @@ const COUNTRY_DOC_NAMES: Record<string, string> = {
   readme: "Resumen",
 };
 
+/** Folder names are typed without accents; the app writes them the way the
+ *  itinerary does. Slugs come from `slugify`, which drops accents, so fixing a
+ *  name here never moves a URL. */
+const DISPLAY_NAMES: Record<string, string> = {
+  Paises_Bajos: "Países Bajos",
+  Hungria: "Hungría",
+  Amsterdam: "Ámsterdam",
+  Paris: "París",
+  Napoles: "Nápoles",
+};
+
 const PRETTY_NAMES: Record<string, string> = {
   actividades: "Actividades",
   nightlife: "Nightlife",
@@ -249,7 +260,7 @@ function buildCity(sourceDir: string, guideDestRelDir: string): GuideCity | null
 
   // Never invent content for an empty folder (e.g. a city stub in Itinerary).
   if (docs.length === 0 && dayTrips.length === 0) return null;
-  return { slug: citySlug, title: dirName, docs, dayTrips };
+  return { slug: citySlug, title: DISPLAY_NAMES[dirName] ?? dirName, docs, dayTrips };
 }
 
 function buildGuide(
@@ -277,7 +288,7 @@ function buildGuide(
 
   return {
     slug: guideSlug,
-    title: dirName,
+    title: DISPLAY_NAMES[dirName] ?? dirName,
     country: country.name,
     countryFlag: country.flag,
     docs,
@@ -396,7 +407,7 @@ function main() {
     }
     const parts: CountryPart[] = split ?? [
       {
-        name: rawName.replace(/_/g, " "),
+        name: DISPLAY_NAMES[rawName] ?? rawName.replace(/_/g, " "),
         flag: COUNTRY_FLAGS[rawName],
         guides: cityDirs,
         docs: looseFiles,

@@ -42,7 +42,7 @@ export function SegmentedControl<V extends string>({
             onClick={() => onChange(opt.value)}
             className={[
               "relative flex-1 min-h-[44px] px-3 rounded-full text-sm font-semibold",
-              "transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick/40",
+              "transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick",
               active ? "text-ink" : "text-ink-2 hover:text-ink",
             ].join(" ")}
           >

@@ -28,9 +28,11 @@ export function Flag({
 
   // `.fi` is a 4:3 inline-block sized by font-size, so text-* utilities from the
   // caller (e.g. `text-4xl`) scale it just like the emoji it replaces.
+  // The inset hairline keeps the white of a flag from dissolving into the card
+  // (Poland read as a lone red stripe).
   return (
     <span
-      className={`fi fi-${code} rounded-xs align-[-0.15em] ${className}`}
+      className={`fi fi-${code} rounded-xs inset-ring inset-ring-ink/20 align-[-0.15em] ${className}`}
       role="img"
       aria-hidden="true"
     />
