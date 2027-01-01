@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/Card";
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import { categoryIcon } from "@/lib/categoryIcons";
-import { spitwisePublicUrl, fetchStopSpendDetail } from "@/lib/spitwise";
+import { spitwiseLink, fetchStopSpendDetail } from "@/lib/spitwise";
 import { personLabel } from "@/lib/person";
 import { getPerson } from "@/lib/person-server";
 import { todayStr, dateToStr } from "@/lib/trip";
@@ -30,8 +30,7 @@ export default async function StopSpendPanel({
   const t = messages(lang).spend;
   const person = await getPerson();
   const detail = await fetchStopSpendDetail(slug, person);
-  const spitwiseUrl = spitwisePublicUrl();
-  const cityUrl = spitwiseUrl ? `${spitwiseUrl}/ciudades?c=${encodeURIComponent(slug)}` : null;
+  const cityUrl = spitwiseLink(lang, "/ciudades", { c: slug });
   const isFuture = arrivalDate !== null && todayStr() < dateToStr(arrivalDate);
 
   const empty = !detail || detail.movement_count === 0;

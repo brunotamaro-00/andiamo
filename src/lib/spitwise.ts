@@ -4,6 +4,7 @@
  *  Railway variable is renamed) + TRIP_SHARED_API_KEY. */
 
 import { fetchWithTimeout, TIMEOUT_RENDER_MS } from "./fetch-timeout";
+import type { Lang } from "@/lib/i18n/lang";
 import type { Person } from "@/lib/person";
 
 export type SpendDetailCategory = {
@@ -46,9 +47,11 @@ function env(): { base: string; key: string } | null {
   return { base, key };
 }
 
-/** Public Spitwise URL for deep links ("" when unconfigured — callers hide the link). */
-export function spitwisePublicUrl(): string {
-  return baseUrl();
+/** Link to Spitwise in the language on screen ("" when unconfigured — callers
+ *  hide the link). Without `?lang=` Spitwise would decide on its own, by country. */
+export function spitwiseLink(lang: Lang, path = "/", params: Record<string, string> = {}): string {
+  const base = baseUrl().replace(/\/$/, "");
+  return base && `${base}${path}?${new URLSearchParams({ ...params, lang })}`;
 }
 
 /** `?user=` makes Spitwise return that person's share (half of a shared

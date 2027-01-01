@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { notifyNotesChanged, notifyStopsChanged } from "./spitwise";
+import { notifyNotesChanged, notifyStopsChanged, spitwiseLink } from "./spitwise";
 
 describe("notifyStopsChanged", () => {
   const fetchMock = vi.fn();
@@ -54,5 +54,21 @@ describe("notifyStopsChanged", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(url).toBe("http://spitwise.test/api/v1/andiamo/sync-hook");
     expect(JSON.parse(init.body).event).toBe("notes.changed");
+  });
+});
+
+describe("spitwiseLink", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("opens Spitwise in the language on screen", () => {
+    vi.stubEnv("SPITWISE_URL", "http://spitwise.test");
+    expect(spitwiseLink("en")).toBe("http://spitwise.test/?lang=en");
+    expect(spitwiseLink("es", "/ciudades", { c: "viena" })).toBe("http://spitwise.test/ciudades?c=viena&lang=es");
+  });
+
+  it("is empty when Spitwise is not configured, so the link is hidden", () => {
+    vi.stubEnv("SPITWISE_URL", "");
+    vi.stubEnv("BOTARDO_URL", "");
+    expect(spitwiseLink("en")).toBe("");
   });
 });

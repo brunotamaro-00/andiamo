@@ -1,6 +1,6 @@
 import { FlaskConical } from "lucide-react";
 import { IS_DEMO } from "@/lib/demo";
-import { spitwisePublicUrl } from "@/lib/spitwise";
+import { spitwiseLink } from "@/lib/spitwise";
 import { messages } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n/lang";
 
@@ -14,7 +14,7 @@ export function DemoBanner({ lang }: { lang: Lang }) {
   if (!IS_DEMO) return null;
 
   const t = messages(lang).banners;
-  const spitwise = spitwisePublicUrl();
+  const spitwise = spitwiseLink(lang);
 
   return (
     <div
