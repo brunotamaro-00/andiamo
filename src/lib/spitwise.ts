@@ -4,7 +4,7 @@
  *  Railway variable is renamed) + TRIP_SHARED_API_KEY. */
 
 import { fetchWithTimeout, TIMEOUT_RENDER_MS } from "./fetch-timeout";
-import type { PersonView } from "@/lib/person";
+import type { Person } from "@/lib/person";
 
 export type SpendDetailCategory = {
   category_id: number | null;
@@ -53,18 +53,16 @@ export function spitwisePublicUrl(): string {
 
 /** `?user=` makes Spitwise return that person's share (half of a shared
  *  expense, all of their own private one) and drop the other's private
- *  expenses. Omitted for `null` ("ambos") => household gross totals.
+ *  expenses.
  *  The param is part of the URL, so Next's fetch cache keys each person's
  *  view separately — one is never served the other's cached response. */
-function withUser(params: Record<string, string>, person: PersonView): string {
-  const q = new URLSearchParams(params);
-  if (person) q.set("user", person);
-  return q.toString();
+function withUser(params: Record<string, string>, person: Person): string {
+  return new URLSearchParams({ ...params, user: person }).toString();
 }
 
 export async function fetchStopSpendDetail(
   slug: string,
-  person: PersonView = null,
+  person: Person,
 ): Promise<SpendDetail | null> {
   const cfg = env();
   if (!cfg) return null;

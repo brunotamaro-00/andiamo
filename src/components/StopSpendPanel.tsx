@@ -43,7 +43,7 @@ export default async function StopSpendPanel({
         <div className="flex items-center gap-3">
           <div className="flex-1 min-w-0">
             <p className="text-title-lg font-bold text-ink">
-              {person ? t.titleOf(personLabel(person, lang)) : t.title}
+              {t.titleOf(personLabel(person))}
             </p>
             <p className="text-sm text-ink-2">{t.empty}</p>
           </div>
@@ -60,7 +60,7 @@ export default async function StopSpendPanel({
       <div className="flex items-start gap-3">
         <div className="flex-1 min-w-0">
           <h2 className="text-title-lg font-bold text-ink">
-            {person ? t.titleOf(personLabel(person, lang)) : t.title}
+            {t.titleOf(personLabel(person))}
           </h2>
           <p className="mt-2 font-display uppercase text-3xl leading-none text-ink font-tabular">
             USD <AnimatedNumber value={total} decimals={0} />

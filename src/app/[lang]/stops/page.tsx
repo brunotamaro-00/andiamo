@@ -4,8 +4,8 @@ import { db } from "@/lib/db";
 import { getCurrentStopSlug } from "@/lib/current-stop";
 import { todayStr, dateToStr, daysBetween, isTripOver, itineraryNights, tripDayNumber } from "@/lib/trip";
 import { requireAuth } from "@/lib/auth";
-import { getPerson } from "@/lib/person-server";
-import { countsTowardTripStats, stopVisibleTo } from "@/lib/person";
+import { getViewer } from "@/lib/person-server";
+import { stopVisibleTo } from "@/lib/person";
 import { itinerarySpine } from "@/lib/itinerary-slots";
 import { AddStopButton } from "@/components/AddStopButton";
 import { HashScroller } from "@/components/HashScroller";
@@ -37,31 +37,25 @@ export default async function StopsPage({ params }: Props) {
   await requireAuth();
   const lang = asLang((await params).lang);
   const t = messages(lang).stops;
-  const [storedStops, currentSlug, tripStartSetting, viewer] = await Promise.all([
+  const [storedStops, currentSlug, tripStartSetting, { person: viewer, chosen }] = await Promise.all([
     db.stop.findMany({ orderBy: { order: "asc" } }),
     getCurrentStopSlug(),
     db.setting.findUnique({ where: { key: "tripStartDate" } }),
-    getPerson(),
+    getViewer(),
   ]);
 
   const allStops = storedStops.map((s) => localizeStop(s, lang));
 
   // Person-scoped stops swap per viewer (Pititas for Katia in place of the
-  // Portugal leg); "Ambos" (null) sees the full household superset.
+  // Portugal leg).
   const stops = allStops.filter((s) => stopVisibleTo(s, viewer));
 
-  // Paradas/Países: isLocal (Pititas) counts only in a person view — it's their
-  // swap replacement. Ambos keeps the spine so Portugal + Pititas don't both
-  // inflate the parada count.
-  const realStops = stops.filter((s) => countsTowardTripStats(s, viewer));
-  const confirmedWithDates = realStops.filter((s) => !s.isFlexMargin && !s.isCandidate);
+  // Pititas (isLocal) counts like any other stop: for Katia it stands in for the
+  // Portugal leg, which she doesn't see.
+  const confirmedWithDates = stops.filter((s) => !s.isFlexMargin && !s.isCandidate);
   const tripStartDate = confirmedWithDates.find((s) => s.arrivalDate)?.arrivalDate ?? null;
-  // Noches: include every visible dated stop (isLocal too). Katia needs Pititas
-  // or she loses 8 nights; Ambos sees both legs and itineraryNights dedups the
-  // overlap. Same definition as Spitwise's itinerary_dates.
-  const tripNights = itineraryNights(
-    stops.filter((s) => !s.isFlexMargin && !s.isCandidate),
-  );
+  // Same definition as Spitwise's itinerary_dates.
+  const tripNights = itineraryNights(confirmedWithDates);
   const today = todayStr();
   const tripOver = isTripOver(stops, today);
 
@@ -70,7 +64,7 @@ export default async function StopsPage({ params }: Props) {
   const tripStartFallback = tripStartDate ? dateToStr(tripStartDate) : "";
 
   const visibleStops = stops.filter((s) => !s.isFlexMargin);
-  const numbers = stopNumbers(stops, viewer);
+  const numbers = stopNumbers(stops);
 
   return (
     <div className="min-h-full bg-canvas">
@@ -81,7 +75,7 @@ export default async function StopsPage({ params }: Props) {
           /* El login ya no pregunta quién sos, así que la pregunta cae acá: sin
              cookie `trip_person`, PersonSwitcher abre su modal una vez. La demo
              entra siempre como Bruno y no pregunta nada. */
-          <PersonSwitcher person={viewer} promptWhenUnset={!IS_DEMO && viewer === null} />
+          <PersonSwitcher person={viewer} promptWhenUnset={!IS_DEMO && !chosen} />
         }
       />
       {/* Auto-center the current stop on load (and when the logo links to
@@ -99,7 +93,7 @@ export default async function StopsPage({ params }: Props) {
           <Stat label={t.statNights} value={tripNights > 0 ? tripNights.toString() : "—"} />
           <Stat
             label={t.statCountries}
-            value={[...new Set(realStops.map((s) => s.country).filter(Boolean))].length.toString()}
+            value={[...new Set(stops.map((s) => s.country).filter(Boolean))].length.toString()}
           />
         </dl>
 

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
-import { COUNTRY_HEADER, LANG_COOKIE, LANG_MAX_AGE, pickLang, splitLang } from "@/lib/i18n/lang";
+import { COUNTRY_HEADER, LANG_COOKIE, LANG_MAX_AGE, isLang, pickLang, splitLang } from "@/lib/i18n/lang";
 import { SESSION_COOKIE_NAME, isValidToken } from "@/lib/session";
 
 // /sw.js must be public: browsers refuse to register a service worker whose
@@ -34,14 +34,18 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
-  // `/en` and `/es` are links to share, not pages: they pick the language, as
-  // the switch does, and continue to the same URL without the prefix.
+  // `/en/...` and `?lang=en` (the form Spitwise uses) are links to share, not
+  // pages: they pick the language, as the switch does, and continue to the same
+  // URL without it.
   const prefixed = splitLang(pathname);
-  if (prefixed.lang) {
+  const fromQuery = request.nextUrl.searchParams.get("lang");
+  const picked = prefixed.lang ?? (isLang(fromQuery) ? fromQuery : null);
+  if (picked && !pathname.startsWith("/api/")) {
     const url = request.nextUrl.clone();
     url.pathname = prefixed.path;
+    url.searchParams.delete("lang");
     const response = NextResponse.redirect(url);
-    response.cookies.set(LANG_COOKIE, prefixed.lang, {
+    response.cookies.set(LANG_COOKIE, picked, {
       path: "/",
       maxAge: LANG_MAX_AGE,
       sameSite: "lax",

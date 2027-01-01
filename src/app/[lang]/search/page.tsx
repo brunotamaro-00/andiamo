@@ -106,7 +106,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
     .filter((d) => shows(d.label));
 
   // Person-scoped stops (and their notes/docs) only surface for their
-  // owner; general (stopless) notes/docs always show. "Ambos" sees everything.
+  // owner; general (stopless) notes/docs always show.
   const stops = stopHits.filter((s) => stopVisibleTo(s, viewer));
   const notes = noteHits.filter((n) => !n.stop || stopVisibleTo(n.stop, viewer));
   const documents = docHits.filter((d) => !d.stop || stopVisibleTo(d.stop, viewer));

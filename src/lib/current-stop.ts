@@ -1,6 +1,6 @@
 import { db } from "./db";
 import { todayStr, dateToStr, tripDayNumber } from "./trip";
-import { stopVisibleTo, type PersonView } from "./person";
+import { DEFAULT_PERSON, stopVisibleTo, type Person } from "./person";
 import { getPerson } from "./person-server";
 
 export interface CurrentStopInput {
@@ -26,10 +26,10 @@ export function computeCurrentStopSlug(
   allStops: CurrentStopInput[],
   overrideId: string | null,
   today: string = todayStr(),
-  viewer: PersonView = null,
+  viewer: Person = DEFAULT_PERSON,
 ): string | null {
   // Person-scoped stops swap per viewer: during the Portugal leg the current
-  // stop is Pititas for Katia and Lisboa/Porto for Bruno. "Ambos" sees all.
+  // stop is Pititas for Katia and Lisboa/Porto for Bruno.
   const visible = allStops.filter((s) => stopVisibleTo(s, viewer));
 
   if (overrideId) {

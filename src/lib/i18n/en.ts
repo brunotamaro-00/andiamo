@@ -208,16 +208,14 @@ export const en: Messages = {
   },
 
   person: {
-    both: "Both",
     trigger: (who) => `Showing spending for: ${who}. Switch or log out`,
     title: "Who's viewing?",
     body: "This only changes whose spending you see. The rest of the trip looks the same for both.",
     hintOne: "Half of the shared expenses, plus their own",
-    hintBoth: "Everything spent on the trip, not split",
+    switchError: "Couldn't switch. Please try again.",
   },
 
   spend: {
-    title: "Spending",
     titleOf: (who) => `${who}'s spending`,
     empty: "Nothing spent yet",
     perDay: (usd, days) => `≈ USD ${usd} a day over ${count(days, "day", "days")}`,

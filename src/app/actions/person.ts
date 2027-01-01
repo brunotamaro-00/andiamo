@@ -13,20 +13,16 @@ import { requestLang } from "@/lib/i18n/server";
 export async function setPerson(value: string): Promise<{ error: string } | void> {
   await requireAuth();
 
-  const cookieStore = await cookies();
-  if (value === "ambos") {
-    cookieStore.delete(PERSON_COOKIE_NAME);
-  } else if (isPerson(value)) {
-    cookieStore.set(PERSON_COOKIE_NAME, value, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      maxAge: PERSON_MAX_AGE,
-      path: "/",
-    });
-  } else {
+  if (!isPerson(value)) {
     return { error: messages(await requestLang()).errors.invalidPerson };
   }
+  (await cookies()).set(PERSON_COOKIE_NAME, value, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "lax",
+    maxAge: PERSON_MAX_AGE,
+    path: "/",
+  });
 
   // Spend surface: every stop detail panel reflects the new person view.
   revalidateApp("/stops/[slug]", "page");

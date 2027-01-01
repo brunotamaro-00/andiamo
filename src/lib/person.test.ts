@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { countsTowardTripStats, isPerson, personLabel, stopVisibleTo, PEOPLE } from "./person";
+import { DEFAULT_PERSON, isPerson, personLabel, stopVisibleTo, PEOPLE } from "./person";
 
 describe("isPerson", () => {
   it("accepts the two trip people", () => {
@@ -20,10 +20,6 @@ describe("personLabel", () => {
     expect(personLabel("bruno")).toBe("Bruno");
     expect(personLabel("katia")).toBe("Katia");
   });
-
-  it("calls the household view Ambos", () => {
-    expect(personLabel(null)).toBe("Ambos");
-  });
 });
 
 describe("stopVisibleTo", () => {
@@ -32,7 +28,7 @@ describe("stopVisibleTo", () => {
   const katias = { ownerPerson: "katia" }; // e.g. Pititas
 
   it("shows shared stops to everyone", () => {
-    for (const viewer of ["bruno", "katia", null] as const) {
+    for (const viewer of PEOPLE) {
       expect(stopVisibleTo(shared, viewer)).toBe(true);
     }
   });
@@ -43,26 +39,8 @@ describe("stopVisibleTo", () => {
     expect(stopVisibleTo(katias, "katia")).toBe(true);
     expect(stopVisibleTo(katias, "bruno")).toBe(false);
   });
-
-  it("shows every stop to the Ambos household view", () => {
-    expect(stopVisibleTo(brunos, null)).toBe(true);
-    expect(stopVisibleTo(katias, null)).toBe(true);
-  });
 });
 
-describe("countsTowardTripStats", () => {
-  const spine = { isLocal: false };
-  const pititas = { isLocal: true };
-
-  it("always counts spine stops", () => {
-    for (const viewer of ["bruno", "katia", null] as const) {
-      expect(countsTowardTripStats(spine, viewer)).toBe(true);
-    }
-  });
-
-  it("counts isLocal only for a person view (swap replacement)", () => {
-    expect(countsTowardTripStats(pititas, "katia")).toBe(true);
-    expect(countsTowardTripStats(pititas, "bruno")).toBe(true);
-    expect(countsTowardTripStats(pititas, null)).toBe(false);
-  });
+it("sin elegir se ve como una persona real, no como una vista combinada", () => {
+  expect(isPerson(DEFAULT_PERSON)).toBe(true);
 });

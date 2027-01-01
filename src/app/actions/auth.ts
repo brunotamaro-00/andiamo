@@ -6,7 +6,7 @@ import { IS_DEMO } from "@/lib/demo";
 import { isValidLoginPassword } from "@/lib/login-passwords";
 import { FAILURE_DELAY_MS, clearFailures, isThrottled, recordFailure } from "@/lib/login-throttle";
 import { SESSION_COOKIE_NAME, SESSION_MAX_AGE, getExpectedToken } from "@/lib/session";
-import { DEMO_PERSON, PERSON_COOKIE_NAME, PERSON_MAX_AGE } from "@/lib/person";
+import { DEFAULT_PERSON, PERSON_COOKIE_NAME, PERSON_MAX_AGE } from "@/lib/person";
 
 /** Error codes the login page renders as copy — never echo back what was typed. */
 export type LoginError = "password" | "empty" | "throttled";
@@ -63,7 +63,7 @@ export async function login(formData: FormData) {
   // La demo no pregunta nunca: quien llega desde el CV no sabe quiénes somos, y
   // esa elección sería el único obstáculo entre él y la app.
   if (IS_DEMO) {
-    cookieStore.set(PERSON_COOKIE_NAME, DEMO_PERSON, {
+    cookieStore.set(PERSON_COOKIE_NAME, DEFAULT_PERSON, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",

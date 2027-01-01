@@ -123,8 +123,6 @@ describe("computeCurrentStopSlug", () => {
     ];
     expect(computeCurrentStopSlug(stops, null, "2026-06-03", "bruno")).toBe("porto");
     expect(computeCurrentStopSlug(stops, null, "2026-06-03", "katia")).toBe("pititas");
-    // "Ambos" sees all → first by order wins.
-    expect(computeCurrentStopSlug(stops, null, "2026-06-03", null)).toBe("porto");
   });
 
   it("ignores an override pointing at a stop the viewer can't see", () => {

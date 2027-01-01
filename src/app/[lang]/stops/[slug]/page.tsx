@@ -17,7 +17,7 @@ import { HashScroller } from "@/components/HashScroller";
 import { CurrentStopSync } from "@/components/CurrentStopContext";
 import { PageHeader } from "@/components/PageHeader";
 import { PersonSwitcher } from "@/components/PersonSwitcher";
-import { getPerson } from "@/lib/person-server";
+import { getViewer } from "@/lib/person-server";
 import { IS_DEMO } from "@/lib/demo";
 import { stopVisibleTo } from "@/lib/person";
 import { tentativeSunTimes } from "@/lib/sun";
@@ -55,7 +55,7 @@ export default async function StopPage({ params }: Props) {
 
   // All three queries are independent and run concurrently. The stop list is
   // fetched once and shared by the current-stop, trip-day, and nav derivations.
-  const [storedStop, storedStops, currentOverride, tripStartSetting, viewer] = await Promise.all([
+  const [storedStop, storedStops, currentOverride, tripStartSetting, { person: viewer, chosen }] = await Promise.all([
     db.stop.findUnique({
       where: { slug },
       include: {
@@ -82,7 +82,7 @@ export default async function StopPage({ params }: Props) {
     }),
     db.setting.findUnique({ where: { key: "manualCurrentStopId" } }),
     db.setting.findUnique({ where: { key: "tripStartDate" } }),
-    getPerson(),
+    getViewer(),
   ]);
 
   if (!storedStop) notFound();
@@ -90,9 +90,9 @@ export default async function StopPage({ params }: Props) {
   const allStopsRaw = storedStops.map((s) => localizeStop(s, lang));
   // Keeps the URL consistent with the list for the current view (Bruno →
   // /stops/pititas 404s, Katia → /stops/lisboa 404s). NOT a privacy boundary:
-  // person is a view preference (see lib/person.ts), PersonSwitcher flips to
-  // "Ambos" freely, both people share one session token, and the mutations
-  // don't check stopVisibleTo at all. Don't rely on this to hide anything.
+  // person is a view preference (see lib/person.ts), PersonSwitcher
+  // flips it freely, both people share one session token, and the mutations don't
+  // check stopVisibleTo at all. Don't rely on this to hide anything.
   if (!stopVisibleTo(stop, viewer)) notFound();
 
   const currentSlug = computeCurrentStopSlug(
@@ -178,7 +178,7 @@ export default async function StopPage({ params }: Props) {
       <PageHeader
         subtitle={stop.name}
         actions={
-          <PersonSwitcher person={viewer} promptWhenUnset={!IS_DEMO && viewer === null} />
+          <PersonSwitcher person={viewer} promptWhenUnset={!IS_DEMO && !chosen} />
         }
       />
 

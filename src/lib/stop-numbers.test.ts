@@ -5,7 +5,6 @@ const stop = (id: string, extra = {}) => ({
   id,
   isCandidate: false,
   isFlexMargin: false,
-  isLocal: false,
   ...extra,
 });
 
@@ -18,13 +17,6 @@ describe("stopNumbers", () => {
       stop("flex", { isFlexMargin: true }),
       stop("c"),
     ];
-    expect([...stopNumbers(stops, null)]).toEqual([["a", 1], ["b", 2], ["c", 3]]);
-  });
-
-  it("counts the pseudo-city only in a person view, like the header does", () => {
-    const stops = [stop("a"), stop("pititas", { isLocal: true }), stop("b")];
-    expect(stopNumbers(stops, "katia").get("b")).toBe(3);
-    expect(stopNumbers(stops, null).get("b")).toBe(2);
-    expect(stopNumbers(stops, null).has("pititas")).toBe(false);
+    expect([...stopNumbers(stops)]).toEqual([["a", 1], ["b", 2], ["c", 3]]);
   });
 });

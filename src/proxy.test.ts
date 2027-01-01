@@ -41,6 +41,15 @@ describe("proxy: idioma", () => {
     expect(visit("/en").location).toBe("/");
   });
 
+  it("?lang= hace lo mismo que el prefijo, como en Spitwise", () => {
+    const { location, res } = visit("/stops?lang=en&x=1", { country: "AR" });
+    expect(location).toBe("/stops?x=1");
+    expect(res.cookies.get("andiamo_lang")?.value).toBe("en");
+    expect(visit("/stops?lang=fr", { country: "AR" }).rewrite).toBe("/es/stops?lang=fr");
+    // El buscador de ciudades manda su propio `lang`: es una API, no un link.
+    expect(visit("/api/geocode?q=roma&lang=en", { country: "AR" }).location).toBeNull();
+  });
+
   it("no toca la API ni los archivos", () => {
     for (const path of ["/api/offline/manifest", "/demo/voucher-demo.pdf", "/sw.js", "/offline.html"]) {
       expect(visit(path, { country: "US" })).toMatchObject({ rewrite: null, location: null });

@@ -190,16 +190,14 @@ export const es = {
   },
 
   person: {
-    both: "Ambos",
     trigger: (who: string) => `Ver gastos de: ${who}. Cambiar o salir`,
     title: "¿Quién sos?",
     body: "Define de quién son los gastos que ves. El resto del viaje es igual para los dos.",
     hintOne: "Su mitad de los gastos compartidos y sus gastos propios",
-    hintBoth: "Todos los gastos del viaje, sin dividir",
+    switchError: "No se pudo cambiar. Probá de nuevo.",
   },
 
   spend: {
-    title: "Gastos",
     titleOf: (who: string) => `Gastos de ${who}`,
     empty: "Sin gastos todavía",
     perDay: (usd: number, days: number) =>

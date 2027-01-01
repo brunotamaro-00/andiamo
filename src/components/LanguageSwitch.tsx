@@ -8,8 +8,9 @@ import { useToast } from "@/components/ui/Toast";
 import { switchLang } from "@/lib/i18n/switch-lang";
 
 /** Cambia entre español e inglés. El país ya eligió uno al entrar; esto es para
- *  quien prefiere el otro. Vive en /login y al pie de /general. */
-export function LanguageSwitch({ className }: { className?: string }) {
+ *  quien prefiere el otro. Vive en /login, en la hoja de persona (como en
+ *  Spitwise) y al pie de /general, que no tiene esa hoja. */
+export function LanguageSwitch({ className, disabled }: { className?: string; disabled?: boolean }) {
   const lang = useLang();
   const t = useT();
   const { toast } = useToast();
@@ -26,7 +27,7 @@ export function LanguageSwitch({ className }: { className?: string }) {
   }
 
   return (
-    <Button type="button" variant="ghost" className={className} onClick={handleClick} disabled={busy}>
+    <Button type="button" variant="ghost" className={className} onClick={handleClick} disabled={busy || disabled}>
       <Languages size={16} aria-hidden="true" />
       <span lang={other}>{t.language.switchTo}</span>
     </Button>
