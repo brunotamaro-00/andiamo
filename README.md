@@ -10,6 +10,7 @@ Guía de viaje PWA para un recorrido de unas 30 paradas por Europa (agosto a nov
 - Cada ciudad con sus documentos, notas, guía, clima, sol y gastos (en vivo desde Spitwise)
 - Guías por país y ciudad, y búsqueda en todo el viaje
 - Descarga completa del viaje para leerlo sin conexión
+- En español e inglés según el país de quien entra. Para compartirla en un idioma fijo: [demo.andiamo.lat/en](https://demo.andiamo.lat/en) o [/es](https://demo.andiamo.lat/es)
 
 ## Stack
 

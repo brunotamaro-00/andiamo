@@ -10,6 +10,8 @@ import { useToast } from "@/components/ui/Toast";
 import { fetchWithTimeout, TIMEOUT_INTERACTIVE_MS } from "@/lib/fetch-timeout";
 import { haptics } from "@/lib/haptics";
 import { TRIP_DOWNLOADED_KEY, precacheOutcome } from "@/lib/offline-download";
+import { useT } from "@/components/LanguageProvider";
+import type { Messages } from "@/lib/i18n";
 
 /* "Descargar viaje": warms the service worker caches with every stop/guide
  * page and every uploaded document so the trip is readable in airplane mode.
@@ -49,14 +51,14 @@ function formatBytes(bytes: number): string {
   return `${Math.round(bytes / 1024)} KB`;
 }
 
-function formatSince(at: number): string {
+function formatSince(at: number, since: Messages["download"]["since"]): string {
   const mins = Math.round((Date.now() - at) / 60000);
-  if (mins < 1) return "recién";
-  if (mins < 60) return `hace ${mins} min`;
+  if (mins < 1) return since.now;
+  if (mins < 60) return since.minutes(mins);
   const hours = Math.round(mins / 60);
-  if (hours < 24) return `hace ${hours} h`;
+  if (hours < 24) return since.hours(hours);
   const days = Math.round(hours / 24);
-  return `hace ${days} d`;
+  return since.days(days);
 }
 
 /** How long to wait for a service worker that is still installing. `ready` never
@@ -77,6 +79,7 @@ async function getController(): Promise<ServiceWorker | null> {
 }
 
 export function DownloadTripButton() {
+  const t = useT();
   const { toast } = useToast();
   const [status, setStatus] = useState<"idle" | "downloading">("idle");
   const [progress, setProgress] = useState<Progress | null>(null);
@@ -99,7 +102,7 @@ export function DownloadTripButton() {
 
     const controller = await getController();
     if (!controller) {
-      setError("El modo offline todavía no está listo. Recargá la app e intentá de nuevo.");
+      setError(t.download.notReady);
       return;
     }
 
@@ -182,17 +185,17 @@ export function DownloadTripButton() {
       haptics.success();
       toast(
         gone > 0
-          ? `Viaje descargado, ${gone} ${gone === 1 ? "archivo ya no existe" : "archivos ya no existen"}`
-          : "Viaje descargado para offline",
+          ? t.download.doneWithGone(gone)
+          : t.download.done,
       );
     } catch (e) {
       haptics.error();
       setError(
         e instanceof PartialDownloadError
-          ? `Quedaron ${e.failed} de ${e.total} sin guardar (puede ser falta de espacio). Liberá espacio e intentá de nuevo.`
+          ? t.download.partial(e.failed, e.total)
           : e instanceof Error && e.message === "stalled"
-            ? "La descarga se quedó sin respuesta. Recargá la app e intentá de nuevo."
-            : "No se pudo descargar todo. Revisá la conexión e intentá de nuevo.",
+            ? t.download.stalled
+            : t.download.failed,
       );
     } finally {
       setStatus("idle");
@@ -205,18 +208,18 @@ export function DownloadTripButton() {
 
   return (
     <Card>
-      <SectionHeader title="Sin conexión" className="" />
+      <SectionHeader title={t.download.title} className="" />
 
       <MutationErrorBanner message={error} />
 
       <p className="text-sm text-ink-2">
-        Descargá paradas, guías y documentos para leerlos sin conexión (en avión o sin datos).
+        {t.download.body}
       </p>
 
       {meta && !downloading && (
         <p className="mt-2 flex items-center gap-1.5 label-text text-success">
           <Check size={14} aria-hidden="true" />
-          Descargado {formatSince(meta.at)}, {formatBytes(meta.bytes)}
+          {t.download.downloadedAt(formatSince(meta.at, t.download.since), formatBytes(meta.bytes))}
         </p>
       )}
 
@@ -224,7 +227,7 @@ export function DownloadTripButton() {
         <div className="mt-3" aria-live="polite">
           <div className="mb-1 flex items-center justify-between text-caption text-ink-3">
             <span>
-              Descargando {progress.done}/{progress.total || "…"}
+              {t.download.progress(progress.done, progress.total || "…")}
             </span>
             <span>{formatBytes(progress.bytes)}</span>
           </div>
@@ -242,12 +245,12 @@ export function DownloadTripButton() {
           {downloading ? (
             <>
               <Loader2 size={16} className="animate-spin" aria-hidden="true" />
-              Descargando…
+              {t.download.downloading}
             </>
           ) : (
             <>
               <CloudDownload size={16} aria-hidden="true" />
-              {meta ? "Actualizar descarga" : "Descargar viaje"}
+              {meta ? t.download.update : t.download.start}
             </>
           )}
         </Button>
@@ -255,7 +258,7 @@ export function DownloadTripButton() {
 
       <p className="mt-3 flex items-center gap-1.5 text-caption text-ink-3">
         <WifiOff size={14} className="shrink-0" aria-hidden="true" />
-        Sin conexión solo se puede leer. Para editar necesitás internet.
+        {t.download.readOnly}
       </p>
     </Card>
   );

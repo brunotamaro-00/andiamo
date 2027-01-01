@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
-import { BRAND_NAME, BRAND_TAGLINE } from "@/lib/brand";
+import { BRAND_NAME } from "@/lib/brand";
+import { messages } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n/lang";
 
 // Warm cream — used for the splash-screen background (branding).
 const CREAM = "#F3ECD8";
@@ -7,12 +9,18 @@ const CREAM = "#F3ECD8";
 // Matches the white sticky header so the PWA status-bar strip has no seam.
 const THEME = "#FFFFFF";
 
+/** La versión en inglés la sirve `manifest-en.webmanifest/route.ts`. Son dos URLs
+ *  y no una que lea la cookie porque el navegador pide el manifest sin ella. */
 export default function manifest(): MetadataRoute.Manifest {
+  return manifestFor("es");
+}
+
+export function manifestFor(lang: Lang): MetadataRoute.Manifest {
   return {
     name: BRAND_NAME,
     short_name: BRAND_NAME,
-    description: BRAND_TAGLINE,
-    lang: "es",
+    description: messages(lang).brand.tagline,
+    lang,
     start_url: "/",
     scope: "/",
     display: "standalone",

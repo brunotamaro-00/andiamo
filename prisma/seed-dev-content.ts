@@ -1,6 +1,9 @@
 /**
  * Contenido dummy por parada para seed-dev — tips y docs coherentes con
  * Itinerary (actividades / transporte / costumbres). No son bookings reales.
+ *
+ * Cada texto tiene su versión en inglés en `seed-dev-content.en.ts`, en el mismo
+ * orden: si tocás uno, tocá el otro.
  */
 import type { DocumentKind } from "../src/generated/prisma/client";
 
@@ -8,6 +11,70 @@ export type DummyNote = { title: string; body: string; pinned?: boolean };
 export type DummyDoc = { label: string; kind: DocumentKind; note: string };
 
 export type StopDummy = { notes: DummyNote[]; docs: DummyDoc[] };
+
+/** Notas y documentos del viaje entero (sin parada). Nada de un solo país: eso
+ *  va en la parada. `docDate` es la fecha literal del itinerario; el seed la
+ *  corre junto con las paradas. */
+export const GLOBAL_DUMMY: {
+  notes: DummyNote[];
+  docs: (DummyDoc & { docDate?: string })[];
+} = {
+  docs: [
+    {
+      label: "Vuelo ida BUE → LHR",
+      kind: "flight",
+      note: "Smiles · ~USD 484 pp · 4→5 ago",
+      docDate: "2026-08-05",
+    },
+    {
+      label: "Seguro PAX Assistance Long Stay",
+      kind: "insurance",
+      note: "BASIC 4 meses · USD 350 pp · COMPRADO",
+    },
+    {
+      label: "Eurail Pass Global",
+      kind: "train",
+      note: "Activar en ventana correcta — ver EURAIL.md",
+    },
+    {
+      label: "Vuelo regreso MAD → BUE",
+      kind: "flight",
+      note: "Plus Ultra · USD 473 pp · 21 nov",
+      docDate: "2026-11-21",
+    },
+  ],
+  notes: [
+    {
+      title: "UK ETA",
+      body: "Ambos necesitan UK ETA (~£16 pp). Solo irlandeses exentos. Pedir antes del tramo UK.",
+      pinned: true,
+    },
+    {
+      title: "Días en Schengen",
+      body: "89 días de los 90 permitidos, desde Ámsterdam hasta el final del viaje.",
+      pinned: true,
+    },
+    {
+      title: "Monedas no-Euro",
+      body:
+        "CHF (Suiza) · CZK (Chequia) · PLN (Polonia) · HUF (Hungría). " +
+        "En Hungría: cajero OTP Bank, nunca Euronet. Cambiar poco y pagar contactless cuando se pueda.",
+      pinned: true,
+    },
+    {
+      title: "Eurail / trenes",
+      body:
+        "Activar el pass en la ventana correcta. Reservas obligatorias en Eurostar, algunos TGV e Italo. " +
+        "En Italia preferir tren a bus interurbano.",
+      pinned: false,
+    },
+    {
+      title: "eSIM y datos",
+      body: "Plan de datos largo (3–4 meses). Guardar QR offline; Roam/Airalo como backup si falla la red local.",
+      pinned: false,
+    },
+  ],
+};
 
 export const STOP_DUMMY: Record<string, StopDummy> = {
   londres: {

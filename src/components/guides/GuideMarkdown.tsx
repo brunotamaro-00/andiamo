@@ -5,21 +5,23 @@ import type { Components } from "react-markdown";
 import { Check, HelpCircle } from "lucide-react";
 import { GuideIndex } from "@/components/guides/GuideIndex";
 import { MIN_SECTIONS_FOR_INDEX, guideSections } from "@/lib/guide-sections";
+import { messages } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n/lang";
 
 /** Renders guide markdown with the Panini design system.
  *  Corpus quirks handled here:
  *  - URLs wrapped in backticks become tappable links.
  *  - `[?]` task state (non-GFM) renders as a "candidata" check in special. */
-export function GuideMarkdown({ markdown }: { markdown: string }) {
+export function GuideMarkdown({ markdown, lang }: { markdown: string; lang: Lang }) {
   const sections = guideSections(markdown);
   const idByLine = new Map(sections.map((s) => [s.line, s.id]));
   return (
     <div className="space-y-3 text-reading text-ink break-words">
-      {sections.length >= MIN_SECTIONS_FOR_INDEX && <GuideIndex sections={sections} />}
+      {sections.length >= MIN_SECTIONS_FOR_INDEX && <GuideIndex sections={sections} lang={lang} />}
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
-          ...components,
+          ...componentsFor(lang),
           h2: ({ children, node }) => (
             <h2
               id={idByLine.get(node?.position?.start.line ?? -1)}
@@ -55,12 +57,13 @@ function prettyUrl(url: string): string {
   return clean.length > 40 ? `${clean.slice(0, 37)}…` : clean;
 }
 
-function TaskCheck({ state }: { state: "done" | "todo" | "maybe" }) {
+function TaskCheck({ state, lang }: { state: "done" | "todo" | "maybe"; lang: Lang }) {
+  const t = messages(lang).guides;
   if (state === "done") {
     return (
       <span className="inline-flex items-center justify-center w-4 h-4 mr-1.5 -mt-0.5 rounded-xs bg-success align-middle shrink-0">
         <Check size={14} className="text-surface" aria-hidden="true" />
-        <span className="sr-only">hecho</span>
+        <span className="sr-only">{t.checkDone}</span>
       </span>
     );
   }
@@ -68,7 +71,7 @@ function TaskCheck({ state }: { state: "done" | "todo" | "maybe" }) {
     return (
       <span className="inline-flex items-center justify-center w-4 h-4 mr-1.5 -mt-0.5 rounded-xs bg-special align-middle shrink-0">
         <HelpCircle size={14} className="text-surface" aria-hidden="true" />
-        <span className="sr-only">quizás</span>
+        <span className="sr-only">{t.checkMaybe}</span>
       </span>
     );
   }
@@ -93,7 +96,7 @@ function extractMaybeMarker(children: ReactNode): { isMaybe: boolean; children: 
   return { isMaybe: false, children };
 }
 
-const components: Components = {
+const componentsFor = (lang: Lang): Components => ({
   h1: ({ children }) => (
     <h2 className="font-display uppercase text-2xl text-ink !mt-0">{children}</h2>
   ),
@@ -147,7 +150,7 @@ const components: Components = {
     if (isMaybe) {
       return (
         <li className="list-none">
-          <TaskCheck state="maybe" />
+          <TaskCheck state="maybe" lang={lang} />
           {rest}
         </li>
       );
@@ -155,7 +158,7 @@ const components: Components = {
     return <li className="ml-3 marker:text-ink-3">{children}</li>;
   },
   input: ({ type, checked }) =>
-    type === "checkbox" ? <TaskCheck state={checked ? "done" : "todo"} /> : null,
+    type === "checkbox" ? <TaskCheck state={checked ? "done" : "todo"} lang={lang} /> : null,
   blockquote: ({ children }) => (
     <blockquote className="border-l-[3px] border-gold bg-gold-bg/40 px-3 py-2 rounded-r-sm [&>p]:m-0">
       {children}
@@ -175,4 +178,4 @@ const components: Components = {
   td: ({ children }) => (
     <td className="px-2.5 py-2 border-b border-border align-top">{children}</td>
   ),
-};
+});

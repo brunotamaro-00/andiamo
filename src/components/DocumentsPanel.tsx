@@ -25,6 +25,8 @@ import { useToast } from "@/components/ui/Toast";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { IS_DEMO } from "@/lib/demo";
 import { rowActionBtn as actionBtn } from "@/components/ui/row-action";
+import { useLang, useT } from "@/components/LanguageProvider";
+import type { Lang } from "@/lib/i18n/lang";
 
 /* Keep in sync with the server route validation. */
 const MAX_BYTES = 20 * 1024 * 1024;
@@ -46,10 +48,10 @@ interface Document {
 // `satisfies Record<DocumentKind, string>` makes the compiler reject a missing kind:
 // DOCUMENT_KINDS feeds the edit <select>, so a kind without an <option> made the
 // browser fall back to the first one and silently rewrite the document on save.
-const KIND_LABEL: Record<string, string> = {
-  checkin: "Check-in", voucher: "Voucher", ticket: "Entrada",
-  carRental: "Auto", train: "Tren", insurance: "Seguro", flight: "Vuelo", other: "Otro",
-} satisfies Record<DocumentKind, string>;
+function useKindLabel(): (kind: string) => string {
+  const kinds: Record<string, string> = useT().docs.kinds satisfies Record<DocumentKind, string>;
+  return (kind) => kinds[kind] ?? kind;
+}
 
 const KIND_ICON: Record<string, LucideIcon> = {
   checkin:   BedDouble,
@@ -66,11 +68,11 @@ const KIND_ICON: Record<string, LucideIcon> = {
 const DOCUMENT_KINDS: string[] = Object.values(DocumentKind);
 
 /** Format a YYYY-MM-DD entry/reservation date for display (UTC-anchored). */
-function formatDocDate(dateStr: string | null): string | null {
+function formatDocDate(dateStr: string | null, lang: Lang): string | null {
   if (!dateStr) return null;
   const d = new Date(`${dateStr}T00:00:00Z`);
   if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleDateString("es-ES", {
+  return d.toLocaleDateString(lang === "en" ? "en-US" : "es-ES", {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -112,6 +114,7 @@ function DownloadDocButton({
   docId: string;
   fileName: string | null;
 }) {
+  const t = useT();
   const [saving, setSaving] = useState(false);
   const { toast } = useToast();
   const url = `/api/documents/${docId}`;
@@ -160,8 +163,8 @@ function DownloadDocButton({
       if (err instanceof DOMException && err.name === "AbortError") return;
       toast(
         err instanceof Error && err.message === "not a file"
-          ? "El archivo no está disponible sin conexión"
-          : "No se pudo descargar el archivo",
+          ? t.docs.downloadOffline
+          : t.docs.downloadError,
       );
     } finally {
       setSaving(false);
@@ -173,7 +176,7 @@ function DownloadDocButton({
       type="button"
       onClick={handleDownload}
       disabled={saving}
-      aria-label="Descargar documento al celular"
+      aria-label={t.docs.downloadLabel}
       className={docActionBtnClass}
     >
       {saving ? (
@@ -181,12 +184,15 @@ function DownloadDocButton({
       ) : (
         <Download size={14} aria-hidden="true" />
       )}
-      {saving ? "…" : "Descargar"}
+      {saving ? "…" : t.docs.download}
     </button>
   );
 }
 
 export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanelProps) {
+  const t = useT();
+  const lang = useLang();
+  const kindLabel = useKindLabel();
   // The demo deploy has no R2 credentials, so /api/documents/upload would 500.
   // Adding by link still works, which is what the demo seed uses anyway.
   const addMode = IS_DEMO ? "link" : "upload";
@@ -219,7 +225,7 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
     if (isTempId(id)) return;
     setOpenId(null);
     haptics.warning();
-    mutate({ type: "delete", id }, () => deleteDocument(id, path), "No se pudo borrar el documento. Reintentá.", () => toast("Documento borrado"));
+    mutate({ type: "delete", id }, () => deleteDocument(id, path), t.docs.deleteError, () => toast(t.docs.deleted));
   }
 
   function handleUpdate(doc: Document, formData: FormData) {
@@ -240,10 +246,10 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
     mutate(
       { type: "update", doc: updated },
       () => updateDocument(doc.id, formData, path),
-      "No se pudo guardar el documento. Reintentá.",
+      t.docs.saveError,
       () => {
         setOpenId(null);
-        toast("Documento actualizado");
+        toast(t.docs.updated);
       },
       (msg) => setEditError(msg),
     );
@@ -268,10 +274,10 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
     mutate(
       { type: "add", doc: temp },
       () => createDocumentLink(formData),
-      "No se pudo agregar el link. Reintentá.",
+      t.docs.linkError,
       () => {
         setMode(null);
-        toast("Link agregado");
+        toast(t.docs.linkAdded);
       },
       (msg) => setLinkError(msg),
     );
@@ -280,12 +286,12 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
   return (
     <Card>
       <SectionHeader
-        title="Documentos"
+        title={t.docs.title}
         count={optimisticDocs.length > 0 ? optimisticDocs.length : undefined}
         action={
           <Button variant="ghost" size="sm" onClick={() => setMode(addMode)}>
             <Plus size={14} aria-hidden="true" />
-            Agregar
+            {t.common.add}
           </Button>
         }
       />
@@ -294,16 +300,12 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
 
       {optimisticDocs.length === 0 ? (
         <EmptyState
-          title="Sin documentos"
-          description={
-            IS_DEMO
-              ? "Guardá entradas, reservas y seguros pegando un link."
-              : "Guardá entradas, reservas y seguros. Subí PDFs/imágenes o pegá un link."
-          }
+          title={t.docs.emptyTitle}
+          description={IS_DEMO ? t.docs.emptyBodyDemo : t.docs.emptyBody}
           action={
             <Button variant="primary" size="sm" onClick={() => setMode(addMode)}>
               <Upload size={14} aria-hidden="true" />
-              Agregar documento
+              {t.docs.addTitle}
             </Button>
           }
         />
@@ -313,7 +315,7 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
         >
           {sortedDocs.map((doc) => {
             const Icon = KIND_ICON[doc.kind] ?? FileText;
-            const date = formatDocDate(doc.docDate);
+            const date = formatDocDate(doc.docDate, lang);
             return (
               <div
                 key={doc.id}
@@ -324,13 +326,13 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
                   onClick={() => setOpenId(doc.id)}
                   disabled={isTempId(doc.id)}
                   className="flex min-h-[64px] min-w-0 flex-1 items-center gap-3 py-3 pl-4 text-left transition-colors hover:bg-surface-2/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick disabled:cursor-default"
-                  aria-label={`Ver detalle de "${doc.label}"`}
+                  aria-label={t.docs.view(doc.label)}
                 >
                   <KindIcon icon={Icon} />
                   <div className="min-w-0">
                     <p className="truncate text-title font-semibold text-ink">{doc.label}</p>
                     <p className="flex flex-wrap gap-x-3 text-meta text-ink-2">
-                      <span>{KIND_LABEL[doc.kind] ?? doc.kind}</span>
+                      <span>{kindLabel(doc.kind)}</span>
                       {date && <span>{date}</span>}
                     </p>
                     {doc.note && (
@@ -345,7 +347,7 @@ export function DocumentsPanel({ stopId, slug, documents, path }: DocumentsPanel
                   href={`/api/documents/${doc.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Abrir ${doc.label}`}
+                  aria-label={t.docs.openDoc(doc.label)}
                   className={`${actionBtn} text-brick hover:text-brick-hover hover:bg-surface-2`}
                 >
                   <ArrowUpRight size={20} aria-hidden="true" />
@@ -403,6 +405,8 @@ function DocEditForm({
   error: string | null;
   busy: boolean;
 }) {
+  const t = useT();
+  const kindLabel = useKindLabel();
   const [label, setLabel] = useState(doc.label);
   const [note, setNote] = useState(doc.note ?? "");
   const [kind, setKind] = useState(doc.kind);
@@ -429,7 +433,7 @@ function DocEditForm({
       className="space-y-3"
     >
       <Field
-        label="Etiqueta"
+        label={t.docs.label}
         name="label"
         required
         value={label}
@@ -437,31 +441,31 @@ function DocEditForm({
         autoFocus
       />
       <TextareaField
-        label="Nota"
+        label={t.docs.note}
         name="note"
         value={note}
         onChange={(e) => setNote(e.target.value)}
-        placeholder="Descripción o detalle del documento…"
+        placeholder={t.docs.noteEditPlaceholder}
       />
       <SelectField
-        label="Tipo"
+        label={t.docs.kind}
         name="kind"
         value={kind}
         onChange={(e) => setKind(e.target.value)}
       >
         {DOCUMENT_KINDS.map((k) => (
           <option key={k} value={k}>
-            {KIND_LABEL[k]}
+            {kindLabel(k)}
           </option>
         ))}
       </SelectField>
       <Field
-        label="Fecha (entrada/reserva)"
+        label={t.docs.date}
         name="docDate"
         type="date"
         value={docDate}
         onChange={(e) => setDocDate(e.target.value)}
-        hint="Opcional. Ordena los documentos."
+        hint={t.docs.dateHint}
       />
       {doc.source === "link" && (
         <Field
@@ -477,10 +481,10 @@ function DocEditForm({
       <MutationErrorBanner message={error} />
       <SaveBar>
         <Button type="button" variant="secondary" className="flex-1" onClick={onCancel} disabled={busy}>
-          Cancelar
+          {t.common.cancel}
         </Button>
         <Button type="submit" variant="primary" className="flex-1" loading={busy}>
-          Guardar
+          {t.common.save}
         </Button>
       </SaveBar>
     </form>
@@ -499,14 +503,17 @@ function DocDetailModal({
   error: string | null;
   busy: boolean;
 }) {
+  const t = useT();
+  const lang = useLang();
+  const kindLabel = useKindLabel();
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const Icon = KIND_ICON[doc.kind] ?? FileText;
-  const date = formatDocDate(doc.docDate);
+  const date = formatDocDate(doc.docDate, lang);
 
   if (editing) {
     return (
-      <Modal title="Editar documento" onClose={onClose} locked={busy}>
+      <Modal title={t.docs.editTitle} onClose={onClose} locked={busy}>
         {/* Controlled fields, not `<form action={fn}>` with defaultValue: React
             19 resets an action form's inputs once the action settles, so now
             that the sheet survives a failed save, the edits have to survive with
@@ -523,14 +530,14 @@ function DocDetailModal({
   }
 
   return (
-    <Modal title="Documento" onClose={onClose}>
+    <Modal title={t.docs.one} onClose={onClose}>
       <div className="space-y-4">
         <div className="flex items-center gap-3">
           <KindIcon icon={Icon} />
           <div className="min-w-0">
             <p className="text-title-lg font-bold leading-snug text-ink">{doc.label}</p>
             <p className="flex flex-wrap gap-x-3 text-meta text-ink-2">
-              <span>{KIND_LABEL[doc.kind] ?? doc.kind}</span>
+              <span>{kindLabel(doc.kind)}</span>
               {date && <span>{date}</span>}
             </p>
           </div>
@@ -552,7 +559,7 @@ function DocDetailModal({
             rel="noopener noreferrer"
             className={docActionBtnClass}
           >
-            Abrir
+            {t.common.open}
             <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
@@ -563,11 +570,11 @@ function DocDetailModal({
           <div className="flex gap-2">
             <Button type="button" variant="secondary" className="flex-1" onClick={() => setEditing(true)}>
               <Pencil size={14} aria-hidden="true" />
-              Editar
+              {t.common.edit}
             </Button>
             <Button type="button" variant="danger" className="flex-1" onClick={() => setConfirming(true)}>
               <Trash2 size={14} aria-hidden="true" />
-              Borrar
+              {t.common.delete}
             </Button>
           </div>
         )}
@@ -588,6 +595,7 @@ function AddDocumentModal({
   linkError: string | null;
   linkBusy: boolean;
 }) {
+  const t = useT();
   const [mode, setMode] = useState<"link" | "upload">(initialMode);
   const [uploadBusy, setUploadBusy] = useState(false);
   // The link form now also holds the sheet open while its mutation is in
@@ -595,17 +603,17 @@ function AddDocumentModal({
   const busy = uploadBusy || linkBusy;
 
   return (
-    <Modal title="Agregar documento" onClose={onClose} locked={busy}>
+    <Modal title={t.docs.addTitle} onClose={onClose} locked={busy}>
       {/* Demo: only the link form exists, so the picker would offer a broken
           option (no R2 credentials on that deploy). */}
       {IS_DEMO ? null : (
         <SegmentedControl
-          label="Tipo de documento"
+          label={t.docs.source}
           value={mode}
           onChange={(v) => { if (!busy) setMode(v); }}
           options={[
-            { value: "upload", label: "Archivo" },
-            { value: "link", label: "Link" },
+            { value: "upload", label: t.docs.sourceFile },
+            { value: "link", label: t.docs.sourceLink },
           ]}
         />
       )}
@@ -628,6 +636,8 @@ function LinkForm({
   error: string | null;
   busy: boolean;
 }) {
+  const t = useT();
+  const kindLabel = useKindLabel();
   const [label, setLabel] = useState("");
   const [note, setNote] = useState("");
   const [kind, setKind] = useState("other");
@@ -654,39 +664,39 @@ function LinkForm({
       className="space-y-3"
     >
         <Field
-          label="Etiqueta"
+          label={t.docs.label}
           name="label"
           required
           value={label}
           onChange={(e) => setLabel(e.target.value)}
-          placeholder="Ej: Check-in Generator Hostel"
+          placeholder={t.docs.linkLabelPlaceholder}
         />
         <TextareaField
-          label="Nota"
+          label={t.docs.note}
           name="note"
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Opcional: descripción o detalle"
+          placeholder={t.docs.notePlaceholder}
         />
         <SelectField
-          label="Tipo"
+          label={t.docs.kind}
           name="kind"
           value={kind}
           onChange={(e) => setKind(e.target.value)}
         >
           {DOCUMENT_KINDS.map((k) => (
             <option key={k} value={k}>
-              {KIND_LABEL[k]}
+              {kindLabel(k)}
             </option>
           ))}
         </SelectField>
         <Field
-          label="Fecha (entrada/reserva)"
+          label={t.docs.date}
           name="docDate"
           type="date"
           value={docDate}
           onChange={(e) => setDocDate(e.target.value)}
-          hint="Opcional. Ordena los documentos."
+          hint={t.docs.dateHint}
         />
         <Field
           label="URL"
@@ -696,15 +706,15 @@ function LinkForm({
           value={url}
           onChange={(e) => setUrl(e.target.value)}
           placeholder="https://..."
-          hint="Link a la reserva, entrada o check-in online"
+          hint={t.docs.urlHint}
         />
         <MutationErrorBanner message={error} />
         <SaveBar>
           <Button type="button" variant="secondary" className="flex-1" onClick={onClose} disabled={busy}>
-            Cancelar
+            {t.common.cancel}
           </Button>
           <Button type="submit" variant="primary" className="flex-1" loading={busy}>
-            Guardar
+            {t.common.save}
           </Button>
         </SaveBar>
     </form>
@@ -750,7 +760,7 @@ function uploadWithProgress(
           body: xhr.responseText,
         }),
       );
-    xhr.onerror = () => settle(() => reject(new Error("Error de red")));
+    xhr.onerror = () => settle(() => reject(new Error("network")));
     xhr.onabort = () => settle(() => reject(new UploadAbortedError()));
     armStallTimer();
     xhr.send(fd);
@@ -759,7 +769,7 @@ function uploadWithProgress(
 
 class UploadAbortedError extends Error {
   constructor() {
-    super("Subida cancelada");
+    super("aborted");
     this.name = "UploadAbortedError";
   }
 }
@@ -769,6 +779,8 @@ function UploadForm({
 }: {
   stopId: string | null; onClose: () => void; onBusyChange: (busy: boolean) => void;
 }) {
+  const t = useT();
+  const kindLabel = useKindLabel();
   const router = useRouter();
   const fileInputId = useId();
   const { toast } = useToast();
@@ -790,10 +802,10 @@ function UploadForm({
   function validate(file: File): string | null {
     const ext = file.name.split(".").pop()?.toLowerCase() ?? "";
     if (!ALLOWED_EXT.includes(ext)) {
-      return "Formato no permitido. Usá PDF, JPG, PNG o WebP.";
+      return t.docs.fileBadType;
     }
     if (file.size > MAX_BYTES) {
-      return "El archivo supera el máximo de 20 MB.";
+      return t.docs.fileTooBig;
     }
     return null;
   }
@@ -837,7 +849,7 @@ function UploadForm({
         abortRef.current = abort;
       });
       if (!res.ok) {
-        let message = "No se pudo subir el archivo.";
+        let message = t.docs.uploadError;
         try {
           message = JSON.parse(res.body)?.error ?? message;
         } catch {
@@ -848,15 +860,15 @@ function UploadForm({
         return;
       }
       haptics.success();
-      toast("Documento subido");
+      toast(t.docs.uploaded);
       router.refresh();
       onClose();
     } catch (e) {
       haptics.error();
       setError(
         e instanceof UploadAbortedError
-          ? "Subida cancelada. El archivo no se guardó."
-          : "Error de red. Revisá la conexión e intentá de nuevo.",
+          ? t.docs.uploadCancelled
+          : t.docs.networkError,
       );
       setUploading(false);
     } finally {
@@ -877,41 +889,41 @@ function UploadForm({
   return (
       <div className="space-y-3">
         <Field
-          label="Etiqueta"
+          label={t.docs.label}
           name="label"
           value={label}
           onChange={(e) => setLabel(e.target.value)}
-          placeholder="Ej: Voucher hostel Londres"
+          placeholder={t.docs.fileLabelPlaceholder}
         />
         <TextareaField
-          label="Nota"
+          label={t.docs.note}
           name="note"
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Opcional: descripción o detalle"
+          placeholder={t.docs.notePlaceholder}
         />
         <SelectField
-          label="Tipo"
+          label={t.docs.kind}
           name="kind"
           value={kind}
           onChange={(e) => setKind(e.target.value)}
         >
           {DOCUMENT_KINDS.map((k) => (
             <option key={k} value={k}>
-              {KIND_LABEL[k]}
+              {kindLabel(k)}
             </option>
           ))}
         </SelectField>
         <Field
-          label="Fecha (entrada/reserva)"
+          label={t.docs.date}
           name="docDate"
           type="date"
           value={docDate}
           onChange={(e) => setDocDate(e.target.value)}
-          hint="Opcional. Ordena los documentos."
+          hint={t.docs.dateHint}
         />
         <div>
-          <label htmlFor={fileInputId} className={labelClass}>Archivo</label>
+          <label htmlFor={fileInputId} className={labelClass}>{t.docs.file}</label>
           <input
             id={fileInputId}
             ref={fileRef}
@@ -922,7 +934,7 @@ function UploadForm({
             className={`${inputClass} cursor-pointer file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-border file:text-ink hover:file:bg-border-strong`}
           />
           <p className="text-caption text-ink-3 mt-1">
-            PDF, JPG, PNG o WebP de hasta 20 MB
+            {t.docs.fileHint}
           </p>
         </div>
 
@@ -936,7 +948,7 @@ function UploadForm({
         {uploading && (
           <div aria-live="polite">
             <div className="flex items-center justify-between text-caption text-ink-3 mb-1">
-              <span>Subiendo {fileName ?? ""}</span>
+              <span>{t.docs.uploadingFile(fileName ?? "")}</span>
               <span>{progress}%</span>
             </div>
             <ProgressBar value={progress} fillClass="bg-brick" />
@@ -950,7 +962,7 @@ function UploadForm({
             className="flex-1"
             onClick={handleCancel}
           >
-            {uploading ? "Cancelar subida" : "Cancelar"}
+            {uploading ? t.docs.cancelUpload : t.common.cancel}
           </Button>
           <Button
             variant="primary"
@@ -961,10 +973,10 @@ function UploadForm({
             {uploading ? (
               <>
                 <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-                Subiendo…
+                {t.docs.uploading}
               </>
             ) : (
-              "Subir"
+              t.docs.upload
             )}
           </Button>
         </SaveBar>

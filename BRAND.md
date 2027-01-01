@@ -52,22 +52,22 @@ depender del service worker.
 `tone="dark"` es para fondos oscuros: pinta mano y texto en crema.
 
 El copy de marca (título, tagline, URL, path del og-image) vive en
-`src/lib/brand.ts` — **no duplicar strings**: lo consumen `layout.tsx`,
+`src/lib/brand.ts` y `src/lib/i18n` (`brand`) — **no duplicar strings**: lo consumen `layout.tsx`,
 `login/page.tsx`, `manifest.ts`, `not-found.tsx`.
 
 ## Tarjeta de link (Word / WhatsApp / Slack)
 
 Tres cosas tienen que estar bien a la vez, y las tres se rompen fácil:
 
-1. **`og:image` absoluto.** Sale de `metadataBase` en `src/app/layout.tsx`
+1. **`og:image` absoluto.** Sale de `metadataBase` en `src/app/[lang]/layout.tsx`
    (`SITE_URL`, override con `NEXT_PUBLIC_SITE_URL`). Sin base, Next emite una
    URL relativa y Office la descarta.
 2. **La metadata la ve `/login`.** `/` redirige ahí sin sesión, así que el
-   crawler nunca lee el título del root: `src/app/login/page.tsx` repite
+   crawler nunca lee el título del root: `src/app/[lang]/login/page.tsx` repite
    `openGraph`/`twitter`. Si el título del login vuelve a decir "Acceder", eso
    es lo que se ve en la tarjeta.
 3. **`/brand/` es público en el proxy.** `src/proxy.ts` lo lista en
-   `PUBLIC_PATHS`; el crawler pide la imagen sin cookie y detrás del gate
+   `PUBLIC_FILES`; el crawler pide la imagen sin cookie y detrás del gate
    recibiría un 307 a `/login` — tarjeta vacía.
 
 Word y WhatsApp cachean previews con ganas: para forzar un refresh, probar la

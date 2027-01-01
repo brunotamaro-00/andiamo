@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { fetchWithTimeout, TIMEOUT_INTERACTIVE_MS } from "@/lib/fetch-timeout";
 import { TRIP_DOWNLOADED_KEY } from "@/lib/offline-download";
+import { useT } from "@/components/LanguageProvider";
 
 /** Total budget for the cache wipe. Logging out must never be blocked by the
  *  service worker, and `navigator.serviceWorker.ready` is the trap: it does not
@@ -63,6 +64,7 @@ async function serverReachable(): Promise<boolean> {
  *  no way to load it again. Lives in the person sheet and in /general, never in
  *  the header, where it was one stray tap away on every screen. */
 export function LogoutButton({ className }: { className?: string }) {
+  const t = useT();
   const [asking, setAsking] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
@@ -71,7 +73,7 @@ export function LogoutButton({ className }: { className?: string }) {
     startTransition(async () => {
       setError(null);
       if (!(await serverReachable())) {
-        setError("Sin conexión no se puede salir. No se borró nada.");
+        setError(t.logout.offline);
         return;
       }
       await clearSwCachesBounded();
@@ -95,14 +97,14 @@ export function LogoutButton({ className }: { className?: string }) {
         }}
       >
         <LogOut size={16} aria-hidden="true" />
-        Salir
+        {t.logout.action}
       </Button>
 
       {asking && (
         <ConfirmDialog
-          title="¿Salir de Andiamo?"
-          message="Se borra el viaje descargado en este dispositivo. Para leerlo sin conexión vas a tener que descargarlo de nuevo."
-          confirmLabel="Salir"
+          title={t.logout.title}
+          message={t.logout.message}
+          confirmLabel={t.logout.action}
           busy={isPending}
           error={error}
           onConfirm={leave}

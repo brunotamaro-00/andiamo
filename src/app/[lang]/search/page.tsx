@@ -15,57 +15,79 @@ import { guideDocHref, isTripGuide, searchGuides } from "@/lib/guides";
 import { Flag } from "@/components/Flag";
 import { getPerson } from "@/lib/person-server";
 import { stopVisibleTo } from "@/lib/person";
+import { messages } from "@/lib/i18n";
+import { asLang } from "@/lib/i18n/lang";
+import { localizeDoc, localizeNote, localizeStop } from "@/lib/i18n/content";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Buscar · Andiamo" };
 
 interface Props {
+  params: Promise<{ lang: string }>;
   searchParams: Promise<{ q?: string }>;
 }
 
-export default async function SearchPage({ searchParams }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return { title: messages(asLang((await params).lang)).meta.search };
+}
+
+export default async function SearchPage({ params, searchParams }: Props) {
   await requireAuth();
+  const lang = asLang((await params).lang);
+  const t = messages(lang).search;
   const { q } = await searchParams;
   const query = (q ?? "").trim();
 
   const hasQuery = query.length >= 2;
 
   const viewer = await getPerson();
-  const [stopHits, noteHits, docHits] = hasQuery
+
+  // Search what's on screen. The rows are stored in Spanish, so in English the
+  // database can't match them: read them all (a few hundred) and filter here,
+  // once translated.
+  const inDb = lang === "es";
+  const needle = query.toLowerCase();
+  const shows = (...texts: string[]) =>
+    inDb || texts.some((text) => text.toLowerCase().includes(needle));
+
+  const [stopRows, noteRows, docRows] = hasQuery
     ? await Promise.all([
         db.stop.findMany({
           where: {
             isFlexMargin: false,
-            OR: [
-              { name: { contains: query, mode: "insensitive" } },
-              { country: { contains: query, mode: "insensitive" } },
-            ],
+            ...(inDb && {
+              OR: [
+                { name: { contains: query, mode: "insensitive" } },
+                { country: { contains: query, mode: "insensitive" } },
+              ],
+            }),
           },
           orderBy: { order: "asc" },
           select: { slug: true, name: true, country: true, countryFlag: true, ownerPerson: true },
         }),
         db.note.findMany({
-          where: {
-            OR: [
-              { title: { contains: query, mode: "insensitive" } },
-              { body: { contains: query, mode: "insensitive" } },
-            ],
-          },
+          where: inDb
+            ? {
+                OR: [
+                  { title: { contains: query, mode: "insensitive" } },
+                  { body: { contains: query, mode: "insensitive" } },
+                ],
+              }
+            : undefined,
           orderBy: { createdAt: "desc" },
           select: {
             id: true,
             title: true,
+            body: true,
             stop: { select: { slug: true, name: true, countryFlag: true, ownerPerson: true } },
           },
         }),
         db.document.findMany({
-          where: {
-            label: { contains: query, mode: "insensitive" },
-          },
+          where: inDb ? { label: { contains: query, mode: "insensitive" } } : undefined,
           orderBy: { createdAt: "asc" },
           select: {
             id: true,
             label: true,
+            note: true,
             kind: true,
             stop: { select: { slug: true, name: true, countryFlag: true, ownerPerson: true } },
           },
@@ -73,22 +95,32 @@ export default async function SearchPage({ searchParams }: Props) {
       ])
     : [[], [], []];
 
+  const stopHits = stopRows
+    .map((s) => localizeStop(s, lang))
+    .filter((s) => shows(s.name, s.country));
+  const noteHits = noteRows
+    .map((n) => ({ ...localizeNote(n, lang), stop: n.stop && localizeStop(n.stop, lang) }))
+    .filter((n) => shows(n.title, n.body));
+  const docHits = docRows
+    .map((d) => ({ ...localizeDoc(d, lang), stop: d.stop && localizeStop(d.stop, lang) }))
+    .filter((d) => shows(d.label));
+
   // Person-scoped stops (and their notes/docs) only surface for their
   // owner; general (stopless) notes/docs always show. "Ambos" sees everything.
   const stops = stopHits.filter((s) => stopVisibleTo(s, viewer));
   const notes = noteHits.filter((n) => !n.stop || stopVisibleTo(n.stop, viewer));
   const documents = docHits.filter((d) => !d.stop || stopVisibleTo(d.stop, viewer));
 
-  const guideHits = hasQuery ? searchGuides(query) : [];
+  const guideHits = hasQuery ? searchGuides(query, undefined, lang) : [];
 
   const total = stops.length + notes.length + documents.length + guideHits.length;
 
   return (
     <div className="min-h-full bg-canvas">
-      <PageHeader subtitle="Buscar" actions={<PersonSwitcher person={viewer} />} />
+      <PageHeader subtitle={t.title} actions={<PersonSwitcher person={viewer} />} />
 
       <main className="px-4 py-5 max-w-lg lg:max-w-2xl mx-auto space-y-6 pb-tabbar">
-        <h1 className="sr-only">Buscar</h1>
+        <h1 className="sr-only">{t.title}</h1>
         <div className="animate-fade-in">
           <SearchBox initialQuery={query} />
         </div>
@@ -97,22 +129,22 @@ export default async function SearchPage({ searchParams }: Props) {
           <>
             <RecentSearches />
             <EmptyState
-              title="Buscá en todo el viaje"
-              description="Encontrá ciudades, notas, documentos y guías. Escribí al menos 2 letras."
+              title={t.emptyTitle}
+              description={t.emptyBody}
             />
           </>
         )}
 
         {hasQuery && total === 0 && (
           <EmptyState
-            title="Sin resultados"
-            description={`No encontramos nada para “${query}”.`}
+            title={t.noneTitle}
+            description={t.noneBody(query)}
           />
         )}
 
         {hasQuery && stops.length > 0 && (
           <section>
-            <ResultHeading label="Ciudades" count={stops.length} />
+            <ResultHeading label={t.cities} count={stops.length} />
             <div className={`${cardClass} divide-y divide-border overflow-hidden`}>
               {stops.map((s) => (
                 <ResultRow
@@ -129,7 +161,7 @@ export default async function SearchPage({ searchParams }: Props) {
 
         {hasQuery && guideHits.length > 0 && (
           <section>
-            <ResultHeading label="Guías" count={guideHits.length} />
+            <ResultHeading label={t.guides} count={guideHits.length} />
             <div className={`${cardClass} divide-y divide-border overflow-hidden`}>
               {guideHits.map(({ guide, doc, city }) => (
                 <ResultRow
@@ -142,8 +174,8 @@ export default async function SearchPage({ searchParams }: Props) {
                       ? isTripGuide(guide.slug)
                         ? guide.title
                         : city
-                          ? `${city.title}, guía de ${guide.title}`
-                          : `Guía de ${guide.title}`
+                          ? t.guideOfCity(city.title, guide.title)
+                          : t.guideOf(guide.title)
                       : guide.country
                   }
                 />
@@ -154,7 +186,7 @@ export default async function SearchPage({ searchParams }: Props) {
 
         {hasQuery && notes.length > 0 && (
           <section>
-            <ResultHeading label="Notas" count={notes.length} />
+            <ResultHeading label={t.notes} count={notes.length} />
             <div className={`${cardClass} divide-y divide-border overflow-hidden`}>
               {notes.map((n) => (
                 <ResultRow
@@ -163,7 +195,7 @@ export default async function SearchPage({ searchParams }: Props) {
                   flag={n.stop?.countryFlag}
                   fallbackIcon={FileText}
                   title={n.title}
-                  subtitle={n.stop ? n.stop.name : "General del viaje"}
+                  subtitle={n.stop ? n.stop.name : messages(lang).general.title}
                 />
               ))}
             </div>
@@ -172,7 +204,7 @@ export default async function SearchPage({ searchParams }: Props) {
 
         {hasQuery && documents.length > 0 && (
           <section>
-            <ResultHeading label="Documentos" count={documents.length} />
+            <ResultHeading label={t.docs} count={documents.length} />
             <div className={`${cardClass} divide-y divide-border overflow-hidden`}>
               {documents.map((d) => (
                 <ResultRow
@@ -182,7 +214,7 @@ export default async function SearchPage({ searchParams }: Props) {
                   flag={d.stop?.countryFlag}
                   fallbackIcon={FileText}
                   title={d.label}
-                  subtitle={d.stop ? d.stop.name : "General del viaje"}
+                  subtitle={d.stop ? d.stop.name : messages(lang).general.title}
                 />
               ))}
             </div>

@@ -11,6 +11,7 @@ import {
 } from "motion/react";
 import { IconButton } from "./IconButton";
 import { easeSmooth, springSheet } from "@/lib/motion";
+import { useT } from "@/components/LanguageProvider";
 
 const FOCUSABLE =
   'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -79,6 +80,7 @@ interface ModalProps {
 }
 
 export function Modal({ title, onClose, children, locked = false, onBack }: ModalProps) {
+  const t = useT();
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -211,7 +213,7 @@ export function Modal({ title, onClose, children, locked = false, onBack }: Moda
                 <div className="flex items-center gap-1 min-w-0">
                   {onBack && (
                     <IconButton
-                      label="Volver"
+                      label={t.common.back}
                       icon={ChevronLeft}
                       onClick={onBack}
                       disabled={locked}
@@ -222,7 +224,7 @@ export function Modal({ title, onClose, children, locked = false, onBack }: Moda
                     {title}
                   </h3>
                 </div>
-                <IconButton label="Cerrar" icon={X} iconSize={20} onClick={requestClose} className="-mr-3" />
+                <IconButton label={t.common.close} icon={X} iconSize={20} onClick={requestClose} className="-mr-3" />
               </div>
             </div>
             {/* Scrollable body */}

@@ -1,17 +1,21 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { db, isRecordMissing } from "@/lib/db";
 import { notifyDocumentsChanged } from "@/lib/spitwise";
 import { requireAuth } from "@/lib/auth";
 import { DocumentKind } from "@/generated/prisma/enums";
 import { parseForm, CreateDocumentLinkSchema, UpdateDocumentSchema } from "./_schemas";
+import { messages } from "@/lib/i18n";
+import { keepStored } from "@/lib/i18n/content";
+import { revalidateApp } from "@/lib/i18n/revalidate";
+import { requestLang } from "@/lib/i18n/server";
 
 export async function createDocumentLink(formData: FormData) {
   await requireAuth();
+  const lang = await requestLang();
 
-  const parsed = parseForm(formData, CreateDocumentLinkSchema);
+  const parsed = parseForm(formData, CreateDocumentLinkSchema, lang);
   if (!parsed.ok) return { error: parsed.error };
   const { slug, stopId, label, note, kind, docDate, url } = parsed.data;
 
@@ -28,23 +32,38 @@ export async function createDocumentLink(formData: FormData) {
       },
     });
   } catch (e) {
-    if (isRecordMissing(e)) return { error: "Parada no encontrada" };
+    if (isRecordMissing(e)) return { error: messages(lang).errors.stopNotFound };
     throw e;
   }
 
-  revalidatePath(slug ? `/stops/${slug}` : "/general");
+  revalidateApp(slug ? `/stops/${slug}` : "/general");
   // /search indexes document.label — notes.ts already does this.
-  revalidatePath("/search");
+  revalidateApp("/search");
   // Uploads ping from persistUploadedDocument; links have no other path.
   after(() => notifyDocumentsChanged());
 }
 
 export async function updateDocument(id: string, formData: FormData, path: string) {
   await requireAuth();
+  const lang = await requestLang();
 
-  const parsed = parseForm(formData, UpdateDocumentSchema);
+  const parsed = parseForm(formData, UpdateDocumentSchema, lang);
   if (!parsed.ok) return { error: parsed.error };
-  const { label, note, kind, docDate, url } = parsed.data;
+  const { kind, docDate, url } = parsed.data;
+  let { label, note } = parsed.data;
+
+  // The form was filled with the English version of a Spanish row: what came
+  // back untouched must not overwrite the original.
+  if (lang !== "es") {
+    const stored = await db.document.findUnique({
+      where: { id },
+      select: { label: true, note: true },
+    });
+    if (stored) {
+      label = keepStored(label, stored.label, lang);
+      note = keepStored(note, stored.note ?? "", lang);
+    }
+  }
 
   try {
     await db.document.update({
@@ -59,12 +78,12 @@ export async function updateDocument(id: string, formData: FormData, path: strin
       },
     });
   } catch (e) {
-    if (isRecordMissing(e)) return { error: "Documento no encontrado" };
+    if (isRecordMissing(e)) return { error: messages(lang).errors.docNotFound };
     throw e;
   }
 
-  revalidatePath(path);
-  revalidatePath("/search");
+  revalidateApp(path);
+  revalidateApp("/search");
   after(() => notifyDocumentsChanged());
 }
 
@@ -89,7 +108,7 @@ export async function deleteDocument(id: string, path: string) {
     await deleteFromR2(doc.storagePath).catch(() => {});
   }
 
-  revalidatePath(path);
-  revalidatePath("/search");
+  revalidateApp(path);
+  revalidateApp("/search");
   after(() => notifyDocumentsChanged());
 }

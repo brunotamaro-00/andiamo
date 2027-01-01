@@ -4,6 +4,9 @@
  *  Spitwise ledger, and it must never gate anything else — every other surface
  *  (stops, notes, documents, guides) shows both of us exactly the same thing. */
 
+import { messages } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n/lang";
+
 export const PERSON_COOKIE_NAME = "trip_person";
 export const PERSON_MAX_AGE = 60 * 60 * 24 * 365;
 
@@ -25,8 +28,8 @@ export function isPerson(value: string | undefined | null): value is Person {
   return PEOPLE.includes(value as Person);
 }
 
-export function personLabel(person: PersonView): string {
-  return person === null ? "Ambos" : person.charAt(0).toUpperCase() + person.slice(1);
+export function personLabel(person: PersonView, lang: Lang = "es"): string {
+  return person === null ? messages(lang).person.both : person.charAt(0).toUpperCase() + person.slice(1);
 }
 
 /** Whether a stop is visible to the given viewer.

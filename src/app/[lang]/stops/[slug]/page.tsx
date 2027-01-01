@@ -26,31 +26,36 @@ import { itinerarySpine } from "@/lib/itinerary-slots";
 import { Flag } from "@/components/Flag";
 import { cardClass } from "@/components/ui/Card";
 import StopSpendPanel, { SpendPanelSkeleton } from "@/components/StopSpendPanel";
+import { messages } from "@/lib/i18n";
+import { asLang, formatShortDate, type Lang } from "@/lib/i18n/lang";
+import { localizeDoc, localizeNote, localizeStop } from "@/lib/i18n/content";
 
 export const dynamic = "force-dynamic";
 
 interface Props {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ lang: string; slug: string }>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
+  const { lang, slug } = await params;
   const stop = await db.stop.findUnique({
     where: { slug },
     select: { name: true, countryFlag: true },
   });
   return {
-    title: stop ? `${stop.name} · Andiamo` : "Andiamo",
+    title: stop ? `${localizeStop(stop, asLang(lang)).name} · Andiamo` : "Andiamo",
   };
 }
 
 export default async function StopPage({ params }: Props) {
   await requireAuth();
-  const { slug } = await params;
+  const { lang: langParam, slug } = await params;
+  const lang = asLang(langParam);
+  const t = messages(lang).stops;
 
   // All three queries are independent and run concurrently. The stop list is
   // fetched once and shared by the current-stop, trip-day, and nav derivations.
-  const [stop, allStopsRaw, currentOverride, tripStartSetting, viewer] = await Promise.all([
+  const [storedStop, storedStops, currentOverride, tripStartSetting, viewer] = await Promise.all([
     db.stop.findUnique({
       where: { slug },
       include: {
@@ -80,7 +85,9 @@ export default async function StopPage({ params }: Props) {
     getPerson(),
   ]);
 
-  if (!stop) notFound();
+  if (!storedStop) notFound();
+  const stop = localizeStop(storedStop, lang);
+  const allStopsRaw = storedStops.map((s) => localizeStop(s, lang));
   // Keeps the URL consistent with the list for the current view (Bruno →
   // /stops/pititas 404s, Katia → /stops/lisboa 404s). NOT a privacy boundary:
   // person is a view preference (see lib/person.ts), PersonSwitcher flips to
@@ -198,10 +205,10 @@ export default async function StopPage({ params }: Props) {
           >
             <div className="flex items-center justify-between gap-3">
               {isFinale ? (
-                <p className="label-text text-gold-ink">Acá terminó el viaje</p>
+                <p className="label-text text-gold-ink">{t.tripEnded}</p>
               ) : tripDay !== null ? (
                 <p className={`label-text ${isHere ? "text-gold-ink" : "text-ink-3"}`}>
-                  {isHere ? `Estás acá, día ${tripDay} del viaje` : `Día ${tripDay} del viaje`}
+                  {isHere ? t.hereDay(tripDay) : t.tripDay(tripDay)}
                 </p>
               ) : (
                 <span />
@@ -212,13 +219,13 @@ export default async function StopPage({ params }: Props) {
                     {/* isActive requires arrival <= today < departure, so daysLeft is
                         never 0 here: on the last night it's exactly 1. Keying "Última
                         noche" off 0 made it unreachable and showed "1 día acá". */}
-                    {daysLeft === 1 ? "Última noche" : `Quedan ${daysLeft} días`}
+                    {daysLeft === 1 ? t.lastNight : t.daysLeft(daysLeft)}
                   </p>
                 )}
                 {isActive && !isGold && (
-                  <Badge variant="active">Próxima parada</Badge>
+                  <Badge variant="active">{t.next}</Badge>
                 )}
-                {stop.isCandidate && <Badge variant="special">Tentativa</Badge>}
+                {stop.isCandidate && <Badge variant="special">{t.tentative}</Badge>}
               </div>
             </div>
 
@@ -251,10 +258,10 @@ export default async function StopPage({ params }: Props) {
             {(stop.tempRange || sunTimes || stop.departureDate || stayWindow) && (
               <div className="mt-3 pt-3 border-t border-border flex flex-wrap items-center gap-x-4 gap-y-1 text-meta text-ink-2">
                 {stop.departureDate ? (
-                  <span>Hasta el {formatShortDate(stop.departureDate)}</span>
+                  <span>{t.untilStart(formatShortDate(stop.departureDate, lang))}</span>
                 ) : (
                   stayWindow && (
-                    <span>Hasta el ≈{formatShortDate(stayWindow.departure)}</span>
+                    <span>{t.untilAbout(formatShortDate(stayWindow.departure, lang))}</span>
                   )
                 )}
                 {stop.tempRange && (
@@ -335,7 +342,7 @@ export default async function StopPage({ params }: Props) {
               slug={stop.slug}
               documents={
                 stop.documents.map((d) => ({
-                  ...d,
+                  ...localizeDoc(d, lang),
                   docDate: d.docDate ? d.docDate.toISOString().slice(0, 10) : null,
                 })) as Parameters<typeof DocumentsPanel>[0]["documents"]
               }
@@ -348,7 +355,7 @@ export default async function StopPage({ params }: Props) {
             <NotesPanel
               stopId={stop.id}
               slug={stop.slug}
-              notes={stop.notes.map((n) => ({ ...n, createdAt: n.createdAt }))}
+              notes={stop.notes.map((n) => localizeNote(n, lang))}
               path={path}
             />
           </div>
@@ -356,12 +363,12 @@ export default async function StopPage({ params }: Props) {
 
         <div className="space-y-4">
           {/* City guide */}
-          <GuideCard stopSlug={stop.slug} />
+          <GuideCard stopSlug={stop.slug} lang={lang} />
 
           {/* Spend panel — fed by Spitwise; degrades silently if unreachable */}
           <div id="gastos" className="scroll-mt-20">
             <Suspense fallback={<SpendPanelSkeleton />}>
-              <StopSpendPanel slug={stop.slug} arrivalDate={stop.arrivalDate} />
+              <StopSpendPanel slug={stop.slug} arrivalDate={stop.arrivalDate} lang={lang} />
             </Suspense>
           </div>
         </div>
@@ -374,11 +381,12 @@ export default async function StopPage({ params }: Props) {
  *  Extra guides (e.g. Costa Amalfitana from Nápoles) render as small links.
  *  When the stop is a city inside a regional guide (Bari inside Puglia), the
  *  chips are that city's docs and the region-wide ones follow. */
-function GuideCard({ stopSlug }: { stopSlug: string }) {
-  const [primary, ...extras] = guidesForStop(stopSlug);
+function GuideCard({ stopSlug, lang }: { stopSlug: string; lang: Lang }) {
+  const t = messages(lang).stop;
+  const [primary, ...extras] = guidesForStop(stopSlug, lang);
   if (!primary) return null;
 
-  const city = guideCityForStop(stopSlug);
+  const city = guideCityForStop(stopSlug, lang);
   // City docs are the specific ones; the guide's own docs are region-wide and
   // repeat the same names ("Transporte"), so they get their own labelled row.
   // Desvíos cercanos stays on /guias — on /stops it crowded the 7-chip grid.
@@ -393,7 +401,7 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
       >
         <BookOpen size={20} className="text-brick shrink-0" aria-hidden="true" />
         <span className="flex-1 min-w-0 truncate text-title-lg font-bold text-ink group-hover:text-brick-ink transition-colors duration-150">
-          {city ? `Guía de ${city.title}, ${primary.title}` : `Guía de ${primary.title}`}
+          {city ? t.guideOfCity(city.title, primary.title) : t.guideOf(primary.title)}
         </span>
         <ChevronRight size={14} className="text-border-strong shrink-0" aria-hidden="true" />
       </Link>
@@ -407,7 +415,7 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
           className="flex items-center gap-2 min-h-[50px] mt-2.5 rounded-xl bg-surface-2 px-4 py-2 transition-colors duration-150 hover:bg-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
         >
           <span className="label-text text-ink-3 shrink-0">
-            {primary.cities.length} ciudades
+            {t.cities(primary.cities.length)}
           </span>
           <span className="flex-1 min-w-0 text-meta text-ink-2 truncate">
             {primary.cities.map((c) => c.title).join(", ")}
@@ -419,7 +427,7 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
       {regionChips.length > 0 && (
         <div className="mt-2.5">
           <p className="label-text text-ink-3 mb-1.5">
-            Toda {primary.title}
+            {t.wholeRegion(primary.title)}
           </p>
           <DocChips guideSlug={primary.slug} docs={regionChips} flush />
         </div>
@@ -434,7 +442,7 @@ function GuideCard({ stopSlug }: { stopSlug: string }) {
               className="flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-ink-2 hover:text-ink transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick rounded"
             >
               <ChevronRight size={14} aria-hidden="true" />
-              También cerca: {guide.title}
+              {t.alsoNear(guide.title)}
             </Link>
           ))}
         </div>
@@ -474,12 +482,3 @@ function DocChips({
     </div>
   );
 }
-
-function formatShortDate(d: Date | string): string {
-  return new Date(d).toLocaleDateString("es-AR", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
-}
-

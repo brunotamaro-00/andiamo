@@ -6,6 +6,7 @@ import { PEOPLE, personLabel, type PersonView } from "@/lib/person";
 import { LogoutButton } from "@/components/LogoutButton";
 import { Modal } from "@/components/ui/Modal";
 import { MutationErrorBanner } from "@/components/ui/MutationErrorBanner";
+import { useLang, useT } from "@/components/LanguageProvider";
 
 /** "Ya preguntamos en esta pestaña". sessionStorage y no un ref: cada navegación
  *  remonta el componente, así que sin esto el prompt reaparecería al volver a la
@@ -49,6 +50,8 @@ interface Props {
 /** Header chip showing who is viewing the expenses, with a modal to switch.
  *  Only the Spitwise spend surfaces read this — everything else is shared. */
 export function PersonSwitcher({ person, promptWhenUnset = false }: Props) {
+  const t = useT();
+  const lang = useLang();
   const hydrated = useSyncExternalStore(subscribeNoop, getTrue, getFalse);
   const [open, setOpen] = useState(false);
   const [promptAnswered, setPromptAnswered] = useState(false);
@@ -82,10 +85,10 @@ export function PersonSwitcher({ person, promptWhenUnset = false }: Props) {
   const options: Array<{ value: string; label: string; hint: string }> = [
     ...PEOPLE.map((p) => ({
       value: p as string,
-      label: personLabel(p),
-      hint: "Su mitad de los gastos compartidos y sus gastos propios",
+      label: personLabel(p, lang),
+      hint: t.person.hintOne,
     })),
-    { value: "ambos", label: "Ambos", hint: "Todos los gastos del viaje, sin dividir" },
+    { value: "ambos", label: t.person.both, hint: t.person.hintBoth },
   ];
 
   return (
@@ -93,18 +96,18 @@ export function PersonSwitcher({ person, promptWhenUnset = false }: Props) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={`Ver gastos de: ${personLabel(person)}. Cambiar o salir`}
+        aria-label={t.person.trigger(personLabel(person, lang))}
         className="group flex min-h-[44px] items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
       >
         <span className="rounded-full bg-surface-2 px-3 py-1.5 text-meta font-semibold text-ink transition-colors duration-150 group-hover:bg-border">
-          {personLabel(person)}
+          {personLabel(person, lang)}
         </span>
       </button>
 
       {(open || prompting) && (
-        <Modal title="¿Quién sos?" onClose={close} locked={isPending}>
+        <Modal title={t.person.title} onClose={close} locked={isPending}>
           <p className="text-sm text-ink-2 mb-4">
-            Define de quién son los gastos que ves. El resto del viaje es igual para los dos.
+            {t.person.body}
           </p>
           <MutationErrorBanner message={error} />
           <div className="space-y-2">

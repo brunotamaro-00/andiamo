@@ -17,6 +17,8 @@ vi.mock("next/cache", () => ({ revalidatePath: (...a: unknown[]) => revalidatePa
 vi.mock("next/navigation", () => ({ redirect: (url: string) => redirect(url) }));
 vi.mock("next/server", () => ({ after: (fn: () => void) => fn() }));
 vi.mock("@/lib/auth", () => ({ requireAuth: vi.fn().mockResolvedValue(undefined) }));
+const requestLang = vi.fn();
+vi.mock("@/lib/i18n/server", () => ({ requestLang: () => requestLang() }));
 vi.mock("@/lib/spitwise", () => ({
   notifyStopsChanged: () => notifyStopsChanged(),
 }));
@@ -41,7 +43,7 @@ vi.mock("@/lib/db", () => ({
   isRecordMissing: () => false,
 }));
 
-import { createStop } from "./stops";
+import { createStop, updateStop } from "./stops";
 
 function form(fields: Record<string, string>) {
   const fd = new FormData();
@@ -51,6 +53,7 @@ function form(fields: Record<string, string>) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  requestLang.mockResolvedValue("es");
   findUnique.mockResolvedValue(null); // uniqueSlug: name is free
   findMany.mockResolvedValue([]); // shiftOrders: nothing to move
   create.mockResolvedValue({ id: "new" });
@@ -80,9 +83,12 @@ describe("createStop revalidations", () => {
     ).rejects.toThrow(/NEXT_REDIRECT:\/stops\/brujas/);
 
     expect(recalculateItinerary).toHaveBeenCalledOnce();
-    expect(revalidatePath).toHaveBeenCalledWith("/stops");
-    expect(revalidatePath).toHaveBeenCalledWith("/stops/[slug]", "page");
-    expect(revalidatePath).toHaveBeenCalledWith("/search");
+    // The real routes, one per language — not the public URL (lib/i18n/revalidate.ts).
+    for (const lang of ["es", "en"]) {
+      expect(revalidatePath).toHaveBeenCalledWith(`/${lang}/stops`);
+      expect(revalidatePath).toHaveBeenCalledWith(`/${lang}/search`);
+    }
+    expect(revalidatePath).toHaveBeenCalledWith("/[lang]/stops/[slug]", "page");
     expect(redirect).toHaveBeenCalledWith("/stops/brujas");
   });
 
@@ -91,5 +97,56 @@ describe("createStop revalidations", () => {
     expect(result).toEqual(expect.objectContaining({ error: expect.any(String) }));
     expect(revalidatePath).not.toHaveBeenCalled();
     expect(redirect).not.toHaveBeenCalled();
+  });
+});
+
+describe("escribir desde la app en inglés", () => {
+  const edit = (name: string) => form({ name, nights: "4", isCandidate: "false" });
+
+  beforeEach(() => {
+    requestLang.mockResolvedValue("en");
+    findUnique.mockResolvedValue({ slug: "londres", name: "Londres" });
+  });
+
+  it("cambiar las noches de London no renombra Londres", async () => {
+    await updateStop("id", edit("London"));
+    expect(update).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ name: "Londres", nights: 4 }) }),
+    );
+  });
+
+  it("un nombre editado de verdad sí se guarda", async () => {
+    await updateStop("id", edit("London, again"));
+    expect(update).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ name: "London, again" }) }),
+    );
+  });
+
+  it("guarda el país en español, como el resto de la base", async () => {
+    findUnique.mockResolvedValue(null);
+    await expect(
+      createStop(
+        form({
+          name: "Bruges",
+          country: "Belgium",
+          countryCode: "BE",
+          latitude: "51.2",
+          longitude: "3.2",
+          timezone: "Europe/Brussels",
+          nights: "2",
+          insertAfterOrder: "1",
+          isCandidate: "false",
+        }),
+      ),
+    ).rejects.toThrow(/NEXT_REDIRECT/);
+    expect(create).toHaveBeenCalledWith(
+      expect.objectContaining({ data: expect.objectContaining({ country: "Bélgica" }) }),
+    );
+  });
+
+  it("explica los errores en inglés", async () => {
+    expect(await updateStop("id", form({ name: "X", nights: "999" }))).toEqual({
+      error: "nights: 365 at most",
+    });
   });
 });

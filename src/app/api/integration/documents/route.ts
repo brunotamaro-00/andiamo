@@ -1,6 +1,5 @@
 import { NextRequest } from "next/server";
 import { isValidApiKey } from "@/lib/session";
-import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { DocumentKind } from "@/generated/prisma/enums";
 import {
@@ -10,6 +9,7 @@ import {
   rejectOversizedBody,
   validateUploadFile,
 } from "@/lib/document-upload";
+import { revalidateApp } from "@/lib/i18n/revalidate";
 
 export const runtime = "nodejs";
 
@@ -98,10 +98,10 @@ export async function POST(req: NextRequest) {
     return Response.json({ error: "no se pudo guardar el documento" }, { status: 500 });
   }
 
-  revalidatePath(stopSlug ? `/stops/${stopSlug}` : "/general");
+  revalidateApp(stopSlug ? `/stops/${stopSlug}` : "/general");
   // /search indexes document text — without this the voucher the bot just
   // forwarded doesn't come up in a search for it.
-  revalidatePath("/search");
+  revalidateApp("/search");
 
   return Response.json({ id: doc.id, stopSlug: stopSlug || null, label: doc.label });
 }

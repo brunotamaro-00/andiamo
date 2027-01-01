@@ -4,6 +4,8 @@ import manifestJson from "../../content/guides/manifest.json";
 import { IS_DEMO } from "./demo";
 import type { Guide, GuideCity, GuideCountry, GuideDoc, GuideManifest } from "./guide-types";
 import { docKind, flattenGuides, isNotasKatia } from "./guide-types";
+import type { Lang } from "./i18n/lang";
+import { GUIDE_TITLES_EN } from "./i18n/places-en";
 
 export type { Guide, GuideCity, GuideCountry, GuideDoc, GuideManifest } from "./guide-types";
 export { docKind, flattenGuides, guideDocs, guideSummary, isNotasKatia } from "./guide-types";
@@ -32,7 +34,7 @@ function dropNotasKatia(guide: Guide): Guide {
  *  showing. Emptying them here is the single lever: it also removes their
  *  routes (generateStaticParams + dynamicParams:false → 404), the offline
  *  precache entries, the search hits and the Spitwise export rows. */
-const manifest: GuideManifest = IS_DEMO
+const spanishManifest: GuideManifest = IS_DEMO
   ? {
       ...source,
       general: [],
@@ -47,9 +49,52 @@ const manifest: GuideManifest = IS_DEMO
     }
   : source;
 
+/** The two pseudo-guides that hold the trip-wide docs. They keep the guide
+ *  shape (so lookup, search and export stay uniform) but they have no page
+ *  under /guias: "El viaje" reads at `/general/[doc]`, next to the trip-wide
+ *  notes and documents it belongs with. */
+const TRIP_GUIDE_SLUGS = new Set(["general", "recursos"]);
+
+export function isTripGuide(guideSlug: string): boolean {
+  return TRIP_GUIDE_SLUGS.has(guideSlug);
+}
+
+const en = (title: string) => GUIDE_TITLES_EN[title] ?? title;
+const enDoc = (doc: GuideDoc): GuideDoc => ({ ...doc, title: en(doc.title) });
+const enGuide = (guide: Guide): Guide => ({
+  ...guide,
+  title: en(guide.title),
+  country: en(guide.country),
+  docs: guide.docs.map(enDoc),
+  dayTrips: guide.dayTrips.map(enDoc),
+  cities: guide.cities.map((c) => ({
+    ...c,
+    title: en(c.title),
+    docs: c.docs.map(enDoc),
+    dayTrips: c.dayTrips.map(enDoc),
+  })),
+  guides: guide.guides.map(enGuide),
+});
+
+/** Same tree in both languages: only titles change, never slugs or files. The
+ *  research itself (the markdown) exists in Spanish only. */
+const MANIFESTS: Record<Lang, GuideManifest> = {
+  es: spanishManifest,
+  en: {
+    general: spanishManifest.general.map(enDoc),
+    resources: spanishManifest.resources.map(enDoc),
+    countries: spanishManifest.countries.map((c) => ({
+      ...c,
+      name: en(c.name),
+      guides: c.guides.map(enGuide),
+      countryDocs: c.countryDocs.map(enDoc),
+    })),
+  },
+};
+
 /** Trip-wide docs and resources exposed as pseudo-guides so they share the
  *  /guias/[guide]/[doc] routes. */
-const PSEUDO_GUIDES: Guide[] = [
+const pseudoGuides = (manifest: GuideManifest): Guide[] => [
   ...(IS_DEMO
     ? []
     : [
@@ -89,29 +134,29 @@ const PSEUDO_GUIDES: Guide[] = [
     })),
 ];
 
-/** The two pseudo-guides that hold the trip-wide docs. They keep the guide
- *  shape (so lookup, search and export stay uniform) but they have no page
- *  under /guias: "El viaje" reads at `/general/[doc]`, next to the trip-wide
- *  notes and documents it belongs with. */
-const TRIP_GUIDE_SLUGS = new Set(["general", "recursos"]);
-
-export function isTripGuide(guideSlug: string): boolean {
-  return TRIP_GUIDE_SLUGS.has(guideSlug);
-}
+const PSEUDO_GUIDES: Record<Lang, Guide[]> = {
+  es: pseudoGuides(MANIFESTS.es),
+  en: pseudoGuides(MANIFESTS.en).map((g) =>
+    isTripGuide(g.slug) ? { ...g, title: en(g.title), country: en(g.country) } : g
+  ),
+};
 
 /** Where a guide doc reads. Trip-wide docs answer at `/general/[doc]`. */
 export function guideDocHref(guideSlug: string, docSlug: string): string {
   return isTripGuide(guideSlug) ? `/general/${docSlug}` : `/guias/${guideSlug}/${docSlug}`;
 }
 
-export function getManifest(): GuideManifest {
-  return manifest;
+export function getManifest(lang: Lang = "es"): GuideManifest {
+  return MANIFESTS[lang];
 }
 
 /** Every guide, including the trip-wide pseudo-guides. For anything that
  *  builds `/guias` URLs use `getRoutedGuides()` instead. */
-export function getAllGuides(): Guide[] {
-  return [...flattenGuides(manifest.countries.flatMap((c) => c.guides)), ...PSEUDO_GUIDES];
+export function getAllGuides(lang: Lang = "es"): Guide[] {
+  return [
+    ...flattenGuides(MANIFESTS[lang].countries.flatMap((c) => c.guides)),
+    ...PSEUDO_GUIDES[lang],
+  ];
 }
 
 /** Guides with a `/guias/[slug]` page — top-level and nested children. */
@@ -120,23 +165,24 @@ export function getRoutedGuides(): Guide[] {
 }
 
 /** Trip-wide docs in the order /general lists them. Empty in the demo. */
-export function getTripDocs(): GuideDoc[] {
+export function getTripDocs(lang: Lang = "es"): GuideDoc[] {
+  const manifest = MANIFESTS[lang];
   return [...manifest.general, ...manifest.resources];
 }
 
 /** Trip-wide doc behind `/general/[doc]`. The two pseudo-guides share one
  *  route namespace, so the slug is looked up across both (the sync rejects a
  *  collision). */
-export function getTripDoc(docSlug: string): GuideDocHit | null {
+export function getTripDoc(docSlug: string, lang: Lang = "es"): GuideDocHit | null {
   for (const slug of TRIP_GUIDE_SLUGS) {
-    const hit = getDoc(slug, docSlug);
+    const hit = getDoc(slug, docSlug, lang);
     if (hit) return hit;
   }
   return null;
 }
 
-export function getGuide(slug: string): Guide | null {
-  return getAllGuides().find((g) => g.slug === slug) ?? null;
+export function getGuide(slug: string, lang: Lang = "es"): Guide | null {
+  return getAllGuides(lang).find((g) => g.slug === slug) ?? null;
 }
 
 export interface GuideDocHit {
@@ -147,8 +193,12 @@ export interface GuideDocHit {
   city?: GuideCity;
 }
 
-export function getDoc(guideSlug: string, docSlug: string): GuideDocHit | null {
-  const guide = getGuide(guideSlug);
+export function getDoc(
+  guideSlug: string,
+  docSlug: string,
+  lang: Lang = "es"
+): GuideDocHit | null {
+  const guide = getGuide(guideSlug, lang);
   if (!guide) return null;
   const doc = guide.docs.find((d) => d.slug === docSlug);
   if (doc) return { guide, doc, isDayTrip: false };
@@ -229,17 +279,17 @@ export const STOP_TO_GUIDES: Record<string, string[]> = {
 export const STOP_TO_GUIDE_CITY: Record<string, string> = {};
 
 /** The city group a stop points at, when its primary guide has one. */
-export function guideCityForStop(stopSlug: string): GuideCity | null {
+export function guideCityForStop(stopSlug: string, lang: Lang = "es"): GuideCity | null {
   const citySlug = STOP_TO_GUIDE_CITY[stopSlug];
   if (!citySlug) return null;
-  const [primary] = guidesForStop(stopSlug);
+  const [primary] = guidesForStop(stopSlug, lang);
   return primary ? getGuideCity(primary, citySlug) : null;
 }
 
-export function guidesForStop(stopSlug: string): Guide[] {
+export function guidesForStop(stopSlug: string, lang: Lang = "es"): Guide[] {
   const slugs = STOP_TO_GUIDES[stopSlug] ?? [];
   return slugs
-    .map((s) => getGuide(s))
+    .map((s) => getGuide(s, lang))
     .filter((g): g is Guide => g !== null);
 }
 
@@ -273,12 +323,12 @@ export interface GuideSearchHit {
 }
 
 /** Diacritic-insensitive search over guide, city, doc and day-trip titles. */
-export function searchGuides(query: string, limit = 12): GuideSearchHit[] {
+export function searchGuides(query: string, limit = 12, lang: Lang = "es"): GuideSearchHit[] {
   const needle = normalize(query.trim());
   if (needle.length < 2) return [];
 
   const hits: GuideSearchHit[] = [];
-  for (const guide of getAllGuides()) {
+  for (const guide of getAllGuides(lang)) {
     // A trip pseudo-guide has no page of its own — only its docs are reachable
     // (/general/[doc]), so matching "El viaje" alone would be a dead result.
     if (!isTripGuide(guide.slug) && normalize(guide.title).includes(needle)) {

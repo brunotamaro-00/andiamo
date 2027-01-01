@@ -19,18 +19,32 @@ import { EmptyState, ListEnd } from "@/components/ui/EmptyState";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import { Flag } from "@/components/Flag";
 import { stopNumbers } from "@/lib/stop-numbers";
+import { messages } from "@/lib/i18n";
+import { asLang, formatShortDate } from "@/lib/i18n/lang";
+import { localizeStop } from "@/lib/i18n/content";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "Itinerario · Andiamo" };
 
-export default async function StopsPage() {
+interface Props {
+  params: Promise<{ lang: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return { title: messages(asLang((await params).lang)).meta.stops };
+}
+
+export default async function StopsPage({ params }: Props) {
   await requireAuth();
-  const [allStops, currentSlug, tripStartSetting, viewer] = await Promise.all([
+  const lang = asLang((await params).lang);
+  const t = messages(lang).stops;
+  const [storedStops, currentSlug, tripStartSetting, viewer] = await Promise.all([
     db.stop.findMany({ orderBy: { order: "asc" } }),
     getCurrentStopSlug(),
     db.setting.findUnique({ where: { key: "tripStartDate" } }),
     getPerson(),
   ]);
+
+  const allStops = storedStops.map((s) => localizeStop(s, lang));
 
   // Person-scoped stops swap per viewer (Pititas for Katia in place of the
   // Portugal leg); "Ambos" (null) sees the full household superset.
@@ -62,7 +76,7 @@ export default async function StopsPage() {
     <div className="min-h-full bg-canvas">
       {/* Header */}
       <PageHeader
-        subtitle="Itinerario"
+        subtitle={t.title}
         actions={
           /* El login ya no pregunta quién sos, así que la pregunta cae acá: sin
              cookie `trip_person`, PersonSwitcher abre su modal una vez. La demo
@@ -77,14 +91,14 @@ export default async function StopsPage() {
       {/* From 1024px the list keeps the left and the numbers go beside it, with
           the tools below them following the scroll. */}
       <main className="px-4 py-5 max-w-lg lg:max-w-4xl mx-auto lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-5 pb-tabbar">
-        <h1 className="sr-only">Itinerario</h1>
+        <h1 className="sr-only">{t.title}</h1>
         {/* Quick stats — one quiet line. The focal point of this screen is the
             current stop, so the numbers don't get a card of their own. */}
         <dl className="mb-4 lg:col-start-2 flex flex-wrap items-baseline gap-x-5 gap-y-1 animate-fade-in">
-          <Stat label="paradas" value={confirmedWithDates.length.toString()} />
-          <Stat label="noches" value={tripNights > 0 ? tripNights.toString() : "—"} />
+          <Stat label={t.statStops} value={confirmedWithDates.length.toString()} />
+          <Stat label={t.statNights} value={tripNights > 0 ? tripNights.toString() : "—"} />
           <Stat
-            label="países"
+            label={t.statCountries}
             value={[...new Set(realStops.map((s) => s.country).filter(Boolean))].length.toString()}
           />
         </dl>
@@ -94,8 +108,8 @@ export default async function StopsPage() {
         <div className="space-y-3 lg:col-start-1 lg:row-start-1 lg:row-span-2">
           {visibleStops.length === 0 && (
             <EmptyState
-              title="Sin paradas todavía"
-              description="Agregá tu primera ciudad y empezá a armar el itinerario."
+              title={t.emptyTitle}
+              description={t.emptyBody}
             />
           )}
           {visibleStops.map((stop, idx) => {
@@ -142,11 +156,11 @@ export default async function StopsPage() {
                   <p className="label-text text-gold-ink">
                     {isHere
                       ? tripDay !== null
-                        ? `Estás acá, día ${tripDay} del viaje`
-                        : "Estás acá"
+                        ? t.hereDay(tripDay)
+                        : t.here
                       : tripOver
-                      ? "Acá terminó el viaje"
-                      : "Próxima parada"}
+                      ? t.tripEnded
+                      : t.next}
                   </p>
                   <div className="mt-2 flex items-center gap-3">
                     <Flag flag={stop.countryFlag} className="text-3xl leading-none shrink-0" />
@@ -160,18 +174,18 @@ export default async function StopsPage() {
                       <span className="block font-bold text-ink">
                         {isHere && daysLeft !== null
                           ? daysLeft === 1
-                            ? "Última noche"
-                            : `Quedan ${daysLeft} días`
+                            ? t.lastNight
+                            : t.daysLeft(daysLeft)
                           : daysUntil !== null
                           ? daysUntil === 1
-                            ? "Llegás mañana"
-                            : `Llegás en ${daysUntil} días`
-                          : stop.arrivalDate && formatShortDate(new Date(stop.arrivalDate))}
+                            ? t.arriveTomorrow
+                            : t.arriveIn(daysUntil)
+                          : stop.arrivalDate && formatShortDate(stop.arrivalDate, lang)}
                       </span>
                       {isHere && stop.departureDate ? (
-                        <span className="block">hasta el {formatShortDate(new Date(stop.departureDate))}</span>
+                        <span className="block">{t.until(formatShortDate(stop.departureDate, lang))}</span>
                       ) : (
-                        stop.nights > 0 && <span className="block">{nightsLabel(stop.nights)}</span>
+                        stop.nights > 0 && <span className="block">{t.nights(stop.nights)}</span>
                       )}
                     </span>
                   </div>
@@ -195,7 +209,7 @@ export default async function StopsPage() {
                   ].join(" ")}
                 >
                   <span className="flex w-7 shrink-0 justify-center text-success">
-                    <Check size={16} role="img" aria-label="Visitada" />
+                    <Check size={16} role="img" aria-label={t.visited} />
                   </span>
                   <Flag flag={stop.countryFlag} className="text-lg leading-none shrink-0" />
                   <span className="flex min-w-0 flex-1 items-baseline gap-2">
@@ -209,7 +223,7 @@ export default async function StopsPage() {
                   </span>
                   {stop.arrivalDate && (
                     <span className="shrink-0 text-meta text-ink-3">
-                      {formatShortDate(new Date(stop.arrivalDate))}
+                      {formatShortDate(stop.arrivalDate, lang)}
                     </span>
                   )}
                 </Link>
@@ -258,16 +272,16 @@ export default async function StopsPage() {
                 {/* When and how long, as a right-hand column */}
                 <div className="shrink-0 text-right text-meta text-ink-3">
                   {isCandidate ? (
-                    <Badge variant="special">Tentativa</Badge>
+                    <Badge variant="special">{t.tentative}</Badge>
                   ) : (
                     stop.arrivalDate && (
                       <p className="font-semibold text-ink-2">
-                        {formatShortDate(new Date(stop.arrivalDate))}
+                        {formatShortDate(stop.arrivalDate, lang)}
                       </p>
                     )
                   )}
                   {stop.nights > 0 && (
-                    <p className={isCandidate ? "mt-0.5" : ""}>{nightsLabel(stop.nights)}</p>
+                    <p className={isCandidate ? "mt-0.5" : ""}>{t.nights(stop.nights)}</p>
                   )}
                 </div>
               </Link>
@@ -306,12 +320,4 @@ function Stat({ label, value }: { label: string; value: string }) {
       </dd>
     </div>
   );
-}
-
-function nightsLabel(nights: number): string {
-  return `${nights} ${nights === 1 ? "noche" : "noches"}`;
-}
-
-function formatShortDate(d: Date): string {
-  return d.toLocaleDateString("es-AR", { day: "numeric", month: "short", timeZone: "UTC" });
 }

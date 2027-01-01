@@ -4,8 +4,10 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Search, X, Loader2 } from "lucide-react";
 import { addRecentSearch } from "@/lib/recent-searches";
+import { useT } from "@/components/LanguageProvider";
 
 export function SearchBox({ initialQuery }: { initialQuery: string }) {
+  const t = useT();
   const router = useRouter();
   const [value, setValue] = useState(initialQuery);
   const [isPending, startTransition] = useTransition();
@@ -48,8 +50,8 @@ export function SearchBox({ initialQuery }: { initialQuery: string }) {
         type="search"
         value={value}
         onChange={(e) => update(e.target.value)}
-        placeholder="Buscar ciudades, lugares, notas…"
-        aria-label="Buscar en el viaje"
+        placeholder={t.search.placeholder}
+        aria-label={t.search.label}
         autoFocus
         enterKeyHint="search"
         className="w-full min-h-[50px] bg-surface border border-border rounded-full pl-11 pr-12 py-2.5 text-base text-ink placeholder:text-ink-3 focus:outline-none focus-visible:border-brick focus-visible:ring-2 focus-visible:ring-brick transition-colors"
@@ -57,7 +59,7 @@ export function SearchBox({ initialQuery }: { initialQuery: string }) {
       {value && (
         <button
           onClick={() => update("")}
-          aria-label="Limpiar búsqueda"
+          aria-label={t.search.clear}
           className="absolute right-1 top-1/2 -translate-y-1/2 h-11 w-11 flex items-center justify-center rounded-full text-ink-3 hover:text-ink hover:bg-surface-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
         >
           <X size={16} aria-hidden="true" />

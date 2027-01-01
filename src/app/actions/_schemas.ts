@@ -5,6 +5,8 @@
  */
 import { z } from "zod";
 import { DocumentKind } from "@/generated/prisma/enums";
+import { messages } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n/lang";
 
 /** Derived from the Prisma enum so the schema can't drift from the DB. */
 const documentKindEnum = z.enum(
@@ -143,11 +145,11 @@ export const CreateNoteApiSchema = z.object({
 /** A note with no title takes the first non-empty line of its body. Shared by
  *  the server actions and the integration route so a note dictated to the bot
  *  can't end up titled differently from one typed in the web. */
-export function derivedTitle(rawTitle: string, body: string): string {
+export function derivedTitle(rawTitle: string, body: string, lang: Lang = "es"): string {
   const t = rawTitle.trim();
   if (t) return t;
   const firstLine = body.split("\n").find((l) => l.trim());
-  return firstLine?.trim().slice(0, 80) || "Sin título";
+  return firstLine?.trim().slice(0, 80) || messages(lang).notes.untitled;
 }
 
 export const UpdateNoteSchema = z.object({
@@ -187,17 +189,40 @@ export type ActionResult<T = void> =
   | { data: T; error?: never }
   | { data?: never; error: string };
 
+/** Los mensajes de los esquemas de arriba, en inglés. Zod los fija al definir el
+ *  esquema, cuando todavía no se sabe quién va a leerlos. */
+const SCHEMA_MESSAGES_EN: Record<string, string> = {
+  "La URL debe comenzar con http:// o https://": "The URL has to start with http:// or https://",
+  "URL requerida": "URL required",
+  "Número inválido": "Invalid number",
+  "Coordenada inválida": "Invalid coordinate",
+  "Zona horaria inválida": "Invalid time zone",
+  "Formato AAAA-MM-DD": "Use YYYY-MM-DD",
+  "Fecha inválida": "Invalid date",
+};
+
+function schemaMessage(message: string, lang: Lang): string {
+  if (lang === "es") return message;
+  return SCHEMA_MESSAGES_EN[message] ?? message.replace(/^Máximo (\d+)$/, "$1 at most");
+}
+
 /** Parse a FormData against a Zod schema.
  *  Returns `{ ok: true, data }` or `{ ok: false, error }` — never throws. */
 export function parseForm<T extends z.ZodTypeAny>(
   formData: FormData,
   schema: T,
+  lang: Lang = "es",
 ): { ok: true; data: z.infer<T> } | { ok: false; error: string } {
   const raw = Object.fromEntries(formData.entries());
   const result = schema.safeParse(raw);
   if (!result.success) {
     const first = result.error.issues[0];
-    return { ok: false, error: first ? `${first.path.join(".")}: ${first.message}` : "Datos inválidos" };
+    return {
+      ok: false,
+      error: first
+        ? `${first.path.join(".")}: ${schemaMessage(first.message, lang)}`
+        : messages(lang).errors.invalidForm,
+    };
   }
   return { ok: true, data: result.data };
 }

@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { db, isRecordMissing, isUniqueViolation } from "@/lib/db";
@@ -11,6 +10,10 @@ import { shiftOrders, PARKED_ORDER, type Tx } from "@/lib/stop-order";
 import { recalculateItinerary } from "@/lib/itinerary";
 import { slugify } from "@/lib/slug";
 import { parseForm, CreateStopSchema, UpdateStopSchema, TripStartSchema } from "./_schemas";
+import { messages } from "@/lib/i18n";
+import { keepStored, storedCountry } from "@/lib/i18n/content";
+import { revalidateApp } from "@/lib/i18n/revalidate";
+import { requestLang } from "@/lib/i18n/server";
 
 // INVARIANT: a stop's slug is set once at creation and never changes —
 // Spitwise joins expenses to stops by slug. If slug editing is ever
@@ -28,12 +31,14 @@ async function uniqueSlug(base: string, excludeId?: string): Promise<string> {
 
 export async function createStop(formData: FormData) {
   await requireAuth();
+  const lang = await requestLang();
 
-  const parsed = parseForm(formData, CreateStopSchema);
+  const parsed = parseForm(formData, CreateStopSchema, lang);
   if (!parsed.ok) return { error: parsed.error };
-  const { name, country, countryCode, latitude, longitude, timezone, nights, insertAfterOrder, isCandidate } =
+  const { name, countryCode, latitude, longitude, timezone, nights, insertAfterOrder, isCandidate } =
     parsed.data;
 
+  const country = storedCountry(parsed.data.country, countryCode, lang);
   const currencyCode = currencyForCountry(countryCode);
   const countryFlag = flagFromCountryCode(countryCode);
   const slug = await uniqueSlug(slugify(name));
@@ -68,7 +73,7 @@ export async function createStop(formData: FormData) {
     // double tap on a slow connection races itself into a P2002. Expected
     // failure, not a 500: the second tap simply loses.
     if (isUniqueViolation(e)) {
-      return { error: "Esa parada ya existe o se creó otra al mismo tiempo. Probá de nuevo." };
+      return { error: messages(lang).errors.duplicateStop };
     }
     throw e;
   }
@@ -78,14 +83,14 @@ export async function createStop(formData: FormData) {
   // Registered before redirect() (which throws NEXT_REDIRECT); runs post-response.
   after(() => notifyStopsChanged());
 
-  revalidatePath("/stops");
+  revalidateApp("/stops");
   // Same reason as updateStop/deleteStop: recalculateItinerary just rewrote the
   // dates of every stop after the insertion point, so their cached detail pages
   // would keep the old arrival and countdown for the whole staleTimes window.
-  revalidatePath("/stops/[slug]", "page");
+  revalidateApp("/stops/[slug]", "page");
   // /search indexes stop name and country — without this the city just added is
   // not findable by name until the cache expires.
-  revalidatePath("/search");
+  revalidateApp("/search");
   redirect(`/stops/${slug}`);
 }
 
@@ -121,16 +126,18 @@ async function applyMove(tx: Tx, id: string, afterOrder: number): Promise<void> 
  */
 export async function updateStop(id: string, formData: FormData, afterOrder?: number) {
   await requireAuth();
+  const lang = await requestLang();
 
-  const parsed = parseForm(formData, UpdateStopSchema);
+  const parsed = parseForm(formData, UpdateStopSchema, lang);
   if (!parsed.ok) return { error: parsed.error };
-  const { name, nights, isCandidate } = parsed.data;
+  const { nights, isCandidate } = parsed.data;
 
   const current = await db.stop.findUnique({
     where: { id },
-    select: { slug: true },
+    select: { slug: true, name: true },
   });
-  if (!current) return { error: "Parada no encontrada" };
+  if (!current) return { error: messages(lang).errors.stopNotFound };
+  const name = keepStored(parsed.data.name, current.name, lang);
 
   try {
     // Field update and reorder in one transaction. Split apart, a P2002 from a
@@ -146,7 +153,7 @@ export async function updateStop(id: string, formData: FormData, afterOrder?: nu
   } catch (e) {
     // The findUnique above is not a lock: the stop can be deleted in between,
     // and an uncaught P2025 here would 500 instead of returning { error }.
-    if (isRecordMissing(e)) return { error: "Parada no encontrada" };
+    if (isRecordMissing(e)) return { error: messages(lang).errors.stopNotFound };
     throw e;
   }
 
@@ -154,12 +161,12 @@ export async function updateStop(id: string, formData: FormData, afterOrder?: nu
   if (recalc.error) return recalc;
   after(() => notifyStopsChanged());
 
-  revalidatePath(`/stops/${current.slug}`);
-  revalidatePath("/stops");
+  revalidateApp(`/stops/${current.slug}`);
+  revalidateApp("/stops");
   // Every other stop's dates can have moved too — their cached detail pages
   // would keep the old arrival and countdown for the whole staleTimes window.
-  revalidatePath("/stops/[slug]", "page");
-  revalidatePath("/search");
+  revalidateApp("/stops/[slug]", "page");
+  revalidateApp("/search");
 }
 
 export async function deleteStop(id: string) {
@@ -201,18 +208,19 @@ export async function deleteStop(id: string) {
   await recalculateItinerary();
   after(() => notifyStopsChanged());
 
-  revalidatePath("/stops");
-  revalidatePath("/stops/[slug]", "page");
+  revalidateApp("/stops");
+  revalidateApp("/stops/[slug]", "page");
   // The cascade took this stop's notes and documents with it; /search indexes
   // their text and would keep listing rows that now lead to a 404.
-  revalidatePath("/search");
+  revalidateApp("/search");
   redirect("/stops");
 }
 
 export async function setTripStart(formData: FormData): Promise<{ error?: string }> {
   await requireAuth();
+  const lang = await requestLang();
 
-  const parsed = parseForm(formData, TripStartSchema);
+  const parsed = parseForm(formData, TripStartSchema, lang);
   if (!parsed.ok) return { error: parsed.error };
   const { tripStartDate } = parsed.data;
 
@@ -229,7 +237,7 @@ export async function setTripStart(formData: FormData): Promise<{ error?: string
   if (recalc.error) return recalc;
   after(() => notifyStopsChanged());
 
-  revalidatePath("/stops");
-  revalidatePath("/stops/[slug]", "page");
+  revalidateApp("/stops");
+  revalidateApp("/stops/[slug]", "page");
   return {};
 }

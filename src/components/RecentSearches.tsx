@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getRecentSearches } from "@/lib/recent-searches";
+import { useT } from "@/components/LanguageProvider";
 
 /** Chips with the last searches, shown on /search's empty state. Reads
  *  localStorage after mount (SSR renders nothing) — en viaje se repiten
  *  siempre las mismas búsquedas. */
 export function RecentSearches() {
+  const t = useT();
   const [recents, setRecents] = useState<string[]>([]);
 
   useEffect(() => {
@@ -21,7 +23,7 @@ export function RecentSearches() {
   return (
     <div className="animate-fade-in">
       <h2 className="mb-2 text-title-lg font-bold text-ink">
-        Recientes
+        {t.search.recent}
       </h2>
       <div className="flex flex-wrap gap-1.5">
         {recents.map((q) => (

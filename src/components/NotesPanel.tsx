@@ -15,6 +15,7 @@ import { InlineDeleteConfirm } from "@/components/ui/InlineDeleteConfirm";
 import { MutationErrorBanner } from "@/components/ui/MutationErrorBanner";
 import { rowActionBtn as actionBtn } from "@/components/ui/row-action";
 import { useToast } from "@/components/ui/Toast";
+import { useT } from "@/components/LanguageProvider";
 
 interface Note {
   id: string;
@@ -37,6 +38,7 @@ type OptimisticAction =
   | { type: "add"; note: Note };
 
 export function NotesPanel({ stopId, slug, notes, path }: NotesPanelProps) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [addError, setAddError] = useState<string | null>(null);
   const [detailId, setDetailId] = useState<string | null>(null);
@@ -63,7 +65,7 @@ export function NotesPanel({ stopId, slug, notes, path }: NotesPanelProps) {
   function handleTogglePin(id: string) {
     if (isTempId(id)) return;
     haptics.tap();
-    mutate({ type: "togglePin", id }, () => toggleNotePin(id, path), "No se pudo guardar el cambio. Reintentá.");
+    mutate({ type: "togglePin", id }, () => toggleNotePin(id, path), t.notes.pinError);
   }
 
   function handleDelete(id: string) {
@@ -74,7 +76,7 @@ export function NotesPanel({ stopId, slug, notes, path }: NotesPanelProps) {
     if (isTempId(id)) return;
     setDetailId(null);
     haptics.warning();
-    mutate({ type: "delete", id }, () => deleteNote(id, path), "No se pudo borrar la nota. Reintentá.", () => toast("Nota borrada"));
+    mutate({ type: "delete", id }, () => deleteNote(id, path), t.notes.deleteError, () => toast(t.notes.deleted));
   }
 
   function handleAdd(formData: FormData) {
@@ -95,10 +97,10 @@ export function NotesPanel({ stopId, slug, notes, path }: NotesPanelProps) {
     mutate(
       { type: "add", note: temp },
       () => createNote(formData),
-      "No se pudo agregar la nota. Reintentá.",
+      t.notes.addError,
       () => {
         setOpen(false);
-        toast("Nota agregada");
+        toast(t.notes.added);
       },
       (msg) => setAddError(msg),
     );
@@ -121,7 +123,7 @@ export function NotesPanel({ stopId, slug, notes, path }: NotesPanelProps) {
     await new Promise<void>((resolve) => {
       run(
         () => updateNote(id, fd, path),
-        "No se pudo guardar la nota. Reintentá.",
+        t.notes.saveError,
         () => {
           outcome = "ok";
           haptics.success();
@@ -140,12 +142,12 @@ export function NotesPanel({ stopId, slug, notes, path }: NotesPanelProps) {
   return (
     <Card>
       <SectionHeader
-        title="Notas"
+        title={t.notes.title}
         count={optimisticNotes.length > 0 ? optimisticNotes.length : undefined}
         action={
           <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>
             <Plus size={14} aria-hidden="true" />
-            Agregar
+            {t.common.add}
           </Button>
         }
       />
@@ -154,12 +156,12 @@ export function NotesPanel({ stopId, slug, notes, path }: NotesPanelProps) {
 
       {sorted.length === 0 ? (
         <EmptyState
-          title="Sin notas todavía"
-          description="Guardá recordatorios: códigos de reserva, horarios, lo que pagás en efectivo."
+          title={t.notes.emptyTitle}
+          description={t.notes.emptyBody}
           action={
             <Button variant="primary" size="sm" onClick={() => setOpen(true)}>
               <Plus size={14} aria-hidden="true" />
-              Agregar la primera
+              {t.notes.addFirst}
             </Button>
           }
         />
@@ -212,6 +214,7 @@ function NoteRow({
   onOpen: () => void;
   onTogglePin: () => void;
 }) {
+  const t = useT();
   const hasBody = Boolean(note.body?.trim());
 
   return (
@@ -219,7 +222,7 @@ function NoteRow({
       <button
         onClick={onOpen}
         disabled={pending}
-        aria-label={`Ver nota "${note.title}"`}
+        aria-label={t.notes.view(note.title)}
         className="flex min-h-[60px] min-w-0 flex-1 flex-col justify-center py-3 pl-4 text-left transition-colors hover:bg-surface-2/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brick disabled:cursor-default"
       >
         <span className="block w-full truncate text-title font-semibold text-ink">{note.title}</span>
@@ -233,7 +236,7 @@ function NoteRow({
       <button
         onClick={onTogglePin}
         disabled={pending}
-        aria-label={note.pinned ? "Quitar pin" : "Fijar arriba"}
+        aria-label={note.pinned ? t.notes.unpin : t.notes.pin}
         aria-pressed={note.pinned}
         className={`${actionBtn} disabled:opacity-50 hover:bg-surface-2 ${
           note.pinned ? "text-warning" : "text-ink-3 hover:text-ink"
@@ -261,19 +264,20 @@ function NoteDetailModal({
   onDelete: () => void;
   onClose: () => void;
 }) {
+  const t = useT();
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
 
   if (editing) {
     return (
-      <Modal title="Editar nota" onClose={onClose}>
+      <Modal title={t.notes.editTitle} onClose={onClose}>
         <NoteEditor note={note} onSave={onSave} onDone={() => setEditing(false)} />
       </Modal>
     );
   }
 
   return (
-    <Modal title="Nota" onClose={onClose}>
+    <Modal title={t.notes.one} onClose={onClose}>
       <div className="space-y-4">
         <div className="flex items-center gap-2">
           {note.pinned && (
@@ -292,11 +296,11 @@ function NoteDetailModal({
           <div className="flex gap-2 pt-1">
             <Button type="button" variant="secondary" className="flex-1" onClick={() => setEditing(true)}>
               <Pencil size={14} aria-hidden="true" />
-              Editar
+              {t.common.edit}
             </Button>
             <Button type="button" variant="danger" className="flex-1" onClick={() => setConfirming(true)}>
               <Trash2 size={14} aria-hidden="true" />
-              Borrar
+              {t.common.delete}
             </Button>
           </div>
         )}
@@ -314,6 +318,7 @@ function NoteEditor({
   onSave: (title: string, body: string) => Promise<"ok" | "error">;
   onDone: () => void;
 }) {
+  const t = useT();
   const [title, setTitle] = useState(note.title);
   const [body, setBody] = useState(note.body);
   const [status, setStatus] = useState<SaveStatus>("idle");
@@ -384,8 +389,8 @@ function NoteEditor({
           setTitle(e.target.value);
           scheduleSave(e.target.value, body);
         }}
-        aria-label="Título de la nota"
-        placeholder="Título"
+        aria-label={t.notes.titleLabel}
+        placeholder={t.notes.titlePlaceholder}
         className="w-full bg-transparent text-base font-medium text-ink placeholder:text-ink-3 focus:outline-none"
         autoFocus
       />
@@ -395,8 +400,8 @@ function NoteEditor({
           setBody(e.target.value);
           scheduleSave(title, e.target.value);
         }}
-        aria-label="Texto de la nota"
-        placeholder="Detalles..."
+        aria-label={t.notes.bodyLabel}
+        placeholder={t.notes.bodyPlaceholder}
         rows={Math.min(12, Math.max(3, body.split("\n").length + 1))}
         className="w-full bg-transparent text-base text-ink-2 placeholder:text-ink-3 focus:outline-none resize-none"
       />
@@ -405,27 +410,27 @@ function NoteEditor({
           {status === "saving" && (
             <>
               <Loader2 size={14} className="animate-spin" aria-hidden="true" />
-              Guardando…
+              {t.notes.saving}
             </>
           )}
           {status === "saved" && (
             <>
               <Check size={14} aria-hidden="true" className="text-success" />
-              Guardado
+              {t.notes.saved}
             </>
           )}
           {status === "error" && (
             <span className="text-danger flex items-center gap-1 font-semibold">
               <AlertCircle size={14} aria-hidden="true" />
-              No se guardó. No cierres.
+              {t.notes.notSaved}
             </span>
           )}
           {status === "idle" && !title.trim() && body.trim() && (
-            <span className="text-ink-3 text-caption">Sin título</span>
+            <span className="text-ink-3 text-caption">{t.notes.untitled}</span>
           )}
         </span>
         <Button variant="ghost" size="sm" onClick={done}>
-          Listo
+          {t.common.done}
         </Button>
       </div>
     </div>
@@ -444,6 +449,7 @@ function AddNoteModal({
   error: string | null;
   busy: boolean;
 }) {
+  const t = useT();
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
   const [pinned, setPinned] = useState(false);
@@ -458,7 +464,7 @@ function AddNoteModal({
   }
 
   return (
-    <Modal title="Nueva nota" onClose={onClose} locked={busy}>
+    <Modal title={t.notes.newTitle} onClose={onClose} locked={busy}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -467,16 +473,16 @@ function AddNoteModal({
         className="space-y-3"
       >
         <Field
-          label="Título (opcional)"
+          label={t.notes.fieldTitle}
           name="title"
-          placeholder="Ej: Hostel paga en cash"
+          placeholder={t.notes.fieldTitlePlaceholder}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
         <TextareaField
-          label="Texto"
+          label={t.notes.fieldBody}
           name="body"
-          placeholder="Detalles..."
+          placeholder={t.notes.bodyPlaceholder}
           rows={3}
           value={body}
           onChange={(e) => setBody(e.target.value)}
@@ -490,15 +496,15 @@ function AddNoteModal({
             onChange={(e) => setPinned(e.target.checked)}
             className="h-5 w-5 rounded border-ink-3 accent-brick focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
           />
-          Fijar arriba
+          {t.notes.pin}
         </label>
         <MutationErrorBanner message={error} />
         <SaveBar>
           <Button type="button" variant="secondary" className="flex-1" onClick={onClose} disabled={busy}>
-            Cancelar
+            {t.common.cancel}
           </Button>
           <Button type="submit" variant="primary" className="flex-1" loading={busy}>
-            Guardar
+            {t.common.save}
           </Button>
         </SaveBar>
       </form>

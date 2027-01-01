@@ -12,6 +12,8 @@
  * look like once the move lands.
  */
 import { computeItinerary } from "./itinerary-core";
+import { messages } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n/lang";
 
 /** A stop as it appears in the itinerary spine (the picker's context rows). */
 export interface SpineStop {
@@ -163,13 +165,14 @@ function toRow(s: SpineStop): PreviewRow {
  * Human label for a slot — "Al principio", "Entre X e Y", "Al final".
  * Used by the collapsed row that opens the picker.
  */
-export function slotLabel(spine: SpineStop[], slot: number): string {
+export function slotLabel(spine: SpineStop[], slot: number, lang: Lang = "es"): string {
+  const t = messages(lang).position;
   const at = clampSlot(spine, slot);
   const before = at > 0 ? spine[at - 1] : null;
   const after = at < spine.length ? spine[at] : null;
 
-  if (!before && !after) return "Primera parada del viaje";
-  if (!before) return `Al principio, antes de ${after!.name}`;
-  if (!after) return `Al final, después de ${before.name}`;
-  return `Entre ${before.name} y ${after.name}`;
+  if (!before && !after) return t.slotOnly;
+  if (!before) return t.slotStart(after!.name);
+  if (!after) return t.slotEnd(before.name);
+  return t.slotBetween(before.name, after.name);
 }

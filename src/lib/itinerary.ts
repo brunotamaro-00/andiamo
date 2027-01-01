@@ -1,9 +1,9 @@
 import { after } from "next/server";
-import { revalidatePath } from "next/cache";
 import { db } from "./db";
 import { dateToStr } from "./trip";
 import { fetchTempRange } from "./temp-range";
 import { computeItinerary } from "./itinerary-core";
+import { revalidateApp } from "./i18n/revalidate";
 
 // The walk itself lives in `itinerary-core.ts` — a server-free module, so the
 // position picker can preview a move with the exact same function. Re-exported
@@ -196,8 +196,8 @@ async function refreshTempRanges(targets: TempRangeTarget[]): Promise<void> {
       ),
     );
 
-    revalidatePath("/stops");
-    for (const u of withRange) revalidatePath(`/stops/${u.slug}`);
+    revalidateApp("/stops");
+    for (const u of withRange) revalidateApp(`/stops/${u.slug}`);
   } catch {
     // Best-effort: a failed refresh keeps the previous tempRange
   }

@@ -4,6 +4,7 @@ import { useId } from "react";
 import { Minus, Plus } from "lucide-react";
 import { MAX_NIGHTS } from "@/app/actions/_schemas";
 import { labelClass } from "./Field";
+import { useT } from "@/components/LanguageProvider";
 
 /**
  * Nights as a stepper instead of a number input.
@@ -23,17 +24,18 @@ export function NightsStepper({
   onChange: (n: number) => void;
   name?: string;
 }) {
+  const t = useT();
   const id = useId();
   const clamp = (n: number) => Math.max(0, Math.min(MAX_NIGHTS, n));
 
   return (
     <div>
       <label htmlFor={id} className={labelClass}>
-        Noches
+        {t.nights.label}
       </label>
       <div className="flex items-center gap-2 rounded-xl bg-surface-2 p-1.5">
         <StepButton
-          label="Una noche menos"
+          label={t.nights.less}
           icon={Minus}
           disabled={value <= 0}
           onClick={() => onChange(clamp(value - 1))}
@@ -58,11 +60,11 @@ export function NightsStepper({
             id={`${id}-unit`}
             className="mt-0.5 label-text text-ink-3"
           >
-            {value === 0 ? "tránsito, mismo día" : value === 1 ? "noche" : "noches"}
+            {t.nights.unit(value)}
           </span>
         </div>
         <StepButton
-          label="Una noche más"
+          label={t.nights.more}
           icon={Plus}
           disabled={value >= MAX_NIGHTS}
           onClick={() => onChange(clamp(value + 1))}

@@ -1,0 +1,397 @@
+/** Textos en español. Es la fuente del tipo `Messages`: una clave que falte en
+ *  `en.ts` no compila. */
+export const es = {
+  brand: {
+    title: "Andiamo · Guía de viaje",
+    tagline: "Todo el viaje, en el bolsillo · Europa 2026",
+    ogLocale: "es_ES",
+  },
+
+  /** Títulos de pestaña del navegador. */
+  meta: {
+    stops: "Itinerario · Andiamo",
+    general: "General · Andiamo",
+    search: "Buscar · Andiamo",
+    guides: "Guías · Andiamo",
+    guide: (title: string) => `${title} · Guías · Andiamo`,
+    tripDoc: (title: string) => `${title} · General · Andiamo`,
+  },
+
+  common: {
+    cancel: "Cancelar",
+    save: "Guardar",
+    saving: "Guardando...",
+    add: "Agregar",
+    adding: "Agregando...",
+    edit: "Editar",
+    delete: "Borrar",
+    open: "Abrir",
+    done: "Listo",
+    close: "Cerrar",
+    back: "Volver",
+    retry: "Reintentar",
+    confirmDelete: "Sí, borrar",
+    seeItinerary: "Ver itinerario",
+  },
+
+  language: {
+    /** Siempre en el otro idioma: es para quien no entiende el actual. */
+    switchTo: "View in English",
+    offline: "Sin conexión no se puede cambiar el idioma",
+  },
+
+  tabs: {
+    nav: "Navegación principal",
+    stops: "Itinerario",
+    today: "Hoy",
+    guides: "Guías",
+    search: "Buscar",
+    general: "General",
+  },
+
+  header: {
+    goToItinerary: "Ir al itinerario",
+    refreshing: "Actualizando",
+  },
+
+  banners: {
+    demo: "Demo pública",
+    demoData: "Datos inventados",
+    seeSpitwise: "Ver Spitwise ↗",
+    offline: "Sin conexión. Ves los datos guardados.",
+  },
+
+  login: {
+    demoTitle: "La app que construí para nuestro viaje por Europa",
+    demoBody:
+      "Itinerario, guías y documentos en un solo lugar, con los gastos en vivo desde Spitwise, mi otra app.",
+    demoReset:
+      "Los datos son inventados y se regeneran cada noche: podés editar y borrar lo que quieras.",
+    enterDemo: "Entrar a la demo",
+    demoStack: "Next.js 16, React 19, Prisma 7, PostgreSQL y PWA sin conexión",
+    prodTitle: "¿Venís desde mi CV o LinkedIn?",
+    prodBody:
+      "Andiamo es la app que usamos todos los días en el viaje: itinerario, guías, documentos y los gastos en vivo. La demo pública es exactamente la misma app, con datos de ejemplo.",
+    prodStack: "Next.js 16, React 19, Prisma y PWA sin conexión",
+    gate: "Soy Bruno o Katia",
+    password: "Contraseña",
+    enter: "Entrar",
+    errorEmpty: "Ingresá la contraseña.",
+    errorPassword: "Contraseña incorrecta.",
+    errorThrottled: "Demasiados intentos. Probá de nuevo en un minuto.",
+  },
+
+  errorPage: {
+    title: "Algo salió mal",
+    body: "No pudimos cargar esta sección. Probá de nuevo.",
+    globalBody:
+      "La app no pudo arrancar. Probá de nuevo; si sigue fallando, abrí el itinerario guardado.",
+  },
+
+  notFound: {
+    title: "Parada no encontrada",
+    body: "Esta ciudad no está en el itinerario o el link es incorrecto.",
+  },
+
+  stops: {
+    title: "Itinerario",
+    statStops: "paradas",
+    statNights: "noches",
+    statCountries: "países",
+    emptyTitle: "Sin paradas todavía",
+    emptyBody: "Agregá tu primera ciudad y empezá a armar el itinerario.",
+    here: "Estás acá",
+    hereDay: (day: number) => `Estás acá, día ${day} del viaje`,
+    tripDay: (day: number) => `Día ${day} del viaje`,
+    tripEnded: "Acá terminó el viaje",
+    next: "Próxima parada",
+    lastNight: "Última noche",
+    daysLeft: (n: number) => `Quedan ${n} días`,
+    arriveTomorrow: "Llegás mañana",
+    arriveIn: (n: number) => `Llegás en ${n} días`,
+    until: (date: string) => `hasta el ${date}`,
+    untilStart: (date: string) => `Hasta el ${date}`,
+    untilAbout: (date: string) => `Hasta el ≈${date}`,
+    visited: "Visitada",
+    tentative: "Tentativa",
+    nights: (n: number) => `${n} ${n === 1 ? "noche" : "noches"}`,
+  },
+
+  stop: {
+    guideOf: (place: string) => `Guía de ${place}`,
+    guideOfCity: (city: string, region: string) => `Guía de ${city}, ${region}`,
+    cities: (n: number) => `${n} ciudades`,
+    wholeRegion: (region: string) => `Toda ${region}`,
+    alsoNear: (place: string) => `También cerca: ${place}`,
+  },
+
+  editStop: {
+    title: "Editar ciudad",
+    name: "Nombre",
+    placement: "Posición y estado",
+    tentative: "Tentativa (sin decidir)",
+    tentativeHint: "Recibe fechas pero no corre al resto del viaje.",
+    delete: "Borrar ciudad",
+    deleteMessage: (name: string) =>
+      `¿Borrar "${name}" y todas sus notas y documentos? Esta acción no se puede deshacer.`,
+    saved: "Ciudad actualizada",
+    saveError: "Ocurrió un error al guardar. Intentá de nuevo.",
+    deleteError: "No se pudo borrar la ciudad. Intentá de nuevo.",
+  },
+
+  addStop: {
+    title: "Agregar ciudad",
+    searchLabel: "Buscar ciudad",
+    placeholder: "Ej: Brujas, Estocolmo, Dubrovnik...",
+    searching: "Buscando ciudades",
+    found: (n: number) => `${n} ciudades encontradas`,
+    none: "Sin resultados",
+    noneFor: (q: string) => `Sin resultados para "${q}"`,
+    noneHint:
+      "Probá con el nombre en su idioma original, o con la ciudad grande más cercana.",
+    promptTitle: "¿A qué ciudad van?",
+    promptBody:
+      "Buscala por nombre y elegila de la lista. Después definís las noches y dónde entra en el itinerario.",
+    change: "Cambiar",
+    backTo: (name: string) => `Volver a ${name}`,
+    geoError: "No se pudo buscar. Revisá la conexión.",
+    addError: "No se pudo agregar la parada. Probá de nuevo.",
+  },
+
+  position: {
+    title: "Posición",
+    field: "Posición en el itinerario",
+    newCity: "Nueva ciudad",
+    arrives: (date: string) => `Llega el ${date}`,
+    noDate: "Sin fecha: falta el inicio del viaje",
+    tentativeSuffix: ", tentativa",
+    summaryArrives: (date: string, tentative: boolean) =>
+      `Llega el ${date}, ${tentative ? "tentativa" : "confirmada"}`,
+    summaryNoDate: (tentative: boolean): string => (tentative ? "tentativa" : "Confirmada"),
+    transit: "tránsito",
+    slotOnly: "Primera parada del viaje",
+    slotStart: (next: string) => `Al principio, antes de ${next}`,
+    slotEnd: (prev: string) => `Al final, después de ${prev}`,
+    slotBetween: (prev: string, next: string) => `Entre ${prev} y ${next}`,
+  },
+
+  nights: {
+    label: "Noches",
+    less: "Una noche menos",
+    more: "Una noche más",
+    unit: (n: number): string => (n === 0 ? "tránsito, mismo día" : n === 1 ? "noche" : "noches"),
+  },
+
+  tripStart: {
+    label: "Inicio del viaje",
+    pick: "Elegir fecha",
+    saved: "Inicio del viaje actualizado",
+    error: "No se pudo guardar. Intentá de nuevo.",
+  },
+
+  person: {
+    both: "Ambos",
+    trigger: (who: string) => `Ver gastos de: ${who}. Cambiar o salir`,
+    title: "¿Quién sos?",
+    body: "Define de quién son los gastos que ves. El resto del viaje es igual para los dos.",
+    hintOne: "Su mitad de los gastos compartidos y sus gastos propios",
+    hintBoth: "Todos los gastos del viaje, sin dividir",
+  },
+
+  spend: {
+    title: "Gastos",
+    titleOf: (who: string) => `Gastos de ${who}`,
+    empty: "Sin gastos todavía",
+    perDay: (usd: number, days: number) =>
+      `≈ USD ${usd} por día en ${days} ${days === 1 ? "día" : "días"}`,
+    other: "Otros",
+    /** Las categorías llegan en español desde Spitwise. */
+    category: (name: string) => name,
+  },
+
+  notes: {
+    title: "Notas",
+    emptyTitle: "Sin notas todavía",
+    emptyBody:
+      "Guardá recordatorios: códigos de reserva, horarios, lo que pagás en efectivo.",
+    addFirst: "Agregar la primera",
+    view: (title: string) => `Ver nota "${title}"`,
+    unpin: "Quitar pin",
+    pin: "Fijar arriba",
+    one: "Nota",
+    editTitle: "Editar nota",
+    newTitle: "Nueva nota",
+    titleLabel: "Título de la nota",
+    titlePlaceholder: "Título",
+    bodyLabel: "Texto de la nota",
+    bodyPlaceholder: "Detalles...",
+    fieldTitle: "Título (opcional)",
+    fieldTitlePlaceholder: "Ej: Hostel paga en cash",
+    fieldBody: "Texto",
+    saving: "Guardando…",
+    saved: "Guardado",
+    notSaved: "No se guardó. No cierres.",
+    untitled: "Sin título",
+    added: "Nota agregada",
+    deleted: "Nota borrada",
+    pinError: "No se pudo guardar el cambio. Reintentá.",
+    deleteError: "No se pudo borrar la nota. Reintentá.",
+    addError: "No se pudo agregar la nota. Reintentá.",
+    saveError: "No se pudo guardar la nota. Reintentá.",
+  },
+
+  docs: {
+    title: "Documentos",
+    one: "Documento",
+    emptyTitle: "Sin documentos",
+    emptyBodyDemo: "Guardá entradas, reservas y seguros pegando un link.",
+    emptyBody: "Guardá entradas, reservas y seguros. Subí PDFs/imágenes o pegá un link.",
+    addTitle: "Agregar documento",
+    editTitle: "Editar documento",
+    view: (label: string) => `Ver detalle de "${label}"`,
+    openDoc: (label: string) => `Abrir ${label}`,
+    download: "Descargar",
+    downloadLabel: "Descargar documento al celular",
+    downloadOffline: "El archivo no está disponible sin conexión",
+    downloadError: "No se pudo descargar el archivo",
+    source: "Tipo de documento",
+    sourceFile: "Archivo",
+    sourceLink: "Link",
+    label: "Etiqueta",
+    linkLabelPlaceholder: "Ej: Check-in Generator Hostel",
+    fileLabelPlaceholder: "Ej: Voucher hostel Londres",
+    note: "Nota",
+    notePlaceholder: "Opcional: descripción o detalle",
+    noteEditPlaceholder: "Descripción o detalle del documento…",
+    kind: "Tipo",
+    date: "Fecha (entrada/reserva)",
+    dateHint: "Opcional. Ordena los documentos.",
+    urlHint: "Link a la reserva, entrada o check-in online",
+    file: "Archivo",
+    fileHint: "PDF, JPG, PNG o WebP de hasta 20 MB",
+    fileBadType: "Formato no permitido. Usá PDF, JPG, PNG o WebP.",
+    fileTooBig: "El archivo supera el máximo de 20 MB.",
+    upload: "Subir",
+    uploading: "Subiendo…",
+    uploadingFile: (name: string) => `Subiendo ${name}`,
+    cancelUpload: "Cancelar subida",
+    uploadCancelled: "Subida cancelada. El archivo no se guardó.",
+    uploadError: "No se pudo subir el archivo.",
+    networkError: "Error de red. Revisá la conexión e intentá de nuevo.",
+    uploaded: "Documento subido",
+    deleted: "Documento borrado",
+    updated: "Documento actualizado",
+    linkAdded: "Link agregado",
+    deleteError: "No se pudo borrar el documento. Reintentá.",
+    saveError: "No se pudo guardar el documento. Reintentá.",
+    linkError: "No se pudo agregar el link. Reintentá.",
+    kinds: {
+      checkin: "Check-in",
+      voucher: "Voucher",
+      ticket: "Entrada",
+      carRental: "Auto",
+      train: "Tren",
+      insurance: "Seguro",
+      flight: "Vuelo",
+      other: "Otro",
+    },
+  },
+
+  inlineDelete: {
+    ask: "¿Borrar?",
+    confirm: (label: string) => `Confirmar borrado de "${label}"`,
+    cancel: "Cancelar borrado",
+  },
+
+  general: {
+    title: "General del viaje",
+    trip: "El viaje",
+    back: "General",
+  },
+
+  download: {
+    title: "Sin conexión",
+    body: "Descargá paradas, guías y documentos para leerlos sin conexión (en avión o sin datos).",
+    downloadedAt: (since: string, size: string) => `Descargado ${since}, ${size}`,
+    since: {
+      now: "recién",
+      minutes: (n: number) => `hace ${n} min`,
+      hours: (n: number) => `hace ${n} h`,
+      days: (n: number) => `hace ${n} d`,
+    },
+    progress: (done: number, total: number | string) => `Descargando ${done}/${total}`,
+    downloading: "Descargando…",
+    update: "Actualizar descarga",
+    start: "Descargar viaje",
+    readOnly: "Sin conexión solo se puede leer. Para editar necesitás internet.",
+    done: "Viaje descargado para offline",
+    doneWithGone: (n: number) =>
+      `Viaje descargado, ${n} ${n === 1 ? "archivo ya no existe" : "archivos ya no existen"}`,
+    notReady: "El modo offline todavía no está listo. Recargá la app e intentá de nuevo.",
+    partial: (failed: number, total: number) =>
+      `Quedaron ${failed} de ${total} sin guardar (puede ser falta de espacio). Liberá espacio e intentá de nuevo.`,
+    stalled: "La descarga se quedó sin respuesta. Recargá la app e intentá de nuevo.",
+    failed: "No se pudo descargar todo. Revisá la conexión e intentá de nuevo.",
+  },
+
+  logout: {
+    action: "Salir",
+    title: "¿Salir de Andiamo?",
+    message:
+      "Se borra el viaje descargado en este dispositivo. Para leerlo sin conexión vas a tener que descargarlo de nuevo.",
+    offline: "Sin conexión no se puede salir. No se borró nada.",
+  },
+
+  search: {
+    title: "Buscar",
+    placeholder: "Buscar ciudades, lugares, notas…",
+    label: "Buscar en el viaje",
+    clear: "Limpiar búsqueda",
+    recent: "Recientes",
+    emptyTitle: "Buscá en todo el viaje",
+    emptyBody: "Encontrá ciudades, notas, documentos y guías. Escribí al menos 2 letras.",
+    noneTitle: "Sin resultados",
+    noneBody: (q: string) => `No encontramos nada para “${q}”.`,
+    cities: "Ciudades",
+    guides: "Guías",
+    notes: "Notas",
+    docs: "Documentos",
+    guideOf: (place: string) => `Guía de ${place}`,
+    guideOfCity: (city: string, region: string) => `${city}, guía de ${region}`,
+  },
+
+  guides: {
+    title: "Guías del viaje",
+    back: "Guías",
+    guides: (n: number) => `${n} ${n === 1 ? "guía" : "guías"}`,
+    cities: (n: number) => `${n} ${n === 1 ? "ciudad" : "ciudades"}`,
+    topics: (n: number) => `${n} ${n === 1 ? "tema" : "temas"}`,
+    dayTripCount: (n: number) => `${n} ${n === 1 ? "excursión" : "excursiones"}`,
+    nested: "Regiones e itinerarios",
+    decision: "Decisión",
+    wholeRegion: "Toda la región",
+    guide: "Guía",
+    dayTrips: "Excursiones",
+    dayTripsFrom: (city: string) => `Excursiones desde ${city}`,
+    relatedStops: "Paradas relacionadas",
+    index: "En esta guía",
+    indexNav: "Secciones de esta guía",
+    sections: (n: number) => `${n} secciones`,
+    checkDone: "hecho",
+    checkMaybe: "quizás",
+  },
+
+  /** Lo que devuelven Server Actions y route handlers. */
+  errors: {
+    stopNotFound: "Parada no encontrada",
+    noteNotFound: "Nota no encontrada",
+    docNotFound: "Documento no encontrado",
+    duplicateStop: "Esa parada ya existe o se creó otra al mismo tiempo. Probá de nuevo.",
+    invalidPerson: "Persona inválida",
+    invalidForm: "Datos inválidos",
+    invalidLink: "El link guardado no es válido",
+    demoNoUpload: "La demo no acepta archivos — agregá el documento como link.",
+    stopGone: "La parada no existe",
+    docNotSaved: "No se pudo guardar el documento",
+  },
+};

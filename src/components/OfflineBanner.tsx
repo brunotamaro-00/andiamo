@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { WifiOff } from "lucide-react";
+import { useT } from "@/components/LanguageProvider";
 
 function subscribe(callback: () => void) {
   window.addEventListener("online", callback);
@@ -24,6 +25,7 @@ function getServerSnapshot() {
 /** Thin global banner shown while the device is offline — the app keeps
  *  working from the service worker cache, this just makes that visible. */
 export function OfflineBanner() {
+  const t = useT();
   const online = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   if (online) return null;
 
@@ -37,7 +39,7 @@ export function OfflineBanner() {
     >
       <WifiOff size={14} aria-hidden="true" className="text-warning shrink-0" />
       <span className="label-text text-warning">
-        Sin conexión. Ves los datos guardados.
+        {t.banners.offline}
       </span>
     </div>
   );

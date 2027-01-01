@@ -15,6 +15,8 @@ import {
   type MovingStop,
   type SpineStop,
 } from "@/lib/itinerary-slots";
+import { useLang, useT } from "@/components/LanguageProvider";
+import { formatShortDate } from "@/lib/i18n/lang";
 
 interface Props {
   /** The itinerary spine, in order, WITHOUT the city being placed. */
@@ -44,6 +46,9 @@ export function ItineraryPositionPicker({
   onChange,
   tripStartStr,
 }: Props) {
+  const t = useT();
+  const lang = useLang();
+  const nightsLabel = (n: number) => (n === 0 ? t.position.transit : t.stops.nights(n));
   const selected = clampSlot(spine, slot);
   const rows = previewItinerary(spine, moving, selected, tripStartStr);
   const byId = new Map(rows.filter((r) => !r.isMoving).map((r) => [r.id, r]));
@@ -77,7 +82,7 @@ export function ItineraryPositionPicker({
   return (
     <div
       role="radiogroup"
-      aria-label="Posición en el itinerario"
+      aria-label={t.position.field}
       onKeyDown={handleKeyDown}
       // Full-bleed inside the sheet's px-5 body: the list should read as the
       // itinerary itself, not as a control sitting on a form.
@@ -103,7 +108,7 @@ export function ItineraryPositionPicker({
                 <span className="flex items-baseline gap-2">
                   <Flag flag={moving.countryFlag} className="text-sm" />
                   <span className="font-display text-title uppercase text-brick-ink">
-                    {moving.name || "Nueva ciudad"}
+                    {moving.name || t.position.newCity}
                   </span>
                   <span className="ml-auto text-meta font-semibold text-brick-ink">
                     {nightsLabel(moving.nights)}
@@ -111,9 +116,9 @@ export function ItineraryPositionPicker({
                 </span>
                 <span className="mt-0.5 block text-meta text-ink-2">
                   {movingRow.arrival
-                    ? `Llega el ${formatDay(movingRow.arrival)}`
-                    : "Sin fecha: falta el inicio del viaje"}
-                  {moving.isCandidate && ", tentativa"}
+                    ? t.position.arrives(formatShortDate(movingRow.arrival, lang))
+                    : t.position.noDate}
+                  {moving.isCandidate && t.position.tentativeSuffix}
                 </span>
               </motion.button>
             ) : (
@@ -131,7 +136,7 @@ export function ItineraryPositionPicker({
                   {stop.name}
                 </span>
                 <span className="ml-auto shrink-0 text-meta tabular-nums text-ink-3">
-                  {row?.arrival ? formatDay(row.arrival) : nightsLabel(stop.nights)}
+                  {row?.arrival ? formatShortDate(row.arrival, lang) : nightsLabel(stop.nights)}
                 </span>
               </div>
             )}
@@ -148,10 +153,11 @@ export function ItineraryPositionPicker({
  * the button is not a choice anyone should have to make.
  */
 export function PositionPickerFooter({ onDone }: { onDone: () => void }) {
+  const t = useT();
   return (
     <SaveBar>
       <Button type="button" variant="primary" className="w-full" onClick={onDone}>
-        Listo
+        {t.common.done}
       </Button>
     </SaveBar>
   );
@@ -175,12 +181,14 @@ export function PositionField({
   tripStartStr: string | null;
   onOpen: () => void;
 }) {
+  const t = useT();
+  const lang = useLang();
   const rows = previewItinerary(spine, moving, slot, tripStartStr);
   const arrival = rows.find((r) => r.isMoving)?.arrival ?? null;
 
   return (
     <div>
-      <span className={labelClass}>Posición en el itinerario</span>
+      <span className={labelClass}>{t.position.field}</span>
       <button
         type="button"
         onClick={onOpen}
@@ -188,11 +196,11 @@ export function PositionField({
       >
         <span className="min-w-0 flex-1">
           <span className="block truncate text-title font-medium text-ink">
-            {slotLabel(spine, slot)}
+            {slotLabel(spine, slot, lang)}
           </span>
           {arrival && (
             <span className="block text-meta text-ink-2">
-              Llega el {formatDay(arrival)}
+              {t.position.arrives(formatShortDate(arrival, lang))}
             </span>
           )}
         </span>
@@ -219,14 +227,17 @@ export function PlacementSummary({
   slot: number;
   tripStartStr: string | null;
 }) {
+  const t = useT();
+  const lang = useLang();
   const arrival =
     previewItinerary(spine, moving, slot, tripStartStr).find((r) => r.isMoving)?.arrival ?? null;
   return (
     <>
-      <span className="block truncate">{slotLabel(spine, slot)}</span>
+      <span className="block truncate">{slotLabel(spine, slot, lang)}</span>
       <span className="block">
-        {arrival ? `Llega el ${formatDay(arrival)}, ` : ""}
-        {moving.isCandidate ? "tentativa" : arrival ? "confirmada" : "Confirmada"}
+        {arrival
+          ? t.position.summaryArrives(formatShortDate(arrival, lang), moving.isCandidate)
+          : t.position.summaryNoDate(moving.isCandidate)}
       </span>
     </>
   );
@@ -243,13 +254,8 @@ function SlotButton({
   onSelect: () => void;
   spine: SpineStop[];
 }) {
-  const before = index > 0 ? spine[index - 1] : null;
-  const after = index < spine.length ? spine[index] : null;
-  const label = !before
-    ? `Al principio, antes de ${after?.name ?? "todo"}`
-    : !after
-    ? `Al final, después de ${before.name}`
-    : `Entre ${before.name} y ${after.name}`;
+  const lang = useLang();
+  const label = slotLabel(spine, index, lang);
 
   return (
     <button
@@ -267,17 +273,4 @@ function SlotButton({
       </span>
     </button>
   );
-}
-
-function nightsLabel(n: number): string {
-  if (n === 0) return "tránsito";
-  return n === 1 ? "1 noche" : `${n} noches`;
-}
-
-function formatDay(d: Date): string {
-  return d.toLocaleDateString("es-AR", {
-    day: "numeric",
-    month: "short",
-    timeZone: "UTC",
-  });
 }

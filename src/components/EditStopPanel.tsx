@@ -24,6 +24,7 @@ import {
   currentSlotIndex,
   type SpineStop,
 } from "@/lib/itinerary-slots";
+import { useT } from "@/components/LanguageProvider";
 
 interface Props {
   stopId: string;
@@ -42,11 +43,12 @@ interface Props {
 }
 
 export function EditStopPanel(props: Props) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   return (
     <>
       <IconButton
-        label="Editar ciudad"
+        label={t.editStop.title}
         icon={Pencil}
         iconSize={16}
         variant="quiet"
@@ -61,6 +63,7 @@ function EditModal({
   stopId, name, countryFlag, nights: initialNights, isCandidate, isLocal,
   currentOrder, allStops, tripStartStr, onClose,
 }: Props & { onClose: () => void }) {
+  const t = useT();
   const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -93,11 +96,11 @@ function EditModal({
         const result = await updateStop(stopId, formData, afterOrder);
         if (result?.error) { setMutationError(result.error); return; }
         haptics.success();
-        toast("Ciudad actualizada");
+        toast(t.editStop.saved);
         onClose();
       } catch {
         haptics.error();
-        setMutationError("Ocurrió un error al guardar. Intentá de nuevo.");
+        setMutationError(t.editStop.saveError);
       }
     });
   }
@@ -112,7 +115,7 @@ function EditModal({
         await deleteStop(stopId);
       } catch {
         haptics.error();
-        setMutationError("No se pudo borrar la ciudad. Intentá de nuevo.");
+        setMutationError(t.editStop.deleteError);
         // Keep the dialog mounted: it is what renders `error`, so closing it
         // here pushed the message off to the edit form below the fold.
       }
@@ -122,7 +125,7 @@ function EditModal({
   if (showPicker) {
     return (
       <Modal
-        title="Posición"
+        title={t.position.title}
         onClose={onClose}
         onBack={() => setShowPicker(false)}
         locked={isPending}
@@ -140,10 +143,10 @@ function EditModal({
   }
 
   return (
-    <Modal title="Editar ciudad" onClose={onClose} locked={isPending}>
+    <Modal title={t.editStop.title} onClose={onClose} locked={isPending}>
       <form action={handleSave} className="space-y-3">
         <Field
-          label="Nombre"
+          label={t.editStop.name}
           name="name"
           value={editedName}
           onChange={(e) => setEditedName(e.target.value)}
@@ -156,7 +159,7 @@ function EditModal({
             nights and can't be typed. It shows as the consequence of the
             position, both in the summary and inside the picker. */}
         <Fold
-          label="Posición y estado"
+          label={t.editStop.placement}
           summary={
             <PlacementSummary
               spine={allStops}
@@ -177,8 +180,8 @@ function EditModal({
           />
 
           <ToggleRow
-            label="Tentativa (sin decidir)"
-            hint="Recibe fechas pero no corre al resto del viaje."
+            label={t.editStop.tentative}
+            hint={t.editStop.tentativeHint}
             checked={candidateChecked}
             onChange={setCandidateChecked}
           />
@@ -193,7 +196,7 @@ function EditModal({
           className="w-full text-danger! hover:bg-danger-bg"
           onClick={() => setConfirmDelete(true)}
         >
-          Borrar ciudad
+          {t.editStop.delete}
         </Button>
 
         {mutationError && (
@@ -207,7 +210,7 @@ function EditModal({
             className="flex-1"
             onClick={onClose}
           >
-            Cancelar
+            {t.common.cancel}
           </Button>
           <Button
             type="submit"
@@ -215,15 +218,15 @@ function EditModal({
             className="flex-1"
             loading={isPending}
           >
-            {isPending ? "Guardando..." : "Guardar"}
+            {isPending ? t.common.saving : t.common.save}
           </Button>
         </SaveBar>
       </form>
 
       {confirmDelete && (
         <ConfirmDialog
-          title="Borrar ciudad"
-          message={`¿Borrar "${name}" y todas sus notas y documentos? Esta acción no se puede deshacer.`}
+          title={t.editStop.delete}
+          message={t.editStop.deleteMessage(name)}
           busy={isPending}
           error={mutationError}
           onConfirm={handleDelete}

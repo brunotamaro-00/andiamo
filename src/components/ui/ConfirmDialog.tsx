@@ -2,6 +2,7 @@
 
 import { Modal } from "./Modal";
 import { Button } from "./Button";
+import { useT } from "@/components/LanguageProvider";
 
 /** Destructive-action confirmation on top of the sheet Modal.
  *  Deletion policy: individual rows keep InlineDeleteConfirm (faster);
@@ -9,7 +10,7 @@ import { Button } from "./Button";
 export function ConfirmDialog({
   title,
   message,
-  confirmLabel = "Sí, borrar",
+  confirmLabel,
   busy = false,
   error,
   onConfirm,
@@ -23,6 +24,7 @@ export function ConfirmDialog({
   onConfirm: () => void;
   onClose: () => void;
 }) {
+  const t = useT();
   return (
     <Modal title={title} onClose={onClose} locked={busy}>
       <p className="text-sm text-ink-2">{message}</p>
@@ -40,7 +42,7 @@ export function ConfirmDialog({
           disabled={busy}
           autoFocus
         >
-          Cancelar
+          {t.common.cancel}
         </Button>
         <Button
           type="button"
@@ -49,7 +51,7 @@ export function ConfirmDialog({
           onClick={onConfirm}
           loading={busy}
         >
-          {confirmLabel}
+          {confirmLabel ?? t.common.confirmDelete}
         </Button>
       </div>
     </Modal>

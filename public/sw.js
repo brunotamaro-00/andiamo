@@ -1,4 +1,4 @@
-// Andiamo Service Worker v20
+// Andiamo Service Worker v21
 // Strategy summary:
 //   /api/documents/*  GET  → cache-first (offline-capable document files)
 //   Navigation             → network-first (fresh data online, cached shell offline)
@@ -29,7 +29,10 @@
 // offline); "Descargar viaje" cancela la corrida anterior, separa lo que falta
 // para siempre de lo que falló por espacio/red, y poda DOCS_CACHE.
 // v19: rediseño sutil — cambian los estilos, los chunks y offline.html.
-const CACHE_VERSION = "v20";
+// v21: la app en dos idiomas. Las claves siguen siendo las URLs sin idioma (lo
+// resuelve el proxy); al cambiarlo, `switch-lang.ts` borra las páginas de estos
+// cachés. offline.html trae los dos textos y elige con localStorage.
+const CACHE_VERSION = "v21";
 const SHELL_CACHE = `andiamo-shell-${CACHE_VERSION}`;
 const TRIP_CACHE  = `andiamo-trip-${CACHE_VERSION}`;  // on-demand precache of stop/guide route HTML
 // Document files are addressed by immutable id and don't depend on the build.
@@ -225,7 +228,7 @@ async function cacheFirstDocs(request) {
     // text/html, and DownloadDocButton only checks `res.ok` — so at the hostel
     // desk with no signal, "Descargar" happily saved 2 KB of "Sin conexión"
     // page under the name voucher.pdf and iOS reported success.
-    return new Response("Documento no disponible sin conexión", {
+    return new Response("Documento no disponible sin conexión / Document not available offline", {
       status: 503,
       headers: { "Content-Type": "text/plain; charset=utf-8" },
     });
@@ -499,7 +502,7 @@ async function offlinePage() {
   const cached = await cache.match(OFFLINE_URL);
   return (
     cached ??
-    new Response("Sin conexión", {
+    new Response("Sin conexión / Offline", {
       status: 503,
       headers: { "Content-Type": "text/plain; charset=utf-8" },
     })

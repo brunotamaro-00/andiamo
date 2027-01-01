@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "motion/react";
 import { RefreshCw } from "lucide-react";
 import { haptics } from "@/lib/haptics";
+import { useT } from "@/components/LanguageProvider";
 
 /* Pull-to-refresh for the installed PWA: `display: standalone` disables the
  * browser's native gesture, so we reimplement it on #scroll-root. Pulling down
@@ -22,6 +23,7 @@ const MAX_PULL = 96; // clamp so the indicator never drifts too far
 const WATCHDOG_MS = 6000;
 
 export function PullToRefresh() {
+  const t = useT();
   const router = useRouter();
   const reduceMotion = useReducedMotion();
   const [pull, setPull] = useState(0);
@@ -154,7 +156,7 @@ export function PullToRefresh() {
       <span
         className="mt-[calc(env(safe-area-inset-top)+8px)] grid h-9 w-9 place-items-center rounded-full bg-surface text-brick float-shadow"
         role="status"
-        aria-label={refreshing ? "Actualizando" : undefined}
+        aria-label={refreshing ? t.header.refreshing : undefined}
       >
         <RefreshCw
           size={16}

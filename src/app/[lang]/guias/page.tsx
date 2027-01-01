@@ -6,18 +6,29 @@ import { PageHeader } from "@/components/PageHeader";
 import { Flag } from "@/components/Flag";
 import { cardClass } from "@/components/ui/Card";
 import { ListEnd } from "@/components/ui/EmptyState";
+import { messages } from "@/lib/i18n";
+import { asLang } from "@/lib/i18n/lang";
 
-export const metadata: Metadata = { title: "Guías · Andiamo" };
 
-export default function GuidesIndexPage() {
-  const manifest = getManifest();
+interface Props {
+  params: Promise<{ lang: string }>;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  return { title: messages(asLang((await params).lang)).meta.guides };
+}
+
+export default async function GuidesIndexPage({ params }: Props) {
+  const lang = asLang((await params).lang);
+  const t = messages(lang).guides;
+  const manifest = getManifest(lang);
 
   return (
     <div className="min-h-full bg-canvas">
-      <PageHeader subtitle="Guías del viaje" />
+      <PageHeader subtitle={t.title} />
 
       <main className="px-4 py-5 max-w-lg lg:max-w-4xl mx-auto pb-tabbar">
-        <h1 className="sr-only">Guías del viaje</h1>
+        <h1 className="sr-only">{t.title}</h1>
         {/* Per-country guides. The trip-wide docs ("El viaje": Eurail,
             presupuesto, packing list) are not here — they read at /general,
             with the rest of the trip-wide material. */}
@@ -31,7 +42,7 @@ export default function GuidesIndexPage() {
                 <Flag flag={country.flag} className="text-lg leading-none shrink-0" />
                 <h2 className="min-w-0 flex-1 truncate text-title-lg font-bold text-ink">{country.name}</h2>
                 <span className="shrink-0 text-meta font-tabular text-ink-3">
-                  {country.guides.length} {country.guides.length === 1 ? "guía" : "guías"}
+                  {t.guides(country.guides.length)}
                 </span>
               </div>
 
@@ -49,7 +60,7 @@ export default function GuidesIndexPage() {
                       {guide.title}
                     </span>
                     <span className="shrink-0 text-meta font-tabular text-ink-3">
-                      {guideSummary(guide)}
+                      {guideSummary(guide, lang)}
                     </span>
                     <ChevronRight size={14} className="text-border-strong shrink-0" aria-hidden="true" />
                   </Link>

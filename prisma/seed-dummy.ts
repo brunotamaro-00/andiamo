@@ -1,8 +1,8 @@
 import "dotenv/config";
-import { PrismaClient, DocumentKind } from "../src/generated/prisma/client";
+import { PrismaClient } from "../src/generated/prisma/client";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { STOPS } from "./stops-data";
-import { STOP_DUMMY } from "./seed-dev-content";
+import { GLOBAL_DUMMY, STOP_DUMMY } from "./seed-dev-content";
 import { todayStr, addDaysStr, daysBetween } from "../src/lib/trip";
 
 /**
@@ -167,36 +167,8 @@ export async function seedDummyData({
 
   // --- Documentos (links dummy; coherentes con el viaje) ---------------------
   console.log("Generando documentos dummy...");
-  const globalDocs: Array<{
-    label: string;
-    kind: DocumentKind;
-    note?: string;
-    docDate?: string;
-  }> = [
-    {
-      label: "Vuelo ida BUE → LHR",
-      kind: "flight",
-      note: "Smiles · ~USD 484 pp · 4→5 ago",
-      docDate: shift("2026-08-05") ?? undefined,
-    },
-    {
-      label: "Seguro PAX Assistance Long Stay",
-      kind: "insurance",
-      note: "BASIC 4 meses · USD 350 pp · COMPRADO",
-    },
-    {
-      label: "Eurail Pass Global",
-      kind: "train",
-      note: "Activar en ventana correcta — ver EURAIL.md",
-    },
-    {
-      label: "Vuelo regreso MAD → BUE",
-      kind: "flight",
-      note: "Plus Ultra · USD 473 pp · 21 nov",
-      docDate: shift("2026-11-21") ?? undefined,
-    },
-  ];
-  for (const d of globalDocs) {
+  for (const d of GLOBAL_DUMMY.docs) {
+    const docDate = shift(d.docDate ?? null);
     await prisma.document.create({
       data: {
         stopId: null,
@@ -205,7 +177,7 @@ export async function seedDummyData({
         note: globalDocNotes[d.label] ?? d.note ?? null,
         source: "link",
         externalUrl: docUrl,
-        docDate: d.docDate ? new Date(d.docDate) : null,
+        docDate: docDate ? new Date(docDate) : null,
       },
     });
   }
@@ -235,45 +207,13 @@ export async function seedDummyData({
     }
   }
   console.log(
-    `  ✓ ${globalDocs.length} globales + ${stopDocCount} por parada` +
+    `  ✓ ${GLOBAL_DUMMY.docs.length} globales + ${stopDocCount} por parada` +
       (missingDocSlugs.length ? ` · sin pool: ${missingDocSlugs.join(",")}` : ""),
   );
 
   // --- Notas (contenido que el bot de Spitwise puede citar vía /api/notes) --
   console.log("Generando notas dummy...");
-  // GENERALES: tips del viaje entero. Nada de un solo país (eso va en la parada).
-  const globalNotes = [
-    {
-      title: "UK ETA",
-      body: "Ambos necesitan UK ETA (~£16 pp). Solo irlandeses exentos. Pedir antes del tramo UK.",
-      pinned: true,
-    },
-    {
-      title: "Días en Schengen",
-      body: "89 días de los 90 permitidos, desde Ámsterdam hasta el final del viaje.",
-      pinned: true,
-    },
-    {
-      title: "Monedas no-Euro",
-      body:
-        "CHF (Suiza) · CZK (Chequia) · PLN (Polonia) · HUF (Hungría). " +
-        "En Hungría: cajero OTP Bank, nunca Euronet. Cambiar poco y pagar contactless cuando se pueda.",
-      pinned: true,
-    },
-    {
-      title: "Eurail / trenes",
-      body:
-        "Activar el pass en la ventana correcta. Reservas obligatorias en Eurostar, algunos TGV e Italo. " +
-        "En Italia preferir tren a bus interurbano.",
-      pinned: false,
-    },
-    {
-      title: "eSIM y datos",
-      body: "Plan de datos largo (3–4 meses). Guardar QR offline; Roam/Airalo como backup si falla la red local.",
-      pinned: false,
-    },
-  ];
-  for (const n of globalNotes) {
+  for (const n of GLOBAL_DUMMY.notes) {
     await prisma.note.create({ data: { ...n, stopId: null } });
   }
 
@@ -299,7 +239,7 @@ export async function seedDummyData({
     }
   }
   console.log(
-    `  ✓ ${globalNotes.length} globales + ${stopNoteCount} por parada` +
+    `  ✓ ${GLOBAL_DUMMY.notes.length} globales + ${stopNoteCount} por parada` +
       (missingNoteSlugs.length ? ` · sin pool: ${missingNoteSlugs.join(",")}` : ""),
   );
 

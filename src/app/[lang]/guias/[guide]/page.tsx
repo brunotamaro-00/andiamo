@@ -21,11 +21,14 @@ import type { GuideDoc } from "@/lib/guides";
 import { PageHeader } from "@/components/PageHeader";
 import { Flag } from "@/components/Flag";
 import { cardClass } from "@/components/ui/Card";
-import { STOPS } from "../../../../prisma/stops-data";
+import { STOPS } from "../../../../../prisma/stops-data";
+import { messages } from "@/lib/i18n";
+import { asLang } from "@/lib/i18n/lang";
+import { localizeStop } from "@/lib/i18n/content";
 
-/** Names from the seed data, not from the DB: this page is SSG. A slug alone
+/** Seed data, not from the DB: this page is SSG. A slug alone
  *  loses the accents ("Napoles", "Edimburgo 2"). */
-const STOP_NAMES = new Map(STOPS.map((s) => [s.slug, s.name]));
+const SEED_STOPS = new Map(STOPS.map((s) => [s.slug, s]));
 
 export const dynamicParams = false;
 
@@ -36,11 +39,13 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ guide: string }>;
+  params: Promise<{ lang: string; guide: string }>;
 }): Promise<Metadata> {
-  const { guide: slug } = await params;
-  const guide = getGuide(slug);
-  return { title: guide ? `${guide.title} · Guías · Andiamo` : "Guías · Andiamo" };
+  const { lang: langParam, guide: slug } = await params;
+  const lang = asLang(langParam);
+  const t = messages(lang).meta;
+  const guide = getGuide(slug, lang);
+  return { title: guide ? t.guide(guide.title) : t.guides };
 }
 
 const DOC_ICONS: Record<string, LucideIcon> = {
@@ -109,16 +114,18 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
   return <h2 className="mb-2 text-title-lg font-bold text-ink">{children}</h2>;
 }
 
-export default async function GuidePage({ params }: { params: Promise<{ guide: string }> }) {
-  const { guide: slug } = await params;
-  const guide = getGuide(slug);
+export default async function GuidePage({ params }: { params: Promise<{ lang: string; guide: string }> }) {
+  const { lang: langParam, guide: slug } = await params;
+  const lang = asLang(langParam);
+  const t = messages(lang).guides;
+  const guide = getGuide(slug, lang);
   if (!guide) notFound();
 
   const relatedStops = stopSlugsForGuide(slug);
   const isRegional = guide.cities.length > 0;
-  const parent = guide.parentSlug ? getGuide(guide.parentSlug) : null;
+  const parent = guide.parentSlug ? getGuide(guide.parentSlug, lang) : null;
   const backHref = parent ? `/guias/${parent.slug}` : "/guias";
-  const backLabel = parent ? parent.title : "Guías";
+  const backLabel = parent ? parent.title : t.back;
 
   return (
     <div className="min-h-full bg-canvas">
@@ -142,10 +149,8 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
             </h1>
             <p className="text-sm text-ink-2">
               {guide.country}
-              {guide.guides.length > 0 &&
-                `, ${guide.guides.length} ${guide.guides.length === 1 ? "guía" : "guías"}`}
-              {isRegional &&
-                `, ${guide.cities.length} ${guide.cities.length === 1 ? "ciudad" : "ciudades"}`}
+              {guide.guides.length > 0 && `, ${t.guides(guide.guides.length)}`}
+              {isRegional && `, ${t.cities(guide.cities.length)}`}
             </p>
           </div>
         </div>
@@ -153,7 +158,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
         {/* Nested guides (Sicilia, Puglia… under Sur de Italia) */}
         {guide.guides.length > 0 && (
           <section className="animate-fade-in stagger-1">
-            <SectionLabel>Regiones e itinerarios</SectionLabel>
+            <SectionLabel>{t.nested}</SectionLabel>
             <div className={`${cardClass} divide-y divide-border`}>
               {guide.guides.map((child) => (
                 <Link
@@ -166,7 +171,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
                     {child.title}
                   </span>
                   <span className="shrink-0 text-meta font-tabular text-ink-3">
-                    {guideSummary(child)}
+                    {guideSummary(child, lang)}
                   </span>
                   <ChevronRight size={14} className="text-border-strong shrink-0" aria-hidden="true" />
                 </Link>
@@ -179,7 +184,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
         {guide.docs.length > 0 && (
           <section className="animate-fade-in stagger-1">
             <SectionLabel>
-              {guide.guides.length > 0 ? "Decisión" : isRegional ? "Toda la región" : "Guía"}
+              {guide.guides.length > 0 ? t.decision : isRegional ? t.wholeRegion : t.guide}
             </SectionLabel>
             <DocGrid guideSlug={guide.slug} docs={guide.docs} />
           </section>
@@ -188,7 +193,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
         {/* Guide-level day trips */}
         {guide.dayTrips.length > 0 && (
           <section className="animate-fade-in stagger-2">
-            <SectionLabel>Excursiones</SectionLabel>
+            <SectionLabel>{t.dayTrips}</SectionLabel>
             <DayTripList guideSlug={guide.slug} docs={guide.dayTrips} />
           </section>
         )}
@@ -210,7 +215,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
 
             {city.dayTrips.length > 0 && (
               <div>
-                <SectionLabel>Excursiones desde {city.title}</SectionLabel>
+                <SectionLabel>{t.dayTripsFrom(city.title)}</SectionLabel>
                 <DayTripList guideSlug={guide.slug} docs={city.dayTrips} />
               </div>
             )}
@@ -220,18 +225,21 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
         {/* Related stops */}
         {relatedStops.length > 0 && (
           <section className="animate-fade-in">
-            <SectionLabel>Paradas relacionadas</SectionLabel>
+            <SectionLabel>{t.relatedStops}</SectionLabel>
             <div className="flex flex-wrap gap-2">
-              {relatedStops.map((stopSlug) => (
+              {relatedStops.map((stopSlug) => {
+                const stop = SEED_STOPS.get(stopSlug);
+                return (
                 <Link
                   key={stopSlug}
                   href={`/stops/${stopSlug}`}
                   className="inline-flex items-center min-h-[44px] gap-1.5 rounded-full border border-border bg-surface px-4 text-sm font-semibold text-ink-2 transition-colors duration-150 hover:border-border-strong hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
                 >
                   <MapPin size={16} aria-hidden="true" />
-                  {STOP_NAMES.get(stopSlug) ?? stopSlug}
+                  {stop ? localizeStop(stop, lang).name : stopSlug}
                 </Link>
-              ))}
+                );
+              })}
             </div>
           </section>
         )}

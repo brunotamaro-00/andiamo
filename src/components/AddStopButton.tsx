@@ -21,6 +21,7 @@ import {
   PositionPickerFooter,
 } from "@/components/ItineraryPositionPicker";
 import { afterOrderForSlot, type SpineStop } from "@/lib/itinerary-slots";
+import { useLang, useT } from "@/components/LanguageProvider";
 
 interface GeoResult {
   name: string;
@@ -39,6 +40,7 @@ interface Props {
 }
 
 export function AddStopButton(props: Props) {
+  const t = useT();
   const [open, setOpen] = useState(false);
 
   return (
@@ -56,7 +58,7 @@ export function AddStopButton(props: Props) {
           .join(" ")}
       >
         <Plus size={16} aria-hidden="true" />
-        Agregar ciudad
+        {t.addStop.title}
       </button>
       {open && <AddStopModal {...props} onClose={() => setOpen(false)} />}
     </>
@@ -71,6 +73,8 @@ type Step = "search" | "detail" | "position";
 function AddStopModal({
   stops, tripStartStr, onClose,
 }: Props & { onClose: () => void }) {
+  const t = useT();
+  const lang = useLang();
   const [step, setStep] = useState<Step>("search");
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<GeoResult[]>([]);
@@ -113,7 +117,7 @@ function AddStopModal({
         // Without a deadline a stalled request left "Buscando…" up forever:
         // the catch that shows the error never ran.
         const res = await fetchWithTimeout(
-          `/api/geocode?q=${encodeURIComponent(val)}`,
+          `/api/geocode?q=${encodeURIComponent(val)}&lang=${lang}`,
           {},
           TIMEOUT_INTERACTIVE_MS,
         );
@@ -124,7 +128,7 @@ function AddStopModal({
       } catch {
         if (requestId !== requestIdRef.current) return;
         setResults([]);
-        setGeoError("No se pudo buscar. Revisá la conexión.");
+        setGeoError(t.addStop.geoError);
       } finally {
         if (requestId === requestIdRef.current) setSearching(false);
       }
@@ -151,7 +155,7 @@ function AddStopModal({
         const result = await createStop(formData);
         if (result?.error) setSubmitError(result.error);
       } catch {
-        setSubmitError("No se pudo agregar la parada. Probá de nuevo.");
+        setSubmitError(t.addStop.addError);
       }
     });
   }
@@ -168,7 +172,7 @@ function AddStopModal({
   if (step === "position") {
     return (
       <Modal
-        title="Posición"
+        title={t.position.title}
         onClose={onClose}
         onBack={() => setStep("detail")}
         locked={isPending}
@@ -187,7 +191,7 @@ function AddStopModal({
 
   if (step === "detail" && selected) {
     return (
-      <Modal title="Agregar ciudad" onClose={onClose} locked={isPending}>
+      <Modal title={t.addStop.title} onClose={onClose} locked={isPending}>
         {/* The chosen city as the header of its own form — it used to sit in a
             chip *below* the search box that still held the same name. */}
         <div className="flex items-center gap-3 rounded-xl border border-border bg-surface py-2 pl-4 pr-2 card-shadow">
@@ -209,7 +213,7 @@ function AddStopModal({
             className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-3 label-text text-ink-3 transition-colors duration-150 hover:bg-surface-2 hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
           >
             <RotateCcw size={14} aria-hidden="true" />
-            Cambiar
+            {t.addStop.change}
           </button>
         </div>
 
@@ -224,7 +228,7 @@ function AddStopModal({
           <NightsStepper value={nights} onChange={setNights} />
 
           <Fold
-            label="Posición y estado"
+            label={t.editStop.placement}
             summary={
               <PlacementSummary
                 spine={stops}
@@ -245,8 +249,8 @@ function AddStopModal({
             />
 
             <ToggleRow
-              label="Tentativa (sin decidir)"
-              hint="Recibe fechas pero no corre al resto del viaje."
+              label={t.editStop.tentative}
+              hint={t.editStop.tentativeHint}
               checked={isCandidate}
               onChange={setIsCandidate}
             />
@@ -254,10 +258,10 @@ function AddStopModal({
 
           <SaveBar>
             <Button type="button" variant="secondary" className="flex-1" onClick={onClose}>
-              Cancelar
+              {t.common.cancel}
             </Button>
             <Button type="submit" variant="primary" className="flex-1" loading={isPending}>
-              {isPending ? "Agregando..." : "Agregar"}
+              {isPending ? t.common.adding : t.common.add}
             </Button>
           </SaveBar>
         </form>
@@ -266,17 +270,17 @@ function AddStopModal({
   }
 
   return (
-    <Modal title="Agregar ciudad" onClose={onClose}>
+    <Modal title={t.addStop.title} onClose={onClose}>
       <div>
-        <Label>Buscar ciudad</Label>
+        <Label>{t.addStop.searchLabel}</Label>
         <input
           type="text"
           value={query}
           onChange={(e) => handleQueryChange(e.target.value)}
-          placeholder="Ej: Brujas, Estocolmo, Dubrovnik..."
+          placeholder={t.addStop.placeholder}
           autoFocus
           enterKeyHint="search"
-          aria-label="Buscar ciudad"
+          aria-label={t.addStop.searchLabel}
           className={inputClass}
         />
         {geoError && (
@@ -287,11 +291,11 @@ function AddStopModal({
         )}
         <p className="sr-only" role="status" aria-live="polite">
           {searching
-            ? "Buscando ciudades"
+            ? t.addStop.searching
             : results.length > 0
-            ? `${results.length} ciudades encontradas`
+            ? t.addStop.found(results.length)
             : query.length >= 2
-            ? "Sin resultados"
+            ? t.addStop.none
             : ""}
         </p>
       </div>
@@ -312,13 +316,13 @@ function AddStopModal({
           <EmptyState
             title={
               query.length >= 2
-                ? `Sin resultados para "${query}"`
-                : "¿A qué ciudad van?"
+                ? t.addStop.noneFor(query)
+                : t.addStop.promptTitle
             }
             description={
               query.length >= 2
-                ? "Probá con el nombre en su idioma original, o con la ciudad grande más cercana."
-                : "Buscala por nombre y elegila de la lista. Después definís las noches y dónde entra en el itinerario."
+                ? t.addStop.noneHint
+                : t.addStop.promptBody
             }
           />
         )}
@@ -359,7 +363,7 @@ function AddStopModal({
           className="w-full"
           onClick={() => setStep("detail")}
         >
-          Volver a {selected.name}
+          {t.addStop.backTo(selected.name)}
         </Button>
       )}
     </Modal>

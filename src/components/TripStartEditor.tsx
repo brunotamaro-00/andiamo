@@ -5,15 +5,16 @@ import { CalendarDays, Loader2 } from "lucide-react";
 import { setTripStart } from "@/app/actions/stops";
 import { haptics } from "@/lib/haptics";
 import { useToast } from "@/components/ui/Toast";
+import { useLang, useT } from "@/components/LanguageProvider";
+import { DATE_LOCALE, type Lang } from "@/lib/i18n/lang";
 
 interface Props {
   value: string; // YYYY-MM-DD or "" — the Setting, the trip's only date input
   fallbackValue?: string; // YYYY-MM-DD — first stop's arrivalDate, for display before the Setting exists
 }
 
-function formatDisplay(dateStr: string): string {
-  if (!dateStr) return "Elegir fecha";
-  return new Date(`${dateStr}T00:00:00.000Z`).toLocaleDateString("es-AR", {
+function formatDisplay(dateStr: string, lang: Lang): string {
+  return new Date(`${dateStr}T00:00:00.000Z`).toLocaleDateString(DATE_LOCALE[lang], {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -33,6 +34,8 @@ function formatDisplay(dateStr: string): string {
  * a confirmation step here anyway, since the recalculation is immediate.
  */
 export function TripStartEditor({ value, fallbackValue = "" }: Props) {
+  const t = useT();
+  const lang = useLang();
   const displayValue = value || fallbackValue;
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -47,10 +50,10 @@ export function TripStartEditor({ value, fallbackValue = "" }: Props) {
         const result = await setTripStart(formData);
         if (result?.error) { setError(result.error); return; }
         haptics.success();
-        toast("Inicio del viaje actualizado");
+        toast(t.tripStart.saved);
       } catch {
         haptics.error();
-        setError("No se pudo guardar. Intentá de nuevo.");
+        setError(t.tripStart.error);
       }
     });
   }
@@ -65,7 +68,7 @@ export function TripStartEditor({ value, fallbackValue = "" }: Props) {
         ].join(" ")}
       >
         <span className="label-text text-ink-3 shrink-0">
-          Inicio del viaje
+          {t.tripStart.label}
         </span>
         <span
           className={`flex-1 truncate text-right text-sm font-semibold ${
@@ -73,7 +76,7 @@ export function TripStartEditor({ value, fallbackValue = "" }: Props) {
           }`}
           aria-hidden="true"
         >
-          {formatDisplay(displayValue)}
+          {displayValue ? formatDisplay(displayValue, lang) : t.tripStart.pick}
         </span>
         {isPending ? (
           <Loader2
@@ -95,7 +98,7 @@ export function TripStartEditor({ value, fallbackValue = "" }: Props) {
           name="tripStartDate"
           defaultValue={displayValue}
           disabled={isPending}
-          aria-label="Inicio del viaje"
+          aria-label={t.tripStart.label}
           onChange={() => formRef.current?.requestSubmit()}
           className="absolute inset-0 h-full w-full cursor-pointer rounded-xl opacity-0 focus:outline-none disabled:cursor-wait"
         />

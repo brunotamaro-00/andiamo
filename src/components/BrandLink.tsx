@@ -2,14 +2,15 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useAppPathname, useT } from "@/components/LanguageProvider";
 
 /**
  * Wordmark wrapper: goes to /stops#current. When already on the itinerary,
  * Next soft-nav won't remount HashScroller or fire hashchange — scroll here.
  */
 export function BrandLink({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
+  const pathname = useAppPathname();
+  const t = useT();
 
   function handleClick(e: React.MouseEvent<HTMLAnchorElement>) {
     if (pathname !== "/stops") return;
@@ -31,7 +32,7 @@ export function BrandLink({ children }: { children: ReactNode }) {
     <Link
       href="/stops#current"
       onClick={handleClick}
-      aria-label="Ir al itinerario"
+      aria-label={t.header.goToItinerary}
       className="flex min-h-[44px] min-w-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brick"
     >
       {children}

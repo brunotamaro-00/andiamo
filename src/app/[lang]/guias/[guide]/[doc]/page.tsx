@@ -10,6 +10,8 @@ import { HashScroller } from "@/components/HashScroller";
 import { PageHeader } from "@/components/PageHeader";
 import { Flag } from "@/components/Flag";
 import { cardClass } from "@/components/ui/Card";
+import { messages } from "@/lib/i18n";
+import { asLang } from "@/lib/i18n/lang";
 
 export const dynamicParams = false;
 
@@ -22,11 +24,12 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ guide: string; doc: string }>;
+  params: Promise<{ lang: string; guide: string; doc: string }>;
 }): Promise<Metadata> {
-  const { guide: guideSlug, doc: docSlug } = await params;
-  const found = getDoc(guideSlug, docSlug);
-  if (!found) return { title: "Guías · Andiamo" };
+  const { lang: langParam, guide: guideSlug, doc: docSlug } = await params;
+  const lang = asLang(langParam);
+  const found = getDoc(guideSlug, docSlug, lang);
+  if (!found) return { title: messages(lang).meta.guides };
   const scope = found.city ? `${found.city.title} · ${found.guide.title}` : found.guide.title;
   return { title: `${found.doc.title} · ${scope} · Andiamo` };
 }
@@ -39,10 +42,11 @@ function stripLeadingH1(markdown: string): string {
 export default async function GuideDocPage({
   params,
 }: {
-  params: Promise<{ guide: string; doc: string }>;
+  params: Promise<{ lang: string; guide: string; doc: string }>;
 }) {
-  const { guide: guideSlug, doc: docSlug } = await params;
-  const found = getDoc(guideSlug, docSlug);
+  const { lang: langParam, guide: guideSlug, doc: docSlug } = await params;
+  const lang = asLang(langParam);
+  const found = getDoc(guideSlug, docSlug, lang);
   if (!found) notFound();
 
   // The demo shows the file's structure, never the real research (guides-demo.ts)
@@ -52,6 +56,7 @@ export default async function GuideDocPage({
         cityPrefix: found.city?.slug,
         place: found.city?.title ?? found.guide.title,
         isDayTrip: found.isDayTrip,
+        lang,
       })
     : stripLeadingH1(await readDocMarkdown(found.doc.file));
 
@@ -85,7 +90,7 @@ export default async function GuideDocPage({
               </h1>
             </div>
           </div>
-          <GuideMarkdown markdown={markdown} />
+          <GuideMarkdown markdown={markdown} lang={lang} />
         </article>
       </main>
     </div>

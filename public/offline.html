@@ -94,13 +94,26 @@
     </svg>
     <span>Andiamo</span>
   </div>
-  <h1>Sin conexión</h1>
-  <p>Necesitás internet para cargar esta página. Las que ya visitaste siguen disponibles.</p>
+  <h1 data-en="You're offline">Sin conexión</h1>
+  <p data-en="You need a connection to load this page. The ones you've already visited still work.">Necesitás internet para cargar esta página. Las que ya visitaste siguen disponibles.</p>
   <!-- The itinerary is precached (SHELL_ROUTES + "Descargar viaje"), so offer it as
        a way out instead of leaving reload() as the only action on a dead end. -->
   <div class="actions">
-    <button onclick="location.reload()">Reintentar</button>
-    <a class="link" href="/stops">Ver itinerario guardado</a>
+    <button onclick="location.reload()" data-en="Try again">Reintentar</button>
+    <a class="link" href="/stops" data-en="See saved itinerary">Ver itinerario guardado</a>
   </div>
+  <!-- El idioma lo deja guardado LanguageProvider. Acá no hay servidor al que
+       preguntarle, y sin dato queda el español. -->
+  <script>
+    try {
+      if (localStorage.getItem("andiamo:lang") === "en") {
+        document.documentElement.lang = "en";
+        document.title = "Offline · Andiamo";
+        document.querySelectorAll("[data-en]").forEach(function (el) {
+          el.textContent = el.dataset.en;
+        });
+      }
+    } catch (e) {}
+  </script>
 </body>
 </html>

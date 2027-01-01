@@ -1,50 +1,51 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion } from "motion/react";
 import { BookOpen, List, MapPin, FileText, Search } from "lucide-react";
 import { haptics } from "@/lib/haptics";
 import { springNav } from "@/lib/motion";
 import { useCurrentStopSlug } from "@/components/CurrentStopContext";
+import { useAppPathname, useT } from "@/components/LanguageProvider";
 
 const TABS = [
   {
     href: "/stops",
-    label: "Itinerario",
+    label: "stops",
     icon: List,
     // Itinerario owns the whole itinerary section: the list and any stop detail.
     match: (p: string) => p === "/stops" || p.startsWith("/stops/"),
   },
   {
     href: "/hoy",
-    label: "Hoy",
+    label: "today",
     icon: MapPin,
     match: (p: string) => p === "/hoy",
   },
   {
     href: "/guias",
-    label: "Guías",
+    label: "guides",
     icon: BookOpen,
     match: (p: string) => p.startsWith("/guias"),
   },
   {
     href: "/search",
-    label: "Buscar",
+    label: "search",
     icon: Search,
     match: (p: string) => p.startsWith("/search"),
   },
   {
     href: "/general",
-    label: "General",
+    label: "general",
     icon: FileText,
     match: (p: string) => p.startsWith("/general"),
   },
 ] as const;
 
 export function TabBar() {
-  const pathname = usePathname();
+  const pathname = useAppPathname();
+  const t = useT();
   const currentStopSlug = useCurrentStopSlug();
   const onStopDetail = pathname.startsWith("/stops/");
 
@@ -73,7 +74,7 @@ export function TabBar() {
     // fade keeps rows from showing through between the bar and the edge.
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 flex justify-center bg-linear-to-t from-canvas from-35% to-transparent px-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] pt-8">
       <nav
-        aria-label="Navegación principal"
+        aria-label={t.tabs.nav}
         className="pointer-events-auto w-full max-w-md rounded-full border border-border bg-surface p-1.5 float-shadow"
       >
         <ul className="flex">
@@ -117,7 +118,7 @@ export function TabBar() {
                     aria-hidden="true"
                     className="relative"
                   />
-                  <span className="relative">{label}</span>
+                  <span className="relative">{t.tabs[label]}</span>
                 </Link>
               </li>
             );

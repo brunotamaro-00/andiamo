@@ -8,6 +8,8 @@ import { spitwisePublicUrl, fetchStopSpendDetail } from "@/lib/spitwise";
 import { personLabel } from "@/lib/person";
 import { getPerson } from "@/lib/person-server";
 import { todayStr, dateToStr } from "@/lib/trip";
+import { messages } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n/lang";
 
 /** Spitwise sends amounts as strings; they render rounded to whole USD. */
 const usd = (v: string | number) => Math.round(Number(v) || 0);
@@ -19,10 +21,13 @@ const usd = (v: string | number) => Math.round(Number(v) || 0);
 export default async function StopSpendPanel({
   slug,
   arrivalDate,
+  lang,
 }: {
   slug: string;
   arrivalDate: Date | null;
+  lang: Lang;
 }) {
+  const t = messages(lang).spend;
   const person = await getPerson();
   const detail = await fetchStopSpendDetail(slug, person);
   const spitwiseUrl = spitwisePublicUrl();
@@ -38,9 +43,9 @@ export default async function StopSpendPanel({
         <div className="flex items-center gap-3">
           <div className="flex-1 min-w-0">
             <p className="text-title-lg font-bold text-ink">
-              {person ? `Gastos de ${personLabel(person)}` : "Gastos"}
+              {person ? t.titleOf(personLabel(person, lang)) : t.title}
             </p>
-            <p className="text-sm text-ink-2">Sin gastos todavía</p>
+            <p className="text-sm text-ink-2">{t.empty}</p>
           </div>
           <SpitwiseLink href={cityUrl} />
         </div>
@@ -55,15 +60,14 @@ export default async function StopSpendPanel({
       <div className="flex items-start gap-3">
         <div className="flex-1 min-w-0">
           <h2 className="text-title-lg font-bold text-ink">
-            {person ? `Gastos de ${personLabel(person)}` : "Gastos"}
+            {person ? t.titleOf(personLabel(person, lang)) : t.title}
           </h2>
           <p className="mt-2 font-display uppercase text-3xl leading-none text-ink font-tabular">
             USD <AnimatedNumber value={total} decimals={0} />
           </p>
           {detail.itinerary_days > 0 && (
             <p className="mt-1.5 text-sm text-ink-2 font-tabular">
-              ≈ USD {usd(detail.avg_per_day_usd)} por día en {detail.itinerary_days}{" "}
-              {detail.itinerary_days === 1 ? "día" : "días"}
+              {t.perDay(usd(detail.avg_per_day_usd), detail.itinerary_days)}
             </p>
           )}
         </div>
@@ -82,7 +86,7 @@ export default async function StopSpendPanel({
                 <div className="flex items-center justify-between gap-2 mb-1">
                   <span className="inline-flex items-center gap-2 text-sm font-semibold text-ink truncate min-w-0">
                     <Icon size={16} className="shrink-0 text-gold-ink" aria-hidden="true" />
-                    {cat.name ?? "Otros"}
+                    {cat.name ? t.category(cat.name) : t.other}
                   </span>
                   <span className="font-tabular text-sm font-semibold text-ink shrink-0">
                     USD {usd(cat.total_usd)}

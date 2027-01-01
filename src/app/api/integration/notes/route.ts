@@ -1,9 +1,9 @@
-import { revalidatePath } from "next/cache";
 import { after } from "next/server";
 import { db } from "@/lib/db";
 import { isValidApiKey } from "@/lib/session";
 import { notifyNotesChanged } from "@/lib/spitwise";
 import { CreateNoteApiSchema, derivedTitle } from "@/app/actions/_schemas";
+import { revalidateApp } from "@/lib/i18n/revalidate";
 
 export const dynamic = "force-dynamic";
 
@@ -61,10 +61,10 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json({ error: "no se pudo guardar la nota" }, { status: 500 });
   }
 
-  revalidatePath(slug ? `/stops/${slug}` : "/general");
+  revalidateApp(slug ? `/stops/${slug}` : "/general");
   // /search indexes note text — without this the note the bot just dictated
   // doesn't come up in a search for it.
-  revalidatePath("/search");
+  revalidateApp("/search");
   after(() => notifyNotesChanged());
 
   return Response.json({ id: note.id, stopSlug: slug, title: note.title });

@@ -1,4 +1,5 @@
 import { fetchWithTimeout, TIMEOUT_INTERACTIVE_MS } from "./fetch-timeout";
+import type { Lang } from "./i18n/lang";
 
 export interface GeoResult {
   name: string;
@@ -10,11 +11,11 @@ export interface GeoResult {
   timezone: string;
 }
 
-export async function geocodeCity(query: string): Promise<GeoResult[]> {
+export async function geocodeCity(query: string, lang: Lang): Promise<GeoResult[]> {
   const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
   url.searchParams.set("name", query);
   url.searchParams.set("count", "6");
-  url.searchParams.set("language", "es");
+  url.searchParams.set("language", lang);
   url.searchParams.set("format", "json");
 
   let data: { results?: unknown };

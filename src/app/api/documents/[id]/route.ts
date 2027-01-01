@@ -2,6 +2,8 @@ import { NextRequest } from "next/server";
 import { db } from "@/lib/db";
 import { isAuthenticated } from "@/lib/auth";
 import { getFromR2 } from "@/lib/r2";
+import { messages } from "@/lib/i18n";
+import { requestLang } from "@/lib/i18n/server";
 
 export const runtime = "nodejs";
 
@@ -20,7 +22,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     // instead of failing cleanly. The create/update schemas enforce http(s),
     // but seeds and any future writer bypass them.
     if (!/^https?:\/\//i.test(doc.externalUrl)) {
-      return Response.json({ error: "El link guardado no es válido" }, { status: 422 });
+      return Response.json({ error: messages(await requestLang()).errors.invalidLink }, { status: 422 });
     }
     return Response.redirect(doc.externalUrl);
   }

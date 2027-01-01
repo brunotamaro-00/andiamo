@@ -1,6 +1,20 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { messages } from "@/lib/i18n";
+import { LANG_STORAGE_KEY, isLang, type Lang } from "@/lib/i18n/lang";
+
+const subscribeNoop = () => () => {};
+
+/** Replaces the root layout, so there is no LanguageProvider up here. */
+function storedLang(): Lang {
+  try {
+    const value = localStorage.getItem(LANG_STORAGE_KEY);
+    return isLang(value) ? value : "es";
+  } catch {
+    return "es";
+  }
+}
 
 /** Last-resort boundary: error.tsx sits *inside* the root layout, so it can't
  *  catch a failure in the layout itself (Providers, TabBar, PullToRefresh,
@@ -15,12 +29,15 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const lang = useSyncExternalStore<Lang>(subscribeNoop, storedLang, () => "es");
+  const t = messages(lang);
+
   useEffect(() => {
     console.error("[global-error]", error);
   }, [error]);
 
   return (
-    <html lang="es">
+    <html lang={lang}>
       <body
         style={{
           margin: 0,
@@ -48,9 +65,9 @@ export default function GlobalError({
         >
           Andiamo
         </p>
-        <h1 style={{ fontSize: "1.125rem", fontWeight: 700, margin: 0 }}>Algo salió mal</h1>
+        <h1 style={{ fontSize: "1.125rem", fontWeight: 700, margin: 0 }}>{t.errorPage.title}</h1>
         <p style={{ fontSize: "0.875rem", color: "#5A5242", maxWidth: "20rem", lineHeight: 1.6 }}>
-          La app no pudo arrancar. Probá de nuevo; si sigue fallando, abrí el itinerario guardado.
+          {t.errorPage.globalBody}
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginTop: "1.25rem" }}>
           <button
@@ -71,7 +88,7 @@ export default function GlobalError({
               cursor: "pointer",
             }}
           >
-            Reintentar
+            {t.common.retry}
           </button>
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages --
               global-error replaces the root layout when it renders, so there is
@@ -94,7 +111,7 @@ export default function GlobalError({
               fontWeight: 600,
             }}
           >
-            Ver itinerario
+            {t.common.seeItinerary}
           </a>
         </div>
       </body>
